@@ -1,0 +1,35 @@
+@page
+@{
+    ViewData["Title"] = "Utilities";
+}
+
+<header>
+    <h1>کلاس‌های کمکی</h1>
+    <p>کلاس‌های کوچک و ترکیب‌پذیر برای فاصله، اندازه، رنگ، تایپوگرافی، کادر و جلوه‌های نمایشی. پیشوند <code>wn-</code> نام WidgetNas را مشخص می‌کند.</p>
+</header>
+
+<section class="wn-prose">
+    <h2>فاصله‌گذاری</h2>
+    <p>الگوی margin با <code>.wn-m-{n}</code>، <code>.wn-mt-{n}</code>، <code>.wn-mb-{n}</code>، <code>.wn-ms-{n}</code> و <code>.wn-me-{n}</code> است. برای padding از <code>.wn-p-{n}</code>، <code>.wn-pt-{n}</code>، <code>.wn-pb-{n}</code>، <code>.wn-px-{n}</code> و <code>.wn-py-{n}</code> استفاده کنید. مقدارهای scale برابر 0 تا 7 هستند: 1=.25rem، 2=.5rem، 3=.75rem، 4=1rem، 5=1.5rem، 6=2rem و 7=3rem.</p>
+    <div class="wn-bg-muted wn-p-4 wn-border"><div class="wn-bg-primary wn-text-start wn-p-3 wn-m-2">wn-p-3 wn-m-2</div></div>
+
+    <h2>اندازه</h2>
+    <p><code>.wn-w-25|50|75|100</code> درصد عرض، <code>.wn-h-100</code> ارتفاع کامل، <code>.wn-mw-100</code> حداکثر عرض 100٪، و <code>.wn-vw-100</code>/<code>.wn-vh-100</code> اندازهٔ viewport را اعمال می‌کنند.</p>
+    <div class="wn-w-75 wn-bg-muted wn-p-2">wn-w-75</div>
+
+    <h2>رنگ و سایه</h2>
+    <p>رنگ پس‌زمینه: <code>.wn-bg-surface</code>، <code>.wn-bg-muted</code> و <code>.wn-bg-primary</code>. رنگ متن: <code>.wn-text-primary|success|warning|danger</code>. گردی بزرگ‌تر با <code>.wn-rounded-lg</code> و سایه با <code>.wn-shadow-sm</code>/<code>.wn-shadow</code> اعمال می‌شود. رنگ معناییِ کامل‌تر در صفحهٔ <a href="/Styles/Themes">تم‌ها</a> توضیح داده شده است.</p>
+    <div class="wn-row wn-gap-50"><span class="wn-bg-surface wn-border wn-rounded wn-p-3">surface</span><span class="wn-bg-primary wn-text-start wn-rounded wn-p-3">primary</span><span class="wn-text-success">success text</span></div>
+
+    <h2>کادر و گوشه‌ها</h2>
+    <p><code>.wn-border</code>، <code>.wn-border-inline</code>، <code>.wn-border-block</code>، <code>.wn-border-is|ie|bs|be</code> کادر کامل، محوری یا منطقی می‌سازند؛ پسوند <code>-0</code> کادر را حذف می‌کند. گردی گوشه با <code>.wn-rounded</code>، <code>.wn-rounded-0</code>، <code>.wn-rounded-circle</code>، <code>.wn-rounded-pill</code>، <code>.wn-rounded-top</code> و <code>.wn-rounded-bottom</code> تنظیم می‌شود. پسوندهای منطقی <code>-is-0</code>، <code>-ie-0</code>، <code>-bs-0</code> و <code>-be-0</code> گوشه‌ها را صاف می‌کنند.</p>
+
+    <h2>تایپوگرافی و جهت</h2>
+    <p><code>.wn-rtl</code>/<code>.wn-ltr</code> جهت نوشتار را تعیین می‌کنند؛ <code>.wn-bidi-isolate</code>، <code>.wn-bidi-plaintext</code> و <code>.wn-bidi-override</code> متن دوجهته را مدیریت می‌کنند. تراز متن با <code>.wn-text-start|center|end|justify</code> و پسوندهای breakpoint؛ اندازه با <code>.wn-fs-{xs|s|m|l|xl|xxl}</code>؛ وزن با <code>.wn-fw-normal|medium|semibold|bold</code> تنظیم می‌شود. همچنین <code>.wn-font-mono</code>، <code>.wn-font-italic</code>، <code>.wn-text-muted</code>، <code>.wn-text-nowrap</code>، <code>.wn-text-break</code> و کلاس‌های decoration مثل <code>.wn-text-underline</code> در دسترس‌اند.</p>
+    <p class="wn-text-center wn-fs-l wn-fw-semibold wn-text-primary">متن وسط‌چین، بزرگ‌تر و پررنگ</p>
+
+    <h2>نمایش و دسترس‌پذیری</h2>
+    <p><code>.wn-visible</code>/<code>.wn-invisible</code> فقط visibility را تغییر می‌دهند. <code>.wn-visually-hidden</code> محتوا را برای فناوری‌های کمکی نگه می‌دارد و از دید بصری پنهان می‌کند؛ <code>.wn-visually-hidden-focusable</code> تا زمان focus مخفی می‌ماند.</p>
+    <h2>Filter و Transform</h2>
+    <p>کلاس‌های تصویر شامل <code>.wn-blur-sm|blur|blur-lg</code>، <code>.wn-brightness-75|125</code>، <code>.wn-invert</code>، <code>.wn-grayscale</code>، <code>.wn-drop-shadow</code>، <code>.wn-filter-disabled</code> و <code>.wn-filter-none</code> هستند. چرخش با <code>.wn-rotate-45|90|180|270</code> انجام می‌شود.</p>
+</section>

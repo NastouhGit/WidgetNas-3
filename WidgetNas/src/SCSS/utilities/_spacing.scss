@@ -1,0 +1,14 @@
+@use "../core/variables";
+
+@each $name, $value in variables.$spacing-scale {
+  .wn-m-#{$name} { margin: $value !important; }
+  .wn-mt-#{$name} { margin-top: $value !important; }
+  .wn-mb-#{$name} { margin-bottom: $value !important; }
+  .wn-ms-#{$name} { margin-inline-start: $value !important; }
+  .wn-me-#{$name} { margin-inline-end: $value !important; }
+  .wn-p-#{$name} { padding: $value !important; }
+  .wn-pt-#{$name} { padding-top: $value !important; }
+  .wn-pb-#{$name} { padding-bottom: $value !important; }
+  .wn-px-#{$name} { padding-inline: $value !important; }
+  .wn-py-#{$name} { padding-block: $value !important; }
+}

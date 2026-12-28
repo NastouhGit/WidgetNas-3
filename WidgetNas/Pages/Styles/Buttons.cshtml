@@ -1,0 +1,418 @@
+﻿@page
+@{
+    ViewData["Title"] = "Buttons";
+
+    var variants = new[]
+    {
+        new { Name = "Default", ClassName = "" },
+        new { Name = "Primary", ClassName = "wn-primary" },
+        new { Name = "Secondary", ClassName = "wn-secondary" },
+        new { Name = "Third", ClassName = "wn-third" },
+        new { Name = "Success", ClassName = "wn-success" },
+        new { Name = "Info", ClassName = "wn-info" },
+        new { Name = "Warning", ClassName = "wn-warning" },
+        new { Name = "Danger", ClassName = "wn-danger" },
+        new { Name = "Error", ClassName = "wn-error" }
+    };
+
+    var directions = new[]
+    {
+        new { Id = "rtl", ClassName = "wn-rtl", Dir = "rtl", Lang = "fa", Title = "دکمه‌های راست به چپ (RTL)" },
+        new { Id = "ltr", ClassName = "wn-ltr", Dir = "ltr", Lang = "en", Title = "Left-to-Right Buttons (LTR)" }
+    };
+
+    var image = "/images/wn-sample-logo.png";
+}
+
+<header>
+    <h1>Buttons</h1>
+
+    <p>
+        نمونه‌های دکمه‌های WidgetNas 3 در variantهای پایه، رنگی و معنایی
+        برای مقایسهٔ ظاهر و رفتار آن‌ها.
+    </p>
+
+    <p>
+        کنترل‌ها در دو جهت راست‌به‌چپ (RTL) و چپ‌به‌راست (LTR)
+        و در سه وضعیت عادی، غیرفعال و فقط‌خواندنی نمایش داده می‌شوند.
+    </p>
+
+    <aside>
+        <h2>راهنمای وضعیت کنترل‌ها</h2>
+        <ul>
+            <li><strong>Normal:</strong> امکان تعامل وجود دارد.</li>
+            <li><strong>Disabled:</strong> امکان تعامل وجود ندارد.</li>
+            <li><strong>Readonly:</strong> در این نمونه، تعامل مسدود می‌شود.</li>
+        </ul>
+    </aside>
+
+    <aside>
+        <h2>راهنمای کلاس‌ها</h2>
+        <ul>
+            <li><code>.wn-button</code> یا دکمهٔ داخل <code>.wn-form</code> ظاهر پایه را می‌دهد؛ <code>.wn-primary</code>، <code>.wn-secondary</code>، <code>.wn-third</code> و variantهای <code>.wn-success|info|warning|danger|error</code> رنگ را تعیین می‌کنند.</li>
+            <li><code>.wn-button-media-start|end|top|bottom</code> جای آیکون/تصویر را نسبت به متن تنظیم می‌کند. نمونهٔ پیکان dropdown در این صفحه با <code>.wn-button-media-end</code> و <code>.wn-icon-angle-small-down</code> ساخته شده است.</li>
+            <li><code>.wn-button-group</code> دکمه‌ها را گروه می‌کند؛ <code>.wn-button-group-vertical</code> حالت عمودی است. همین گروه برای labelهای checkbox/radio هم قابل استفاده است.</li>
+            <li><code>.wn-toolbar</code> نوار ابزار، <code>.wn-toolbar-group</code> گروه مرتبط، <code>.wn-toolbar-spacer</code> فاصلهٔ منعطف و <code>.wn-toolbar-divider</code> جداکننده است؛ modifierهای اندازه/چیدمان شامل <code>.wn-toolbar-s|l</code>، <code>.wn-toolbar-vertical</code>، <code>.wn-toolbar-sticky</code>، <code>.wn-toolbar-flat</code> و <code>.wn-toolbar-raised</code> هستند.</li>
+            <li><code>.wn-toolbar-x</code> برای کنترل‌های آیکونی داخل toolbar و <code>.wn-x2</code> برای اندازهٔ بزرگ‌تر آن‌ها است.</li>
+        </ul>
+    </aside>
+</header>
+
+<div class="wn-form">
+    <label>
+        <input type="radio" name="status" value="N" checked />
+        عادی
+    </label>
+
+    <label>
+        <input type="radio" name="status" value="D" />
+        غیرفعال
+    </label>
+
+    <label>
+        <input type="radio" name="status" value="R" />
+        فقط خواندنی
+    </label>
+</div>
+
+<div class="wn-row">
+
+    @foreach (var direction in directions)
+    {
+        <div class="wn-col-6">
+            
+            <section class="@direction.ClassName"
+                     dir="@direction.Dir"
+                     lang="@direction.Lang">
+
+                <header>
+                    <h2>@direction.Title</h2>
+                </header>
+
+                <form class="wn-form"
+                      id="@(direction.Id)-sample">
+
+                    @foreach (var variant in variants)
+                    {
+                        <fieldset>
+                            <legend>@variant.Name</legend>
+
+                            <p>دکمه‌های معمولی و دارای آیکون یا تصویر</p>
+
+                            <div class="wn-button-samples">
+
+                                <!-- Simple -->
+                                <button type="button" class="@variant.ClassName">Simple</button>
+                                <div>
+                                    <!-- Icon at start -->
+                                    <button type="button" class="@variant.ClassName wn-button-media-start">
+                                        <i class="wn-icon wn-icon-user"></i>
+                                        Icon Start
+                                    </button>
+
+                                    <!-- Image at start -->
+                                    <button type="button"
+                                            class="@variant.ClassName wn-button-media-start">
+                                        <img src="@image"
+                                             alt=""
+                                             />
+                                        Image Start
+                                    </button>
+                                </div>
+                                <div>
+                                    <!-- Icon at end -->
+                                    <button type="button"
+                                            class="@variant.ClassName wn-button-media-end">
+                                        <i class="wn-icon wn-icon-user"></i>
+                                        Icon End
+                                    </button>
+
+                                    <!-- Image at end -->
+                                    <button type="button"
+                                            class="@variant.ClassName wn-button-media-end">
+                                        <img src="@image"
+                                             alt=""
+                                             />
+                                        Image End
+                                    </button>
+                                </div>
+                                <div>
+                                    <!-- Icon at top -->
+                                    <button type="button"
+                                            class="@variant.ClassName wn-button-media-top">
+                                        <i class="wn-icon wn-icon-user"></i>
+                                        Icon Top
+                                    </button>
+
+                                    <!-- Image at top -->
+                                    <button type="button"
+                                            class="@variant.ClassName wn-button-media-top">
+                                        <img src="@image"
+                                             alt=""
+                                             />
+                                        Image Top
+                                    </button>
+                                </div>
+                                
+                                <div>
+                                    <!-- Icon below text, at end -->
+                                    <button type="button"
+                                            class="@variant.ClassName wn-button-media-bottom">
+                                        <i class="wn-icon wn-icon-user"></i>
+                                        Icon Bottom
+                                    </button>
+
+                                    <!-- Image below text, at end -->
+                                    <button type="button"
+                                            class="@variant.ClassName wn-button-media-bottom">
+                                        <img src="@image"
+                                             alt=""
+                                             />
+                                        Image Bottom
+                                    </button>
+                                </div>
+                            </div>
+                        </fieldset>
+                    }
+
+                    <!-- ============================= -->
+                    <!-- DROPDOWN BUTTONS -->
+                    <!-- ============================= -->
+
+                    <fieldset>
+                        <legend>Dropdown Buttons</legend>
+
+                        <div class="wn-button-samples">
+
+                            @foreach (var variant in variants)
+                            {
+                                <button type="button"
+                                        class="@variant.ClassName wn-button-media-end"
+                                        aria-label="@variant.Name dropdown">
+                                    @variant.Name
+                                    <i class="wn-icon wn-icon-angle-small-down" aria-hidden="true"></i>
+                                </button>
+                            }
+
+                        </div>
+
+                        <p>Dropdown with icon</p>
+
+                        <div class="wn-button-samples">
+
+                            @foreach (var variant in variants)
+                            {
+                                <button type="button"
+                                        class="@variant.ClassName wn-button-media-start">
+                                    <i class="wn-icon wn-icon-user"></i>
+                                    @variant.Name
+                                </button>
+                            }
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- ============================= -->
+                    <!-- HORIZONTAL BUTTON GROUP -->
+                    <!-- ============================= -->
+
+                    <fieldset>
+                        <legend>Horizontal Button Group</legend>
+
+                        <div class="wn-button-group">
+
+                            @foreach (var variant in variants)
+                            {
+                                <button type="button"
+                                        class="@variant.ClassName">
+                                    @variant.Name
+                                </button>
+                            }
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- ============================= -->
+                    <!-- VERTICAL BUTTON GROUP -->
+                    <!-- ============================= -->
+
+                    <fieldset>
+                        <legend>Vertical Button Group</legend>
+
+                        <div class="wn-button-group wn-button-group-vertical">
+
+                            @foreach (var variant in variants)
+                            {
+                                <button type="button"
+                                        class="@variant.ClassName">
+                                    @variant.Name
+                                </button>
+                            }
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- ============================= -->
+                    <!-- FIELDSET BUTTON GROUP -->
+                    <!-- ============================= -->
+
+                    <fieldset class="wn-button-group">
+                        <legend>Fieldset Button Group</legend>
+
+                        <button type="button">First</button>
+                        <button type="button" class="wn-primary">Second</button>
+                        <button type="button" class="wn-secondary">Third</button>
+                    </fieldset>
+
+                    <fieldset class="wn-button-group">
+                        <legend>Checkbox Input Group</legend>
+                        
+                        <label class="wn-button"><input type="checkbox"/>First</label>
+                        <label class="wn-button"><input type="checkbox" checked/>Second</label>
+                        <label class="wn-button"><input type="checkbox"/>Third</label>
+                    </fieldset>
+
+                    <fieldset class="wn-button-group">
+                        <legend>Opiton Input Group</legend>
+                        
+                        <label class="wn-button"><input type="radio" name="@(direction.Id)-option-group"/>First</label>
+                        <label class="wn-button"><input type="radio" name="@(direction.Id)-option-group" checked/>Second</label>
+                        <label class="wn-button"><input type="radio" name="@(direction.Id)-option-group"/>Third</label>
+                    </fieldset>
+
+                    <fieldset >
+                        <legend>Toolbar Group</legend>
+                            <div class="wn-toolbar" role="toolbar" aria-label="Actions">
+                                <div class="wn-toolbar-group">
+                                    <button class="wn-button">@(direction.Id=="rtl"?"جدید":"New")</button>
+                                    <button class="wn-button">@(direction.Id=="rtl"?"ویرایش":"Edit")</button>
+                                </div>
+                                <div class="wn-toolbar-spacer"></div>
+                                <div class="wn-toolbar-group">
+                                    <button class="wn-button wn-primary">@(direction.Id=="rtl"?"ذخیره":"Save")</button>
+                                    <button class="wn-button wn-danger">@(direction.Id=="rtl"?"لغو":"Cancel")</button>
+                                </div>
+                            </div>   
+                    </fieldset>
+                    <fieldset >
+                        <legend>Component Toolbar Group</legend>
+                            <div class="wn-toolbar wn-toolbar-x" role="toolbar" aria-label="Actions">
+                                <div class="wn-toolbar-group">
+                                    <button class="wn-icon wn-icon-file"></button>
+                                    <button class="wn-icon wn-icon-disk"></button>
+                                </div>
+                                <div class="wn-toolbar-group">
+                                    <input type="radio" name="@(direction.Id)-align" class="wn-icon wn-icon-align-left"/>
+                                    <input type="radio" name="@(direction.Id)-align" class="wn-icon wn-icon-align-center"/>
+                                    <input type="radio" name="@(direction.Id)-align" class="wn-icon wn-icon-align-right"/>
+                                    <input type="radio" name="@(direction.Id)-align" class="wn-icon wn-icon-align-justify"/>
+                                </div>
+                                <div class="wn-toolbar-group">
+                                    <input type="checkbox" class="wn-icon wn-icon-bold"/>
+                                    <input type="checkbox" class="wn-icon wn-icon-italic"/>
+                                    <input type="checkbox" class="wn-icon wn-icon-underline"/>
+                                </div>
+                                <div class="wn-toolbar-group">
+                                    <select>
+                                        <option>Item 1</option>
+                                        <option>Item 2</option>
+                                        <option>Item 3</option>
+                                    </select>
+                                </div>
+                            </div>   
+                    </fieldset>
+
+                    <fieldset >
+                        <legend>Component Toolbar Group</legend>
+                            <div class="wn-toolbar wn-toolbar-x wn-x2" role="toolbar" aria-label="Actions">
+                                <div class="wn-toolbar-group">
+                                    <button class="wn-icon wn-icon-file"></button>
+                                    <button class="wn-icon wn-icon-disk"></button>
+                                </div>
+                                <div class="wn-toolbar-group">
+                                    <input type="radio" name="@(direction.Id)-align-x2" class="wn-icon wn-icon-align-left"/>
+                                    <input type="radio" name="@(direction.Id)-align-x2" class="wn-icon wn-icon-align-center"/>
+                                    <input type="radio" name="@(direction.Id)-align-x2" class="wn-icon wn-icon-align-right"/>
+                                    <input type="radio" name="@(direction.Id)-align-x2" class="wn-icon wn-icon-align-justify"/>
+                                </div>
+                                <div class="wn-toolbar-group">
+                                    <input type="checkbox" class="wn-icon wn-icon-bold"/>
+                                    <input type="checkbox" class="wn-icon wn-icon-italic"/>
+                                    <input type="checkbox" class="wn-icon wn-icon-underline"/>
+                                </div>
+                                <div class="wn-toolbar-group">
+                                    <select>
+                                        <option>Item 1</option>
+                                        <option>Item 2</option>
+                                        <option>Item 3</option>
+                                    </select>
+                                </div>
+                            </div>   
+                    </fieldset>
+                </form>
+            </section>
+
+        </div>
+    }
+
+</div>
+
+<script>
+    (() => {
+        const forms = [
+            document.getElementById('rtl-sample'),
+            document.getElementById('ltr-sample')
+        ].filter(Boolean);
+
+        const statusInputs = document.querySelectorAll(
+            'input[name="status"]'
+        );
+
+        function changeStatus(status) {
+            for (const form of forms) {
+                form.removeAttribute("disabled");
+                form.removeAttribute("readonly");
+                if (status=='D')
+                    form.setAttribute("disabled","");
+                else if (status=='R')
+                    form.setAttribute("readonly","");
+            }
+        }
+
+        statusInputs.forEach(input => {
+            input.addEventListener('change', () => {
+                if (input.checked) {
+                    changeStatus(input.value);
+                }
+            });
+        });
+
+        forms.forEach(form => {
+            form.addEventListener('click', event => {
+                if (
+                    form.classList.contains('wn-readonly') &&
+                    event.target.closest('button')
+                ) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            }, true);
+
+            form.addEventListener('keydown', event => {
+                if (
+                    form.classList.contains('wn-readonly') &&
+                    (event.key === 'Enter' || event.key === ' ') &&
+                    event.target.closest('button')
+                ) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            }, true);
+        });
+
+        changeStatus('N');
+    })();
+</script>

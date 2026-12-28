@@ -1,0 +1,23 @@
+// WidgetNas 3: Aspect-ratio and object-fit utilities.
+// Responsive: yes (suffix from mixins.media()).
+@use "sass:math";
+
+@mixin wn-aspect-utilities($suffix: "") {
+    @each $name, $value in (square: 1, video: math.div(16, 9), photo: math.div(4, 3), wide: math.div(21, 9)) {
+        .wn-aspect-#{$name}#{$suffix} {
+            aspect-ratio: $value !important;
+        }
+    }
+
+    .wn-aspect-auto#{$suffix} {
+        aspect-ratio: auto !important;
+    }
+}
+
+@mixin wn-object-utilities($suffix: "") {
+    @each $value in (contain, cover, fill, none, scale-down) {
+        .wn-object-#{$value}#{$suffix} {
+            object-fit: $value !important;
+        }
+    }
+}

@@ -1,0 +1,35 @@
+@use "sass:map";
+@use "../core/variables";
+
+// ========================================
+// Container
+// ========================================
+
+.wn-container {
+    width: 100%;
+    padding-inline: var(--wn-gutter-inline, 1rem);
+    margin-inline: auto;
+}
+
+// Responsive max-width
+@each $name, $width in variables.$container-widths {
+    $breakpoint: map.get(variables.$breakpoints, $name);
+
+    @if $breakpoint != null and $breakpoint != 0 {
+        @media (min-width: $breakpoint) {
+            .wn-container {
+                max-width: $width;
+            }
+        }
+    }
+}
+
+// ========================================
+// Fluid Container
+// ========================================
+
+.wn-container-fluid {
+    width: 100%;
+    padding-inline: var(--wn-gutter-inline, 1rem);
+    margin-inline: auto;
+}

@@ -1,0 +1,70 @@
+@use "../../core/mixins";
+
+// ========================================
+// RRADIO
+// ========================================
+.wn-radio,
+.wn-form input[type="radio"] {
+    appearance: none;
+    width: 1em;
+    height: 1em;
+    min-width: 1em;
+    min-height: 1em;
+    margin-inline-start: 0;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: var(--wn-transition);
+
+    &:focus {
+        outline: 0;
+    }
+
+    &::before {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--wn-element-color);
+        mask-image: url("../icons/sprite.svg#icon-circle");
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: 90% 90%;
+    }
+
+    &:checked {
+        color: var(--wn-element-selected-bg);
+
+        &::before {
+            background: var(--wn-element-selected-bg);
+            mask-image: url("../icons/sprite.svg#icon-circle-radio-button");
+        }
+    }
+
+    @container style(--wn-field-state: normal) {
+
+        &:hover {
+            &::before {
+                background-color: var(--wn-element-hover-border);
+            }
+        }
+    }
+
+    &[disabled],
+    &.disabled,
+    :disabled {
+        @include mixins.disabled-element;
+    }
+
+    @container style(--wn-field-state: disabled) {
+        @include mixins.disabled-element;
+    }
+
+    &[readonly],
+    &.readonly {
+        @include mixins.readonly-element;
+    }
+
+    @container style(--wn-field-state: readonly) {
+        @include mixins.readonly-element;
+    }
+}

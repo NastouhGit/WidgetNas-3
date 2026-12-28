@@ -1,0 +1,71 @@
+// WidgetNas 3: Flex utilities (extracted from _grid.scss).
+// Responsive: yes (suffix from mixins.media()).
+@use "../core/variables" as variables;
+
+@mixin wn-flex-utilities($suffix: "") {
+    .wn-flex-fill#{$suffix} {
+        flex: 1 1 auto !important;
+    }
+
+    @each $value in (0, 1) {
+        .wn-flex-grow-#{$value}#{$suffix} {
+            flex-grow: $value !important;
+        }
+
+        .wn-flex-shrink-#{$value}#{$suffix} {
+            flex-shrink: $value !important;
+        }
+    }
+
+    @each $value in (row, row-reverse, column, column-reverse) {
+        .wn-flex-#{$value}#{$suffix} {
+            flex-direction: $value !important;
+        }
+    }
+
+    @each $value in (wrap, nowrap, wrap-reverse) {
+        .wn-flex-#{$value}#{$suffix} {
+            flex-wrap: $value !important;
+        }
+    }
+
+    @each $name, $value in (start: flex-start, end: flex-end, center: center, between: space-between, around: space-around, evenly: space-evenly) {
+        .wn-justify-content-#{$name}#{$suffix} {
+            justify-content: $value !important;
+        }
+    }
+
+    @each $name, $value in (start: flex-start, end: flex-end, center: center, baseline: baseline, stretch: stretch) {
+        .wn-align-items-#{$name}#{$suffix} {
+            align-items: $value !important;
+        }
+
+        .wn-align-self-#{$name}#{$suffix} {
+            align-self: $value !important;
+        }
+    }
+
+    .wn-align-self-auto#{$suffix} {
+        align-self: auto !important;
+    }
+
+    @each $name, $value in (start: flex-start, end: flex-end, center: center, stretch: stretch, between: space-between, around: space-around, evenly: space-evenly) {
+        .wn-align-content-#{$name}#{$suffix} {
+            align-content: $value !important;
+        }
+    }
+
+    .wn-order-first#{$suffix} {
+        order: -1 !important;
+    }
+
+    .wn-order-last#{$suffix} {
+        order: variables.$grid-columns + 1 !important;
+    }
+
+    @for $i from 0 through variables.$grid-columns {
+        .wn-order-#{$i}#{$suffix} {
+            order: $i !important;
+        }
+    }
+}

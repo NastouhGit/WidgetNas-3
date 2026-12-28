@@ -1,0 +1,128 @@
+@use "sass:map";
+@use "variables" as *;
+
+@mixin respond-up($breakpoint) {
+  $value: map.get($breakpoints, $breakpoint);
+
+  @if $value == 0 {
+    @content;
+  } @else {
+    @media (min-width: $value) {
+      @content;
+    }
+  }
+}
+
+@mixin size-classes($prefix) {
+    @each $key, $value in $sizes {
+        .#{$prefix}-#{$key} {
+            @content($value);
+        }
+    }
+}
+
+@mixin media() {
+    @content("");
+
+    @each $name, $width in $media {
+        @media (min-width: $width) {
+            @content("-#{$name}");
+        }
+    }
+}
+
+@mixin normal-element {
+    background-color: var(--wn-element-bg);
+    color: var(--wn-element-color);
+    border-color: var(--wn-element-border);
+    box-shadow: var(--wn-element-box-shadow);
+    text-shadow: var(--wn-element-text-shadow);
+    caret-color: var(--wn-element-caret);
+    accent-color: var(--wn-element-accent);
+    --wn-icon-color: var(--wn-element-color);
+
+    &::placeholder {
+        color: var(--wn-element-placeholder);
+    }
+}
+
+@mixin selected-element {
+    border-color: var(--wn-element-selected-border);
+    background-color: var(--wn-element-selected-bg);
+    color: var(--wn-element-selected-color);
+    box-shadow: var(--wn-element-selected-box-shadow);
+    text-shadow: var(--wn-element-selected-text-shadow);
+    --wn-icon-color: var(--wn-element-selected-color);
+}
+
+@mixin active-element {
+    border-color: var(--wn-element-active-border);
+    background-color: var(--wn-element-active-bg);
+    color: var(--wn-element-active-color);
+    box-shadow: var(--wn-element-active-box-shadow);
+    text-shadow: var(--wn-element-active-text-shadow);
+    --wn-icon-color: var(--wn-element-active-color);
+}
+
+@mixin focus-element {
+    outline: var(--wn-outline-width) solid var(--wn-element-focus-border);
+    outline-offset: var(--wn-outline-offset);
+    border-color: var(--wn-element-focus-border);
+    background-color: var(--wn-element-focus-bg);
+    color: var(--wn-element-focus-color);
+    box-shadow: var(--wn-element-focus-box-shadow);
+    text-shadow: var(--wn-element-focus-text-shadow);
+    --wn-icon-color: var(--wn-element-focus-color);
+}
+
+@mixin hover-element {
+    border-color: var(--wn-element-hover-border);
+    background-color: var(--wn-element-hover-bg);
+    color: var(--wn-element-hover-color);
+    box-shadow: var(--wn-element-hover-box-shadow);
+    text-shadow: var(--wn-element-hover-text-shadow);
+    --wn-icon-color: var(--wn-element-hover-color);
+}
+@mixin active-hover-element {
+    border-color: var(--wn-element-active-hover-border);
+    background-color: var(--wn-element-active-hover-bg);
+    color: var(--wn-element-active-hover-color);
+    box-shadow: var(--wn-element-active-hover-box-shadow);
+    text-shadow: var(--wn-element-active-hover-text-shadow);
+    --wn-icon-color: var(--wn-element-active-hover-color);
+}
+
+@mixin disabled-element {
+    border-color: var(--wn-element-disabled-border);
+    background-color: var(--wn-element-disabled-bg);
+    color: var(--wn-element-disabled-color);
+    box-shadow: var(--wn-element-disabled-box-shadow);
+    text-shadow: var(--wn-element-disabled-text-shadow);
+    --wn-icon-color: var(--wn-element-disabled-color);
+    pointer-events: none;
+    cursor: not-allowed
+}
+
+@mixin readonly-element {
+    border-color: var(--wn-element-readonly-border);
+    background-color: var(--wn-element-readonly-bg);
+    color: var(--wn-element-readonly-color);
+    box-shadow: var(--wn-element-readonly-box-shadow);
+    text-shadow: var(--wn-element-readonly-text-shadow);
+    --wn-icon-color: var(--wn-element-readonly-color);
+    pointer-events: none;
+}
+
+@mixin invalid-element {
+    border-color: var(--wn-element-invalid-border);
+    background-color: var(--wn-element-invalid-bg);
+    color: var(--wn-element-invalid-color);
+    --wn-icon-color: var(--wn-element-invalid-color);
+}
+
+@mixin valid-element {
+    border-color: var(--wn-element-valid-border);
+    background-color: var(--wn-element-valid-bg);
+    color: var(--wn-element-valid-color);
+    --wn-icon-color: var(--wn-element-valid-color);
+}

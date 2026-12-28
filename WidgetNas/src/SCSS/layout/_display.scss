@@ -1,0 +1,14 @@
+@use "sass:map";
+
+// WidgetNas 3: Display utilities.
+// Visibility (wn-visible / wn-invisible / wn-visually-hidden) lives in utilities/_visibility.scss
+// and is intentionally NOT duplicated here.
+// Responsive: yes (suffix from mixins.media()).
+
+@mixin wn-display-utilities($suffix: "") {
+    @each $name, $value in (none: none, block: block, inline: inline, inline-block: inline-block, flex: flex, inline-flex: inline-flex, grid: grid, inline-grid: inline-grid) {
+        .wn-d-#{$name}#{$suffix} {
+            display: $value !important;
+        }
+    }
+}

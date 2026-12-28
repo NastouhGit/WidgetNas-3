@@ -1,0 +1,119 @@
+@use "../core/variables" as *;
+@use "../core/mixins" as *;
+
+// Text direction
+.wn-rtl {
+    direction: rtl;
+    --wn-dir: rtl;
+}
+
+.wn-ltr {
+    direction: ltr;
+    --wn-dir: ltr;
+}
+
+// Bidirectional text
+.wn-bidi-isolate {
+    unicode-bidi: isolate;
+}
+
+.wn-bidi-plaintext {
+    unicode-bidi: plaintext;
+}
+
+.wn-bidi-override {
+    unicode-bidi: bidi-override;
+}
+
+// Text alignment
+@include media() using ($media) {
+    .wn-text-start#{$media} {
+        text-align: start !important;
+    }
+
+    .wn-text-center#{$media} {
+        text-align: center !important;
+    }
+
+    .wn-text-end#{$media} {
+        text-align: end !important;
+    }
+
+    .wn-text-justify#{$media} {
+        text-align: justify !important;
+    }
+}
+
+// Font size
+@each $name, $value in $sizes {
+    .wn-fs-#{$name} {
+        font-size: #{$value}em !important;
+    }
+}
+
+// Font weight
+.wn-fw-normal {
+    font-weight: 400 !important;
+}
+
+.wn-fw-medium {
+    font-weight: 500 !important;
+}
+
+.wn-fw-semibold {
+    font-weight: 600 !important;
+}
+
+.wn-fw-bold {
+    font-weight: 700 !important;
+}
+
+// Font family
+.wn-font-mono {
+    font-family: var(--wn-font-family-mono) !important;
+}
+
+// Font style
+.wn-font-italic {
+    font-style: italic !important;
+}
+
+// Text color
+.wn-text-muted {
+    color: var(--wn-secondary) !important;
+}
+
+// Text wrapping
+.wn-text-nowrap {
+    white-space: nowrap !important;
+}
+
+.wn-text-break {
+    overflow-wrap: anywhere !important;
+}
+
+// Text decoration
+.wn-text-decoration-none {
+    text-decoration: none !important;
+}
+
+.wn-text-underline {
+    text-decoration: underline !important;
+}
+
+.wn-text-line-through {
+    text-decoration: line-through !important;
+}
+
+// Vertical alignment
+.wn-align-top {
+    vertical-align: top !important;
+}
+
+.wn-align-middle {
+    vertical-align: middle !important;
+}
+
+.wn-align-bottom {
+    vertical-align: bottom !important;
+}

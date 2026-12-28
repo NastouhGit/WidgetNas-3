@@ -1,0 +1,43 @@
+﻿// elements/_hr.scss
+hr {
+    margin: 1.5rem 0;
+    border: 0;
+    border-top: 1px solid var(--wn-border-color, #d1d5db);
+}
+// elements/_blockquote.scss
+blockquote {
+    margin: 1.5rem 0;
+    padding: 0.5rem 1rem;
+    border-inline-start: 4px solid var(--wn-border-color, #d1d5db);
+    color: var(--wn-surface-muted, #6b7280);
+}
+// elements/_details.scss
+details {
+    margin: 1rem 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--wn-border-color, #d1d5db);
+    border-radius: var(--wn-border-radius, 6px);
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+// elements/_table.scss
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+th, td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--wn-border-color, #d1d5db);
+    text-align: start;
+}
+
+th {
+    background: var(--wn-surface, #f9fafb);
+    font-weight: 600;
+}

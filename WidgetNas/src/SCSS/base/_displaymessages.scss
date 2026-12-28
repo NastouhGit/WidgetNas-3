@@ -1,0 +1,388 @@
+@use "../core/mixins";
+
+// ========================================
+// ALERT BASE
+// ========================================
+.wn-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: var(--wn-border-width) solid;
+    border-radius: var(--wn-border-radius);
+    font-size: var(--wn-font-size);
+    line-height: var(--wn-line-height);
+    margin-block: var(--wn-margin-block-xl);
+    @include mixins.normal-element;
+    // ========================================
+    // CONTENT
+    // ========================================
+    .wn-alert-content {
+        flex: 1 1 auto;
+        min-width: 0; // جلوگیری از سرریز متن طولانی
+    }
+
+    .wn-alert-title {
+        display: block;
+        font-weight: var(--wn-font-weight-bold);
+        margin-block-end: var(--wn-margin-block);
+    }
+
+    .wn-alert-message {
+        margin: 0;
+    }
+    // ========================================
+    // ICON
+    // ========================================
+    .wn-alert-icon {
+        flex-shrink: 0;
+        width: 2rem;
+        height: 2rem;
+        margin-block-start: var(--wn-margin-inline);
+    }
+    // ========================================
+    // CLOSE BUTTON
+    // ========================================
+    .wn-alert-close {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        padding: 0;
+        margin: -0.25rem -0.25rem -0.25rem 0;
+        color: inherit;
+        background: transparent;
+        border: none;
+        border-radius: var(--wn-border-radius);
+        font-size: 1.25rem;
+        line-height: 1;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: var(--wn-transition);
+
+        &:hover {
+            opacity: 1;
+            background-color: rgb(0 0 0 / 8%);
+        }
+
+        &:focus-visible {
+            outline: var(--wn-outline-width) solid currentColor;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+    // ========================================
+    // SIZES
+    // ========================================
+    &.wn-alert-s {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875em;
+    }
+
+    &.wn-alert-l {
+        padding: 1rem 1.25rem;
+        font-size: 1.125em;
+    }
+    // ========================================
+    // SOLID (بدون حاشیه، پررنگ)
+    // ========================================
+    &.wn-alert-solid {
+        border-color: transparent;
+    }
+    // ========================================
+    // OUTLINE (پس‌زمینه شفاف)
+    // ========================================
+    &.wn-alert-outline {
+        background-color: transparent;
+        color: var(--wn-element-color);
+        --wn-icon-color: var(--wn-element-color);
+
+        &.wn-primary,
+        &.wn-secondary,
+        &.wn-third {
+            color: var(--wn-element-bg);
+            --wn-icon-color: var(--wn-element-bg);
+        }
+    }
+}
+
+.wn-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    color: var(--wn-element-color);
+    background-color: var(--wn-surface-muted);
+    border: var(--wn-border-width) solid var(--wn-border-muted);
+    border-radius: var(--wn-border-radius);
+    font-size: 0.875em;
+    line-height: var(--wn-line-height);
+
+    .wn-notice-content {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .wn-notice-message {
+        margin: 0;
+    }
+
+    .wn-notice-icon {
+        flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
+        margin-block-start: 0.125rem;
+        --wn-icon-color: var(--wn-element-color);
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: 100% 100%;
+    }
+    // ========================================
+    // SIZES
+    // ========================================
+    &.wn-notice-s {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.8125em;
+    }
+
+    &.wn-notice-l {
+        padding: 0.75rem 1rem;
+        font-size: 1em;
+    }
+    // ========================================
+    // BORDERED (فقط نوار رنگی سمت شروع)
+    // ========================================
+    &.wn-notice-bordered {
+        background-color: var(--wn-surface);
+        border-color: var(--wn-border-muted);
+        border-inline-start-width: 3px;
+        border-inline-start-color: var(--wn-notice-color, var(--wn-primary-color));
+    }
+    // ========================================
+    // PLAIN (بدون حاشیه و پس‌زمینه)
+    // ========================================
+    &.wn-notice-plain {
+        background-color: transparent;
+        border-color: transparent;
+        padding-inline: 0;
+    }
+}
+
+.wn-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.5rem 0.5rem;
+    border: var(--wn-border-width) solid;
+    border-radius: var(--wn-border-radius);
+    font-size: var(--wn-font-size);
+    line-height: var(--wn-line-height);
+    margin-block: var(--wn-margin-block-xl);
+    position: relative;
+    background-color: var(--wn-surface);
+    border: var(--wn-border-width) solid var(--wn-border-muted);
+    border-inline-start-width: 0.3125rem;
+    border-inline-start-color: var(--wn-element-border, var(--wn-primary-border));
+    color: var(--wn-element-color);
+    --wn-icon-color: var(--wn-element-color);
+
+    &.wn-primary,
+    &.wn-secondary,
+    &.wn-third {
+        color: var(--wn-element-bg);
+        --wn-icon-color: var(--wn-element-bg);
+    }
+}
+
+.wn-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75em;
+    font-weight: var(--wn-font-weight-medium);
+    line-height: 1;
+    color: var(--wn-element-color);
+    background-color: var(--wn-element-bg);
+    border-radius: var(--wn-border-radius);
+    white-space: nowrap;
+    vertical-align: middle;
+
+    &.wn-badge-pill {
+        border-radius: 999px;
+    }
+
+    &.wn-badge-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        padding: 0;
+        border-radius: 50%;
+        background-color: var(--wn-element-color);
+    }
+}
+
+.wn-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875em;
+    line-height: 1;
+    color: var(--wn-element-color);
+    vertical-align: middle;
+    // ========================================
+    // DOT
+    // ========================================
+    .wn-status-dot {
+        flex-shrink: 0;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background-color: var(--wn-element-color, var(--wn-surface-muted));
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--wn-element-color, var(--wn-surface-muted)) 25%, transparent);
+    }
+    // ========================================
+    // SIZES
+    // ========================================
+    &.wn-status-s {
+        font-size: 0.75em;
+        gap: 0.25rem;
+
+        .wn-status-dot {
+            width: 0.375rem;
+            height: 0.375rem;
+        }
+    }
+
+    &.wn-status-l {
+        font-size: 1em;
+        gap: 0.5rem;
+
+        .wn-status-dot {
+            width: 0.625rem;
+            height: 0.625rem;
+        }
+    }
+    
+    // ========================================
+    // DOT ONLY (بدون متن)
+    // ========================================
+    &.wn-status-dot-only {
+        gap: 0;
+    }
+    // ========================================
+    // REDUCED MOTION
+    // ========================================
+    @media (prefers-reduced-motion: reduce) {
+        &.wn-status-pulse .wn-status-dot {
+            animation: none;
+        }
+    }
+}
+
+.wn-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: var(--wn-body-color);
+    background-color: var(--wn-surface-bg);
+    border: var(--wn-border-width) dashed var(--wn-border-muted);
+    border-radius: var(--wn-border-radius);
+    // ========================================
+    // ICON (اختیاری)
+    // ========================================
+    .wn-empty-state-icon {
+        width: 3rem;
+        height: 3rem;
+        margin-block-end: 0.5rem;
+        background-color: var(--wn-surface-muted);
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: 100% 100%;
+        opacity: 0.6;
+    }
+    // ========================================
+    // TITLE
+    // ========================================
+    h3,
+    .wn-empty-state-title {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: var(--wn-font-weight-bold);
+        color: var(--wn-body-color);
+    }
+    // ========================================
+    // DESCRIPTION
+    // ========================================
+    p,
+    .wn-empty-state-description {
+        margin: 0;
+        max-width: 32ch;
+        font-size: 0.875rem;
+        color: var(--wn-surface-muted);
+        line-height: var(--wn-line-height);
+    }
+    // ========================================
+    // ACTION (اختیاری)
+    // ========================================
+    .wn-empty-state-action {
+        margin-block-start: 0.75rem;
+    }
+    // ========================================
+    // SIZES
+    // ========================================
+    &.wn-empty-state-s {
+        padding: 1.5rem 1rem;
+
+        h3,
+        .wn-empty-state-title {
+            font-size: 1rem;
+        }
+
+        p,
+        .wn-empty-state-description {
+            font-size: 0.8125rem;
+        }
+    }
+
+    &.wn-empty-state-l {
+        padding: 4rem 2rem;
+
+        h3,
+        .wn-empty-state-title {
+            font-size: 1.375rem;
+        }
+
+        p,
+        .wn-empty-state-description {
+            font-size: 1rem;
+        }
+
+        .wn-empty-state-icon {
+            width: 4rem;
+            height: 4rem;
+        }
+    }
+    // ========================================
+    // PLAIN (بدون حاشیه و پس‌زمینه)
+    // ========================================
+    &.wn-empty-state-plain {
+        background-color: transparent;
+        border-color: transparent;
+    }
+    // ========================================
+    // REDUCED MOTION
+    // ========================================
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}

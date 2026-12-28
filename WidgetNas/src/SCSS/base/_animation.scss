@@ -1,0 +1,194 @@
+@use "sass:map";
+
+$wn-animations: ( "in": ( "fade": wn-fade-in, "zoom": wn-zoom-in, "slide-up": wn-slide-in-up, "pop": wn-pop-in ), "out": ( "fade": wn-fade-out, "zoom": wn-zoom-out, "slide-up": wn-slide-out-up ), "in-out": ( "fade": wn-fade-in-out, "zoom": wn-zoom-in-out ), "": ( "pulse": wn-pulse, "spin": wn-spin, "float": wn-float ) );
+
+$wn-animate-delays: ( 10: .1s, 15: .15s, 20: .2s, 25: .25s, 30: .3s, 35: .35s, 40: .4s, 45: .45s, 50: .5s, 55: .55s, 60: .6s, 65: .65s, 70: .7s, 75: .75s, 80: .8s, 85: .85s, 90: .9s, 95: .95s, 100: 1s );
+
+$wn-animate-durations: ( 10: .1s, 15: .15s, 20: .2s, 25: .25s, 30: .3s, 35: .35s, 40: .4s, 45: .45s, 50: .5s, 55: .55s, 60: .6s, 65: .65s, 70: .7s, 75: .75s, 80: .8s, 85: .85s, 90: .9s, 95: .95s, 100: 1s, 125: 1.25s, 150: 1.5s, 175: 1.75s, 200: 2s, 250: 2.5s, 300: 3s, 350: 3.5s, 400: 4s, 450: 4.5s, 500: 5s, 550: 5.5s, 600: 6s, 700: 7s, 800: 8s, 900: 9s );
+
+// Animation classes
+@each $type, $animations in $wn-animations {
+    @each $name, $keyframe in $animations {
+        $class-name: "wn-animate-#{$name}";
+
+        @if $type != "" {
+            $class-name: "wn-animate-#{$type}-#{$name}";
+        }
+
+        .#{$class-name} {
+            animation-name: $keyframe;
+            animation-duration: var(--wn-animate-duration, .5s);
+            animation-delay: var(--wn-animate-delay, .1s);
+            animation-timing-function: var(--wn-animate-easing, ease);
+            animation-fill-mode: both;
+            animation-iteration-count: var(--wn-animate-repeat, 1);
+        }
+    }
+}
+
+// Delay utilities
+@each $key, $value in $wn-animate-delays {
+    .wn-animate-delay-#{$key} {
+        animation-delay: $value !important;
+    }
+}
+
+// Duration utilities
+@each $key, $value in $wn-animate-durations {
+    .wn-animate-duration-#{$key} {
+        animation-duration: $value !important;
+    }
+}
+
+// Repeat utilities
+@for $i from 1 through 9 {
+    .wn-animate-repeat-#{$i} {
+        animation-iteration-count: $i !important;
+    }
+}
+
+.wn-animate-repeat-infinite {
+    animation-iteration-count: infinite !important;
+}
+
+.wn-animate-none {
+    animation: none !important;
+}
+
+// Keyframes
+@keyframes wn-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes wn-fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes wn-fade-in-out {
+    0%, 100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes wn-zoom-in {
+    from {
+        opacity: 0;
+        transform: scale(.3);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes wn-zoom-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(.3);
+    }
+}
+
+@keyframes wn-zoom-in-out {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes wn-slide-in-up {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes wn-slide-out-up {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes wn-pop-in {
+    0% {
+        opacity: 0;
+        transform: scale(.75);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes wn-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes wn-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes wn-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+    [class^="wn-animate-"],
+    [class*=" wn-animate-"] {
+        animation: none !important;
+    }
+}

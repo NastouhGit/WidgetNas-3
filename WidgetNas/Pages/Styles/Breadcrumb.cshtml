@@ -1,0 +1,352 @@
+﻿@page
+@{
+    ViewData["Title"] = "Breadcrumb";
+
+    var directions = new[]
+    {
+        new
+        {
+            Id = "rtl",
+            ClassName = "wn-rtl",
+            Dir = "rtl",
+            Lang = "fa",
+            Title = "مسیر راهنمای راست‌به‌چپ (RTL)"
+        },
+        new
+        {
+            Id = "ltr",
+            ClassName = "wn-ltr",
+            Dir = "ltr",
+            Lang = "en",
+            Title = "Left-to-Right Breadcrumb (LTR)"
+        }
+    };
+}
+
+<header>
+    <h1>Breadcrumb</h1>
+
+    <p>
+        نمایش مسیر دسترسی به صفحه جاری با استفاده از Breadcrumb
+        در WidgetNas 3.
+    </p>
+
+    <p>
+        نمونه‌ها در دو جهت راست‌به‌چپ و چپ‌به‌راست
+        با تعداد مراحل مختلف نمایش داده می‌شوند.
+    </p>
+    <aside>
+        <h2>راهنمای کلاس‌ها</h2>
+        <ul>
+            <li><code>.wn-breadcrumb</code> ظرف مسیر و <code>.wn-breadcrumb-list</code> فهرست ordered آن است.</li>
+            <li><code>.wn-breadcrumb-item</code> هر مرحله، <code>.wn-breadcrumb-link</code> مرحلهٔ قابل‌کلیک و <code>.wn-breadcrumb-text</code> متن ساده را مشخص می‌کند.</li>
+            <li><code>.wn-breadcrumb-item-current</code> همراه <code>aria-current="page"</code> صفحهٔ جاری را نشان می‌دهد؛ <code>.wn-breadcrumb-item-disabled</code> مرحلهٔ غیرقابل‌دسترسی است.</li>
+            <li>جداکننده‌های آماده: <code>.wn-breadcrumb-sep-arrow</code> و <code>.wn-breadcrumb-sep-dot</code>؛ ظاهر کپسولی: <code>.wn-breadcrumb-pill</code>. اندازه‌ها <code>.wn-breadcrumb-sm</code> و <code>.wn-breadcrumb-lg</code> هستند.</li>
+        </ul>
+    </aside>
+</header>
+
+<div class="wn-row">
+
+    @foreach (var direction in directions)
+    {
+        bool rtl = direction.Id == "rtl";
+
+        <div class="wn-col-6">
+
+            <section class="@direction.ClassName"
+                     dir="@direction.Dir"
+                     lang="@direction.Lang">
+
+                <header>
+                    <h2>@direction.Title</h2>
+                </header>
+
+                <!-- ================================= -->
+                <!-- SIMPLE BREADCRUMB -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>
+                        @(rtl ? "مسیر ساده" : "Simple Breadcrumb")
+                    </legend>
+
+                    <nav class="wn-breadcrumb" aria-label="Breadcrumb">
+                        <ol class="wn-breadcrumb-list">
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/" class="wn-breadcrumb-link">
+                                    @(rtl ? "خانه" : "Home")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/products" class="wn-breadcrumb-link">
+                                    @(rtl ? "محصولات" : "Products")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item wn-breadcrumb-item-current"
+                                aria-current="page">
+                                <span class="wn-breadcrumb-text">
+                                    @(rtl ? "جزئیات" : "Details")
+                                </span>
+                            </li>
+
+                        </ol>
+                    </nav>
+
+                </fieldset>
+
+                <!-- ================================= -->
+                <!-- SINGLE ITEM -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>
+                        @(rtl ? "مسیر تک‌مرحله‌ای" : "Single Item")
+                    </legend>
+
+                    <nav class="wn-breadcrumb" aria-label="Breadcrumb">
+                        <ol class="wn-breadcrumb-list">
+
+                            <li class="wn-breadcrumb-item wn-breadcrumb-item-current"
+                                aria-current="page">
+                                <span class="wn-breadcrumb-text">
+                                    @(rtl ? "خانه" : "Home")
+                                </span>
+                            </li>
+
+                        </ol>
+                    </nav>
+
+                </fieldset>
+
+                <!-- ================================= -->
+                <!-- LONG BREADCRUMB -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>
+                        @(rtl ? "مسیر چندمرحله‌ای" : "Long Breadcrumb")
+                    </legend>
+
+                    <nav class="wn-breadcrumb" aria-label="Breadcrumb">
+                        <ol class="wn-breadcrumb-list">
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/" class="wn-breadcrumb-link">
+                                    @(rtl ? "خانه" : "Home")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/products" class="wn-breadcrumb-link">
+                                    @(rtl ? "محصولات" : "Products")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/products/software" class="wn-breadcrumb-link">
+                                    @(rtl ? "نرم‌افزارها" : "Software")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/products/software/tools" class="wn-breadcrumb-link">
+                                    @(rtl ? "ابزارها" : "Tools")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item wn-breadcrumb-item-current"
+                                aria-current="page">
+                                <span class="wn-breadcrumb-text">
+                                    WidgetNas 3
+                                </span>
+                            </li>
+
+                        </ol>
+                    </nav>
+
+                </fieldset>
+
+                <!-- ================================= -->
+                <!-- LONG TEXT -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>
+                        @(rtl ? "عنوان‌های طولانی" : "Long Item Labels")
+                    </legend>
+
+                    <nav class="wn-breadcrumb" aria-label="Breadcrumb">
+                        <ol class="wn-breadcrumb-list">
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/" class="wn-breadcrumb-link">
+                                    @(rtl ? "صفحه اصلی" : "Home Page")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/categories" class="wn-breadcrumb-link">
+                                    @(rtl
+                                        ? "دسته‌بندی محصولات و خدمات"
+                                        : "Product and Service Categories")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item wn-breadcrumb-item-current"
+                                aria-current="page">
+                                <span class="wn-breadcrumb-text">
+                                    @(rtl
+                                        ? "جزئیات و مشخصات محصول انتخاب‌شده"
+                                        : "Selected Product Details and Specifications")
+                                </span>
+                            </li>
+
+                        </ol>
+                    </nav>
+
+                </fieldset>
+
+                <!-- ================================= -->
+                <!-- CUSTOM SEPARATOR -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>
+                        @(rtl ? "جداکننده سفارشی" : "Custom Separator")
+                    </legend>
+
+                    <nav class="wn-breadcrumb wn-breadcrumb-sep-arrow"
+                         aria-label="Breadcrumb">
+
+                        <ol class="wn-breadcrumb-list">
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/" class="wn-breadcrumb-link">
+                                    @(rtl ? "خانه" : "Home")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/settings" class="wn-breadcrumb-link">
+                                    @(rtl ? "تنظیمات" : "Settings")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item wn-breadcrumb-item-current"
+                                aria-current="page">
+                                <span class="wn-breadcrumb-text">
+                                    @(rtl ? "حساب کاربری" : "Account")
+                                </span>
+                            </li>
+
+                        </ol>
+                    </nav>
+
+                    <nav class="wn-breadcrumb wn-breadcrumb-sep-dot"
+                         aria-label="Breadcrumb">
+
+                        <ol class="wn-breadcrumb-list">
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/" class="wn-breadcrumb-link">
+                                    @(rtl ? "خانه" : "Home")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/settings" class="wn-breadcrumb-link">
+                                    @(rtl ? "تنظیمات" : "Settings")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item wn-breadcrumb-item-current"
+                                aria-current="page">
+                                <span class="wn-breadcrumb-text">
+                                    @(rtl ? "حساب کاربری" : "Account")
+                                </span>
+                            </li>
+
+                        </ol>
+                    </nav>
+                </fieldset>
+
+                <!-- ================================= -->
+                <!-- DISABLED ITEM -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>
+                        @(rtl ? "مرحله غیرفعال" : "Disabled Item")
+                    </legend>
+
+                    <nav class="wn-breadcrumb" aria-label="Breadcrumb">
+                        <ol class="wn-breadcrumb-list">
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/" class="wn-breadcrumb-link">
+                                    @(rtl ? "خانه" : "Home")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item wn-breadcrumb-item-disabled">
+                                <span class="wn-breadcrumb-text">
+                                    @(rtl ? "بخش غیرفعال" : "Unavailable Section")
+                                </span>
+                            </li>
+
+                            <li class="wn-breadcrumb-item wn-breadcrumb-item-current"
+                                aria-current="page">
+                                <span class="wn-breadcrumb-text">
+                                    @(rtl ? "صفحه جاری" : "Current Page")
+                                </span>
+                            </li>
+
+                        </ol>
+                    </nav>
+
+                </fieldset>
+
+              
+                <fieldset>
+                    <legend>
+                        @(rtl ? "پس زمینه" : "Background Item")
+                    </legend>
+
+                    <nav class="wn-breadcrumb wn-breadcrumb-pill"
+                         aria-label="Breadcrumb">
+
+                        <ol class="wn-breadcrumb-list">
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/" class="wn-breadcrumb-link">
+                                    @(rtl ? "خانه" : "Home")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item">
+                                <a href="/settings" class="wn-breadcrumb-link">
+                                    @(rtl ? "تنظیمات" : "Settings")
+                                </a>
+                            </li>
+
+                            <li class="wn-breadcrumb-item wn-breadcrumb-item-current"
+                                aria-current="page">
+                                <span class="wn-breadcrumb-text">
+                                    @(rtl ? "حساب کاربری" : "Account")
+                                </span>
+                            </li>
+
+                        </ol>
+                    </nav>
+
+                </fieldset>
+            </section>
+
+        </div>
+    }
+
+</div>

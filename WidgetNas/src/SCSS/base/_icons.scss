@@ -1,0 +1,442 @@
+@use "../core/variables" as *;
+@use "../core/mixins" as *;
+
+@layer wn-base {
+
+    // ========================================
+    // ICON BASE
+    // ========================================
+
+    .wn-icon {
+        display: inline-block;
+        width: var(--wn-icon-size, 1em);
+        height: var(--wn-icon-size, 1em);
+        flex-shrink: 0;
+        vertical-align: -0.125em;
+        background-color: var(--wn-icon-color);
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: 100% 100%;
+    }
+
+    // ========================================
+    // ICON COLORS
+    // ========================================
+
+    .wn-icon-muted {
+        background-color: var(--wn-icon-muted);
+    }
+
+    .wn-icon-subtle {
+        background-color: var(--wn-icon-subtle);
+    }
+
+    .wn-icon-primary {
+        background-color: var(--wn-icon-primary);
+    }
+
+    .wn-icon-secondary {
+        background-color: var(--wn-icon-secondary);
+    }
+
+    .wn-icon-success {
+        background-color: var(--wn-icon-success);
+    }
+
+    .wn-icon-info {
+        background-color: var(--wn-icon-info);
+    }
+
+    .wn-icon-warning {
+        background-color: var(--wn-icon-warning);
+    }
+
+    .wn-icon-danger {
+        background-color: var(--wn-icon-danger);
+    }
+
+    .wn-icon-error {
+        background-color: var(--wn-icon-error);
+    }
+
+    // ========================================
+    // ICON STATES
+    // ========================================
+
+    .wn-icon-hover {
+        background-color: var(--wn-icon-hover);
+    }
+
+    .wn-icon-active {
+        background-color: var(--wn-icon-active);
+    }
+
+    .wn-icon-focus {
+        background-color: var(--wn-icon-focus);
+    }
+
+    .wn-icon-selected {
+        background-color: var(--wn-icon-selected);
+    }
+
+    .wn-icon-disabled {
+        background-color: var(--wn-icon-disabled);
+    }
+
+    .wn-icon-readonly {
+        background-color: var(--wn-icon-readonly);
+    }
+
+    @include size-classes('wn-icon-size') using ($value) {
+        --wn-icon-size: #{$value};
+    }
+
+    // ========================================
+    // ICONS
+    // ========================================
+
+
+    .wn-icon-a {
+        mask-image: url("#{$icon-path}a");
+    }
+
+    .wn-icon-align-center {
+        mask-image: url("#{$icon-path}align-center");
+    }
+
+    .wn-icon-align-justify {
+        mask-image: url("#{$icon-path}align-justify");
+    }
+
+    .wn-icon-align-left {
+        mask-image: url("#{$icon-path}align-left");
+    }
+
+    .wn-icon-angle-small-down {
+        mask-image: url("#{$icon-path}angle-small-down");
+    }
+
+    .wn-icon-angle-small-left {
+        mask-image: url("#{$icon-path}angle-small-left");
+    }
+
+    .wn-icon-angle-small-right {
+        mask-image: url("#{$icon-path}angle-small-right");
+    }
+
+    .wn-icon-angle-small-up {
+        mask-image: url("#{$icon-path}angle-small-up");
+    }
+
+    .wn-icon-arrow-down-from-line {
+        mask-image: url("#{$icon-path}arrow-down-from-line");
+    }
+
+    .wn-icon-arrow-left-from-line {
+        mask-image: url("#{$icon-path}arrow-left-from-line");
+    }
+
+    .wn-icon-arrow-right-from-line {
+        mask-image: url("#{$icon-path}arrow-right-from-line");
+    }
+
+    .wn-icon-arrow-up-from-line {
+        mask-image: url("#{$icon-path}arrow-up-from-line");
+    }
+
+    .wn-icon-arrow-up-from-square {
+        mask-image: url("#{$icon-path}arrow-up-from-square");
+    }
+
+    .wn-icon-artificial-intelligence {
+        mask-image: url("#{$icon-path}artificial-intelligence");
+    }
+
+    .wn-icon-bold {
+        mask-image: url("#{$icon-path}bold");
+    }
+
+    .wn-icon-check-circle {
+        mask-image: url("#{$icon-path}check-circle");
+    }
+
+    .wn-icon-checkbox-checked {
+        mask-image: url("#{$icon-path}checkbox-checked");
+    }
+
+    .wn-icon-checkbox {
+        mask-image: url("#{$icon-path}checkbox");
+    }
+
+    .wn-icon-circle-fill {
+        mask-image: url("#{$icon-path}circle-fill");
+    }
+
+    .wn-icon-circle-radio-button {
+        mask-image: url("#{$icon-path}circle-radio-button");
+    }
+
+    .wn-icon-circle-xmark {
+        mask-image: url("#{$icon-path}circle-xmark");
+    }
+
+    .wn-icon-circle {
+        mask-image: url("#{$icon-path}circle");
+    }
+
+    .wn-icon-copy-alt {
+        mask-image: url("#{$icon-path}copy-alt");
+    }
+
+    .wn-icon-cross-small {
+        mask-image: url("#{$icon-path}cross-small");
+    }
+
+    .wn-icon-dark-mode-alt {
+        mask-image: url("#{$icon-path}dark-mode-alt");
+    }
+
+    .wn-icon-diamond-exclamation {
+        mask-image: url("#{$icon-path}diamond-exclamation");
+    }
+
+    .wn-icon-download {
+        mask-image: url("#{$icon-path}download");
+    }
+
+    .wn-icon-eraser {
+        mask-image: url("#{$icon-path}eraser");
+    }
+
+    .wn-icon-exclamation {
+        mask-image: url("#{$icon-path}exclamation");
+    }
+
+    .wn-icon-file-edit {
+        mask-image: url("#{$icon-path}file-edit");
+    }
+
+    .wn-icon-file-zip-save {
+        mask-image: url("#{$icon-path}file-zip-save");
+    }
+
+    .wn-icon-file-zipper {
+        mask-image: url("#{$icon-path}file-zipper");
+    }
+
+    .wn-icon-file {
+        mask-image: url("#{$icon-path}file");
+    }
+
+    .wn-icon-fill {
+        mask-image: url("#{$icon-path}fill");
+    }
+
+    .wn-icon-folder-open {
+        mask-image: url("#{$icon-path}folder-open");
+    }
+
+    .wn-icon-folder {
+        mask-image: url("#{$icon-path}folder");
+    }
+
+    .wn-icon-full-screen {
+        mask-image: url("#{$icon-path}full-screen");
+    }
+
+    .wn-icon-grid {
+        mask-image: url("#{$icon-path}grid");
+    }
+
+    .wn-icon-hexagon-exclamation {
+        mask-image: url("#{$icon-path}hexagon-exclamation");
+    }
+
+    .wn-icon-horizontal-rule {
+        mask-image: url("#{$icon-path}horizontal-rule");
+    }
+
+    .wn-icon-html-file {
+        mask-image: url("#{$icon-path}html-file");
+    }
+
+    .wn-icon-indent {
+        mask-image: url("#{$icon-path}indent");
+    }
+
+    .wn-icon-info {
+        mask-image: url("#{$icon-path}info");
+    }
+
+    .wn-icon-interrogation {
+        mask-image: url("#{$icon-path}interrogation");
+    }
+
+    .wn-icon-italic {
+        mask-image: url("#{$icon-path}italic");
+    }
+
+    .wn-icon-link-alt {
+        mask-image: url("#{$icon-path}link-alt");
+    }
+
+    .wn-icon-link-slash-alt {
+        mask-image: url("#{$icon-path}link-slash-alt");
+    }
+
+    .wn-icon-list {
+        mask-image: url("#{$icon-path}list");
+    }
+
+    .wn-icon-microchip-ai {
+        mask-image: url("#{$icon-path}microchip-ai");
+    }
+
+    .wn-icon-mode-portrait {
+        mask-image: url("#{$icon-path}mode-portrait");
+    }
+
+    .wn-icon-number-list {
+        mask-image: url("#{$icon-path}number-list");
+    }
+
+    .wn-icon-octagon-xmark {
+        mask-image: url("#{$icon-path}octagon-xmark");
+    }
+
+    .wn-icon-outdent {
+        mask-image: url("#{$icon-path}outdent");
+    }
+
+    .wn-icon-paint-brush {
+        mask-image: url("#{$icon-path}paint-brush");
+    }
+
+    .wn-icon-paragraph-left {
+        mask-image: url("#{$icon-path}paragraph-left");
+    }
+
+    .wn-icon-paragraph-right {
+        mask-image: url("#{$icon-path}paragraph-right");
+    }
+
+    .wn-icon-paste {
+        mask-image: url("#{$icon-path}paste");
+    }
+
+    .wn-icon-photo-film-music {
+        mask-image: url("#{$icon-path}photo-film-music");
+    }
+
+    .wn-icon-picture {
+        mask-image: url("#{$icon-path}picture");
+    }
+
+    .wn-icon-plus {
+        mask-image: url("#{$icon-path}plus");
+    }
+
+    .wn-icon-question-square {
+        mask-image: url("#{$icon-path}question-square");
+    }
+
+    .wn-icon-redo-alt {
+        mask-image: url("#{$icon-path}redo-alt");
+    }
+
+    .wn-icon-refresh {
+        mask-image: url("#{$icon-path}refresh");
+    }
+
+    .wn-icon-scissors {
+        mask-image: url("#{$icon-path}scissors");
+    }
+
+    .wn-icon-shield-exclamation {
+        mask-image: url("#{$icon-path}shield-exclamation");
+    }
+
+    .wn-icon-shield-xmark {
+        mask-image: url("#{$icon-path}shield-xmark");
+    }
+
+    .wn-icon-square-code {
+        mask-image: url("#{$icon-path}square-code");
+    }
+
+    .wn-icon-square-exclamation {
+        mask-image: url("#{$icon-path}square-exclamation");
+    }
+
+    .wn-icon-square-minus {
+        mask-image: url("#{$icon-path}square-minus");
+    }
+
+    .wn-icon-square-plus {
+        mask-image: url("#{$icon-path}square-plus");
+    }
+
+    .wn-icon-square-x {
+        mask-image: url("#{$icon-path}square-x");
+    }
+
+    .wn-icon-strikethrough {
+        mask-image: url("#{$icon-path}strikethrough");
+    }
+
+    .wn-icon-subscript {
+        mask-image: url("#{$icon-path}subscript");
+    }
+
+    .wn-icon-superscript {
+        mask-image: url("#{$icon-path}superscript");
+    }
+
+    .wn-icon-align-right {
+        mask-image: url("#{$icon-path}align-right");
+    }
+
+    .wn-icon-text {
+        mask-image: url("#{$icon-path}text");
+    }
+
+    .wn-icon-trash-xmark {
+        mask-image: url("#{$icon-path}trash-xmark");
+    }
+
+    .wn-icon-triangle-warning {
+        mask-image: url("#{$icon-path}triangle-warning");
+    }
+
+    .wn-icon-underline {
+        mask-image: url("#{$icon-path}underline");
+    }
+
+    .wn-icon-undo-alt {
+        mask-image: url("#{$icon-path}undo-alt");
+    }
+
+    .wn-icon-upload {
+        mask-image: url("#{$icon-path}upload");
+    }
+
+    .wn-icon-user {
+        mask-image: url("#{$icon-path}user");
+    }
+
+    .wn-icon-users-alt {
+        mask-image: url("#{$icon-path}users-alt");
+    }
+
+    .wn-icon-users {
+        mask-image: url("#{$icon-path}users");
+    }
+
+    .wn-icon-window-alt {
+        mask-image: url("#{$icon-path}window-alt");
+    }
+    .wn-icon-disk {
+        mask-image: url("#{$icon-path}disk");
+    }
+
+}

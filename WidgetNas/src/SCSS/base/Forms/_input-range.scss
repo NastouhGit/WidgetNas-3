@@ -1,0 +1,122 @@
+@use "../../core/mixins";
+
+// ========================================
+// RRADIO
+// ========================================
+.wn-range,
+.wn-form input[type="range"] {
+    appearance: none;
+    height: 0.5em;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    transition: var(--wn-transition);
+
+    &::-webkit-slider-thumb {
+        width: 0.8em;
+        height: 0.8em;
+        background-color: var(--wn-element-selected-bg);
+        border: var(--wn-worder-width) solid var(--wn-element-selected-border);
+        border-radius: 50%;
+        transition: var(--wn-transition);
+        -webkit-appearance: none;
+        appearance: none;
+        margin-top: -0.25em;
+
+        &:active {
+            background-color: var(--wn-element-active-color);
+        }
+    }
+
+    &::-moz-range-thumb {
+        width: 0.8em;
+        height: 0.8em;
+        background-color: var(--wn-element-selected-bg);
+        border: var(--wn-worder-width) solid var(--wn-element-selected-border);
+        border-radius: 50%;
+        transition: var(--wn-transition);
+        -moz-appearance: none;
+        appearance: none;
+        margin-top: -0.25em;
+
+        &:active {
+            background-color: var(--wn-element-active-color);
+        }
+    }
+
+
+    &::-webkit-slider-runnable-track {
+        width: 100%;
+        height: 0.3em;
+        color: transparent;
+        cursor: pointer;
+        background-color: var(--wn-element-disabled-color);
+        border-color: transparent;
+        border-radius: 1em;
+    }
+
+    &::-moz-range-track {
+        width: 100%;
+        height: 0.3em;
+        color: transparent;
+        cursor: pointer;
+        background-color: var(--wn-element-disabled-color);
+        border-color: transparent;
+        border-radius: 1em;
+    }
+
+    &:focus {
+        outline: 0;
+
+        &::-webkit-slider-thumb {
+            border: var(--wn-border-width);
+            border-color: var(--wn-divider-color);
+            box-shadow: var(--wn-element-box-shadow);
+        }
+
+        &::-moz-range-thumb {
+            border: var(--wn-border-width);
+            border-color: var(--wn-divider-color);
+            box-shadow: var(--wn-element-box-shadow);
+        }
+    }
+
+
+    &[disabled],
+    &.disabled,
+    :disabled {
+        @include mixins.disabled-element;
+
+        &::-webkit-slider-thumb {
+            background-color: var(--wn-element-disabled-bg);
+            border: var(--wn-worder-width) solid var(--wn-element-disabled-bg);
+        }
+
+        &::-moz-range-thumb {
+            background-color: var(--wn-element-disabled-bg);
+            border: var(--wn-worder-width) solid var(--wn-element-disabled-bg);
+        }
+    }
+
+    @container style(--wn-field-state: disabled) {
+        @include mixins.disabled-element;
+
+        &::-webkit-slider-thumb {
+            background-color: var(--wn-element-disabled-bg);
+            border: var(--wn-worder-width) solid var(--wn-element-disabled-bg);
+        }
+
+        &::-moz-range-thumb {
+            background-color: var(--wn-element-disabled-bg);
+            border: var(--wn-worder-width) solid var(--wn-element-disabled-bg);
+        }
+    }
+
+    &[readonly],
+    &.readonly {
+        @include mixins.readonly-element;
+    }
+
+    @container style(--wn-field-state: readonly) {
+        @include mixins.readonly-element;
+    }
+}

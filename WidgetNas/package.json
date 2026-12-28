@@ -1,0 +1,24 @@
+{
+  "scripts": {
+    "build:ts": "tsc",
+    "build:css": "sass src/scss/widgetnas.scss wwwroot/lib/widgetnas/css/widgetnas.css --no-source-map",
+    "build:icons": "svg-sprite --config svg-sprite.config.json src/scss/icons/*.svg",
+    "min:js": "esbuild src/ts/widgetnas.ts --bundle --minify --format=esm --target=es2022 --outfile=wwwroot/lib/widgetnas/js/widgetnas.min.js",
+    "min:css": "sass src/scss/widgetnas.scss wwwroot/lib/widgetnas/css/widgetnas.min.css --style=compressed --no-source-map",
+    "build": "npm run build:ts && npm run build:css && npm run build:icons",
+    "build:prod": "tsc --noEmit && npm run min:js && npm run min:css && npm run build:icons",
+    "ts": "tsc --watch",
+    "css": "sass --watch src/scss/widgetnas.scss:wwwroot/lib/widgetnas/css/widgetnas.css",
+    "icons": "npm run build:icons",
+    "icons:watch": "chokidar \"src/scss/icons/**/*.svg\" -c \"npm run build:icons\"",
+    "all": "npm run build:icons && concurrently --kill-others-on-fail --names TS,CSS,ICONS \"npm run ts\" \"npm run css\" \"npm run icons:watch\""
+  },
+  "devDependencies": {
+    "chokidar-cli": "^3.0.0",
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "sass": "^2.2.0",
+    "svg-sprite": "^2.0.4",
+    "typescript": "^7.1.2"
+  }
+}

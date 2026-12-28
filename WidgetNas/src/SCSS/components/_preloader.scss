@@ -1,0 +1,48 @@
+// WidgetNas 3: Full-screen preloader overlay.
+// The overlay covers the viewport while the app boots. The spinner is
+// centered with a fixed box so it works regardless of content size.
+//
+// Usage:
+//   <div class="wn-preloader" id="app-preloader">
+//       <div class="wn-preloader__loader">
+//           <div class="wn-preloader__spinner">…</div>
+//       </div>
+//   </div>
+//
+// Add .is-hidden (or .hide legacy) to dismiss.
+@use "sass:map";
+@use "../core/variables" as variables;
+
+.wn-preloader {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: var(--wn-overlay-bg, rgb(17 24 39 / 45%));
+    opacity: 0.95;
+    z-index: 99999;
+
+    &.is-hidden,
+    &.hide {
+        display: none;
+        opacity: 0;
+    }
+}
+
+.wn-preloader__loader {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+.wn-preloader__spinner {
+    width: 10rem;
+    height: 10rem;
+    pointer-events: none;
+    direction: ltr;
+    z-index: map.get(variables.$zindexes, alltop);
+}

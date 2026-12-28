@@ -1,0 +1,18 @@
+@layer wn-base {
+
+    .wn-body {
+        margin: 0;
+        font-family: var(--wn-font-family);
+        font-size: var(--wn-font-size);
+        font-weight: var(--wn-font-weight);
+        line-height: var(--wn-line-height);
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+        color: var(--wn-body-color);
+        background: var(--wn-body-bg);
+        transition: color var(--wn-transition), background-color var(--wn-transition);
+        min-width: 320px;
+        text-rendering: optimizeLegibility;
+    }
+}

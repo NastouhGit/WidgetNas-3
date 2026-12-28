@@ -1,0 +1,50 @@
+@page
+@{
+    ViewData["Title"] = "Layout utilities";
+}
+
+<header>
+    <h1>چیدمان و کلاس‌های Layout</h1>
+    <p>کلاس‌های این صفحه از <code>src/SCSS/layout</code> می‌آیند و ساختارهای واکنش‌گرا با Flexbox و CSS Grid را فراهم می‌کنند.</p>
+</header>
+
+<section class="wn-prose">
+    <h2>Container و ردیف‌بندی</h2>
+    <p><code>.wn-container</code> محتوای صفحه را با حداکثر عرض وابسته به breakpoint و padding افقی نگه می‌دارد؛ <code>.wn-container-fluid</code> در همهٔ اندازه‌ها تمام عرض را می‌گیرد.</p>
+    <p><code>.wn-row</code> ردیف Flex با قابلیت wrap است. برای ستون‌ها از <code>.wn-col</code> (عرض انعطاف‌پذیر)، <code>.wn-col-auto</code> یا <code>.wn-col-1</code> تا <code>.wn-col-12</code> استفاده کنید. <code>.wn-row-cols-2</code> تا <code>.wn-row-cols-12</code> تعداد ستون‌های فرزند را تعیین می‌کنند؛ <code>.wn-row-cols-auto</code> عرض طبیعی می‌دهد.</p>
+    <div class="wn-container wn-border wn-p-3">
+        <div class="wn-row wn-gap-50">
+            <div class="wn-col-12 wn-col-6-m wn-bg-primary wn-text-start wn-p-3">ستون ۶ از ۱۲ در breakpoint m به بعد</div>
+            <div class="wn-col-12 wn-col-6-m wn-bg-muted wn-p-3">ستون دوم</div>
+        </div>
+    </div>
+    <pre><code>&lt;div class="wn-container"&gt;
+  &lt;div class="wn-row wn-gap-50"&gt;
+    &lt;div class="wn-col-12 wn-col-6-m"&gt;...&lt;/div&gt;
+    &lt;div class="wn-col-12 wn-col-6-m"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+    <h2>CSS Grid و فاصلهٔ شبکه</h2>
+    <p><code>.wn-grid</code> شبکهٔ ۱۲ ستونی می‌سازد. <code>.wn-grid-cols-1</code> تا <code>.wn-grid-cols-12</code> تعداد ستون‌ها را عوض می‌کنند؛ <code>.wn-grid-col-1..12</code> و <code>.wn-grid-row-1..12</code> span فرزند را تنظیم می‌کنند؛ <code>.wn-grid-start-1..12</code> محل شروع ستون، و <code>.wn-grid-col-auto|full</code> و <code>.wn-grid-cols-none</code> حالت‌های ویژه‌اند. کلاس‌های فاصلهٔ grid عبارت‌اند از <code>.wn-gap-0</code>، <code>.wn-gap-25</code>، <code>.wn-gap-50</code>، <code>.wn-gap-100</code>، <code>.wn-gap-150</code> و <code>.wn-gap-300</code>؛ پسوندهای <code>-x</code> و <code>-y</code> فاصله را فقط در یک محور اعمال می‌کنند.</p>
+    <div class="wn-grid wn-grid-cols-3 wn-gap-50">
+        <div class="wn-bg-muted wn-p-3">grid 1</div><div class="wn-bg-muted wn-p-3">grid 2</div><div class="wn-bg-muted wn-p-3">grid 3</div>
+    </div>
+
+    <h2>Flexbox</h2>
+    <p>روی والد از <code>.wn-flex-row|row-reverse|column|column-reverse</code> و <code>.wn-flex-wrap|nowrap|wrap-reverse</code> استفاده کنید. ترازها با <code>.wn-justify-content-start|center|end|between|around|evenly</code>، <code>.wn-align-items-*</code> و <code>.wn-align-content-*</code> تنظیم می‌شوند؛ فرزند می‌تواند <code>.wn-align-self-*</code>، <code>.wn-flex-grow-0|1</code>، <code>.wn-flex-shrink-0|1</code>، <code>.wn-flex-fill</code>، <code>.wn-order-first</code>/<code>.wn-order-last</code> یا <code>.wn-order-0</code> تا <code>.wn-order-12</code> داشته باشد.</p>
+    <div class="wn-d-flex wn-flex-wrap wn-justify-content-between wn-align-items-center wn-gap-50 wn-border wn-p-3">
+        <span class="wn-bg-muted wn-p-2">آغاز</span><span class="wn-bg-primary wn-text-start wn-p-2">میانه</span><span class="wn-bg-muted wn-p-2">پایان</span>
+    </div>
+
+    <h2>Display، موقعیت و سرریز</h2>
+    <p><code>.wn-d-none|block|inline|inline-block|flex|inline-flex|grid|inline-grid</code> نوع نمایش را عوض می‌کنند. موقعیت با <code>.wn-position-static|relative|absolute|fixed|sticky</code> و inset با <code>.wn-inset-0|auto|full</code>، <code>.wn-top-0</code>، <code>.wn-right-0</code>، <code>.wn-bottom-0</code> و <code>.wn-left-0</code> کنترل می‌شود. <code>.wn-z-dropdown</code>، <code>.wn-z-sticky</code>، <code>.wn-z-fixed</code>، <code>.wn-z-modal</code> و <code>.wn-z-tooltip</code> لایه‌بندی را تنظیم می‌کنند.</p>
+    <p><code>.wn-overflow-auto|hidden|visible|clip|scroll</code> و نسخه‌های <code>.wn-overflow-x-*</code> و <code>.wn-overflow-y-*</code> سرریز را در هر محور مدیریت می‌کنند. این گروه‌ها همچنین پسوندهای responsive دارند.</p>
+
+    <h2>تصویر و نسبت ابعاد</h2>
+    <p><code>.wn-aspect-square</code>، <code>.wn-aspect-video</code>، <code>.wn-aspect-photo</code>، <code>.wn-aspect-wide</code> و <code>.wn-aspect-auto</code> نسبت قاب را تنظیم می‌کنند. برای نحوهٔ پرشدن رسانه از <code>.wn-object-contain|cover|fill|none|scale-down</code> استفاده کنید.</p>
+    <div class="wn-aspect-video wn-bg-muted wn-d-grid wn-align-items-center wn-justify-content-center wn-rounded">قاب 16:9</div>
+
+    <h2>پسوندهای واکنش‌گرا</h2>
+    <p>کلاس‌های grid، flex، display، position، overflow و aspect/object از پسوندهای <code>-s</code>، <code>-m</code> و <code>-l</code> پشتیبانی می‌کنند (به‌ترتیب از 430px، 768px و 1200px). برای نمونه <code>.wn-d-none wn-d-block-m</code> در نمایشگرهای m به بالا عنصر را نشان می‌دهد. کلاس‌های z-index و utilityهای عمومیِ خارج از این گروه responsive نیستند.</p>
+</section>

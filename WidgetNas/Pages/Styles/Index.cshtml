@@ -1,0 +1,50 @@
+@page
+@{
+    ViewData["Title"] = "Style guide";
+}
+
+<header>
+    <h1>راهنمای استایل‌های WidgetNas 3</h1>
+    <p>
+        این راهنما نمونه‌های قابل اجرا و نام کلاس‌های موجود در فایل‌های SCSS را
+        به تفکیک گروه نمایش می‌دهد. کلاس‌های اختیاری را روی عنصر HTML قرار دهید؛
+        برای کنترل‌های بومی فرم، بسیاری از استایل‌ها با <code>.wn-form</code> فعال می‌شوند.
+    </p>
+    <p>
+        پالت رنگ و حالت روشن/تیره از کنترل‌های بالای صفحه قابل تغییر است.
+        صفحه‌های نمونه در صورت امکان هم‌زمان حالت RTL و LTR را نشان می‌دهند.
+    </p>
+</header>
+
+<div class="wn-row">
+    <div class="wn-col-12 wn-col-6-m">
+        <section class="wn-prose">
+            <h2>کامپوننت‌ها و عناصر</h2>
+            <ul>
+                <li><a href="/Styles/Buttons">دکمه‌ها و نوار ابزار</a> — واریانت‌ها، گروه‌ها، آیکون و تصویر.</li>
+                <li><a href="/Styles/FormControls">کنترل‌های فرم</a> — ورودی‌های بومی، وضعیت‌ها و جهت نوشتار.</li>
+                <li><a href="/Styles/Display">پیام‌ها و وضعیت‌ها</a> — alert، notice، badge، status، empty state و progress.</li>
+                <li><a href="/Styles/Breadcrumb">مسیر راهنما</a> — ساختار، جداکننده‌ها و حالت جاری.</li>
+                <li><a href="/Styles/Components">آیکون و پیش‌بارگذار</a> — کلاس‌های آیکون و ساختار preloader.</li>
+                <li><a href="/Styles/Elements">عناصر و متن غنی</a> — تصویر، کد، جدول، عناصر معنایی و <code>.wn-prose</code>.</li>
+            </ul>
+        </section>
+    </div>
+    <div class="wn-col-12 wn-col-6-m">
+        <section class="wn-prose">
+            <h2>کلاس‌های کمکی</h2>
+            <ul>
+                <li><a href="/Styles/Layout">چیدمان</a> — container، grid، flex، display، position و اندازهٔ رسانه.</li>
+                <li><a href="/Styles/Utilities">ابزارهای عمومی</a> — فاصله، اندازه، رنگ، تایپوگرافی، کادر و نمایش.</li>
+                <li><a href="/Styles/Themes">تم و رنگ</a> — پالت‌ها، حالت روشن/تیره و کلاس‌های رنگ معنایی.</li>
+                <li><a href="/Styles/Animations">انیمیشن</a> — پیش‌نمایش تعاملی و کلاس‌های انیمیشن قابل استفاده.</li>
+            </ul>
+            <aside class="wn-notice wn-info">
+                <p class="wn-notice-message">
+                    فایل <code>widgetnas.utilities.css</code> شامل بخشی از کلاس‌های کمکی است؛
+                    این پروژه آن را همراه با <code>widgetnas.css</code> بارگذاری می‌کند.
+                </p>
+            </aside>
+        </section>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+@use "../../core/mixins";
+
+.wn-file,
+.wn-form input[type=file] {
+    overflow: hidden;
+    direction: ltr;
+
+    ::file-selector-button {
+        font: inherit;
+    }
+
+    ::-webkit-file-upload-button {
+        font: inherit;
+        -webkit-appearance: button;
+    }
+
+    &::-webkit-file-upload-button,
+    &::file-selector-button {
+        border-color: var(--wn-element-selected-border);
+        background-color: var(--wn-element-selected-bg);
+        color: var(--wn-element-selected-color);
+        border-radius: var(--wn-border-radius);
+        pointer-events: none;
+    }
+
+    &:disabled,
+    &[disabled],
+    &.disabled {
+        @include mixins.disabled-element;
+
+        &::-webkit-file-upload-button,
+        &::file-selector-button {
+            background-color: var(--wn-element-disabled-bg) !important;
+            color: var(--wn-element-disabled-color) !important;
+        }
+    }
+}

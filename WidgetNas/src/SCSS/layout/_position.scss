@@ -1,0 +1,52 @@
+@use "sass:map";
+@use "../core/variables";
+
+@mixin wn-position-utilities($suffix: "") {
+    @each $name, $value in (static: static, relative: relative, absolute: absolute, fixed: fixed, sticky: sticky) {
+        .wn-position-#{$name}#{$suffix} {
+            position: $value !important;
+        }
+    }
+    // Inset shorthand — modern replacement for top/right/bottom/left.
+    .wn-inset-0#{$suffix} {
+        inset: 0 !important;
+    }
+
+    .wn-inset-auto#{$suffix} {
+        inset: auto !important;
+    }
+
+    .wn-inset-full#{$suffix} {
+        inset: 0 !important;
+    }
+    // Single-side values — still needed for sticky header / bottom sheet / etc.
+    @each $side in (top, right, bottom, left) {
+        @each $name, $value in (0: 0, auto: auto) {
+            .wn-#{$side}-#{$name}#{$suffix} {
+                #{$side}: $value !important;
+            }
+        }
+    }
+}
+
+// Called once without suffix. Do NOT call inside mixins.media() loop.
+// z-index is a global stacking layer; changing it per breakpoint is almost always a bug.
+@mixin wn-zindex-utilities() {
+    @each $name, $value in variables.$zindexes {
+        .wn-z-#{$name} {
+            z-index: $value !important;
+        }
+    }
+
+    .wn-z-0 {
+        z-index: 0 !important;
+    }
+
+    .wn-z-auto {
+        z-index: auto !important;
+    }
+
+    .wn-isolate {
+        isolation: isolate !important;
+    }
+}

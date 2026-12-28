@@ -1,0 +1,39 @@
+$breakpoints: (xs:0, s: 430px, m: 576px, l: 768px, xl: 992px, xxl: 1200px ) !default;
+$sizes: (xs:0.3em, s: 0.7em, m: 1em, l: 1.3em, xl: 0.7em, xxl: 2em ) !default;
+$media: ( s: 430px, m: 768px, l: 1200px ) !default;
+
+$container-widths: ( xs: 100%, s: 100%, m: 540px, l: 720px, xl: 960px, xxl: 1140px ) !default;
+
+$grid-columns: 12 !default;
+
+$spacing-scale: (0: 0, 1: 0.25rem, 2: 0.5rem, 3: 0.75rem, 4: 1rem, 5: 1.5rem, 6: 2rem, 7: 3rem) !default;
+
+
+
+$padding-inline: 0.5rem;
+$padding-block: 0.375rem;
+$border-radius: 0.25rem;
+$font-size: 1rem;
+
+
+$zindexes: ( dropdown: 2000, sticky: 2020, fixed: 2030, modal: 2050, tooltip: 2070, alltop: 2900 ) !default;
+
+$icon-path: "../icons/sprite.svg#icon-";
+
+// WidgetNas 3: Size utility scales.
+// Separate scales per unit — mixing them causes giant CSS output.
+
+// px/percent: 5, 10, ..., 100
+$wn-size-values-px: (5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100) !default;
+
+// percent: same scale + 25/50/75/100 for common needs
+$wn-size-values-percent: (5, 10, 15, 20, 25, 30, 33, 40, 50, 60, 66, 70, 75, 80, 90, 100) !default;
+
+// rem: 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4  — written as value * 0.01 in the mixin
+$wn-size-values-rem: (25, 50, 75, 100, 150, 200, 300, 400) !default;
+
+// em: same as rem scale
+$wn-size-values-em: (25, 50, 75, 100, 150, 200) !default;
+
+// vw/vh
+$wn-size-values-viewport: (5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100) !default;

@@ -1,0 +1,34 @@
+@page
+@{
+    ViewData["Title"] = "Themes and colors";
+}
+
+<header>
+    <h1>تم‌ها و رنگ‌های معنایی</h1>
+    <p>رنگ کامپوننت‌ها از متغیرهای CSS تم می‌آید؛ کنترل‌های پالت و حالت بالای صفحه همین ویژگی‌های ریشهٔ سند را تغییر می‌دهند.</p>
+</header>
+
+<section class="wn-prose">
+    <h2>انتخاب پالت و حالت</h2>
+    <p>پالت با <code>data-wn-color-theme</code> و حالت با <code>data-wn-theme</code> روی عنصر ریشه تنظیم می‌شوند. پالت‌های موجود: <code>default</code>، <code>blue</code>، <code>red</code>، <code>green</code> و <code>yellow</code>. حالت‌ها: <code>light</code> و <code>dark</code>؛ حالت <code>system</code> نیز در SCSS برای پیروی از ترجیح سیستم پشتیبانی شده است.</p>
+    <pre><code>&lt;html data-wn-color-theme="blue" data-wn-theme="dark"&gt;</code></pre>
+    <p>تغییر انتخاب در سربرگ در مرورگر ذخیره می‌شود. هر پالت متغیرهای surface، متن، border، حالت‌های تعاملی و رنگ‌های معنایی را بازتعریف می‌کند.</p>
+
+    <h2>کلاس‌های variant</h2>
+    <p>کلاس‌های <code>.wn-primary</code>، <code>.wn-secondary</code>، <code>.wn-third</code>، <code>.wn-success</code>، <code>.wn-info</code>، <code>.wn-warning</code>، <code>.wn-danger</code> و <code>.wn-error</code> متغیرهای رنگ عنصر را تنظیم می‌کنند؛ آن‌ها را روی کامپوننت‌هایی مانند دکمه، alert یا badge بگذارید. پسوندهای <code>-bg</code> و <code>-text</code> (برای مثال <code>.wn-primary-bg</code> و <code>.wn-success-text</code>) مستقیماً پس‌زمینه یا متن را رنگ می‌کنند.</p>
+    <div class="wn-row wn-gap-50">
+        <button class="wn-button wn-primary">Primary</button><button class="wn-button wn-secondary">Secondary</button>
+        <button class="wn-button wn-success">Success</button><button class="wn-button wn-info">Info</button>
+        <button class="wn-button wn-warning">Warning</button><button class="wn-button wn-danger">Danger</button>
+    </div>
+
+    <h2>توکن‌های رایج</h2>
+    <p>استفاده از متغیرها به‌جای رنگ ثابت کمک می‌کند component با هر پالت و حالت روشن/تیره هماهنگ بماند.</p>
+    <ul>
+        <li><code>--wn-body-bg</code> و <code>--wn-body-color</code>: زمینه و متن صفحه.</li>
+        <li><code>--wn-surface</code>، <code>--wn-surface-text</code> و <code>--wn-surface-muted</code>: سطح و متن آن.</li>
+        <li><code>--wn-border-color</code> و <code>--wn-border-radius</code>: کادر و گوشه‌ها.</li>
+        <li><code>--wn-primary-bg</code>، <code>--wn-success-bg</code>، <code>--wn-warning-bg</code> و <code>--wn-danger-bg</code>: رنگ‌های معنایی.</li>
+    </ul>
+    <p><code>.wn-body</code> کلاس پایهٔ سطح صفحه است و فونت، رنگ متن/پس‌زمینه و حداقل ارتفاع viewport را از همین توکن‌ها می‌گیرد؛ آن را روی عنصر <code>body</code> قرار دهید.</p>
+</section>

@@ -1,0 +1,32 @@
+@page
+@{
+    ViewData["Title"] = "Components";
+}
+
+<header>
+    <h1>آیکون‌ها و پیش‌بارگذار</h1>
+    <p>این صفحه اجزای عمومی‌ای را معرفی می‌کند که در صفحه‌های دیگر هم قابل ترکیب هستند.</p>
+</header>
+
+<section class="wn-prose">
+    <h2>آیکون‌ها</h2>
+    <p>کلاس پایهٔ <code>.wn-icon</code> اندازه و رنگ را از متغیرهای CSS می‌گیرد؛ آن را با یک کلاس نام آیکون ترکیب کنید. برای نمونه <code>.wn-icon-user</code>، <code>.wn-icon-file</code>، <code>.wn-icon-disk</code>، <code>.wn-icon-check-circle</code>، <code>.wn-icon-info</code>، <code>.wn-icon-triangle-warning</code>، <code>.wn-icon-trash-xmark</code> و <code>.wn-icon-align-center</code>. نام همهٔ آیکون‌های موجود بر اساس فایل‌های SVG پوشهٔ icons در SCSS ثبت شده است.</p>
+    <p>کلاس‌های رنگ شامل <code>.wn-icon-muted|subtle|primary|secondary|success|info|warning|danger|error</code> و وضعیت‌ها شامل <code>.wn-icon-hover|active|focus|selected|disabled|readonly</code> هستند. اندازه با خانوادهٔ <code>.wn-icon-size-{xs|s|m|l|xl|xxl}</code> تعیین می‌شود.</p>
+    <div class="wn-d-flex wn-align-items-center wn-gap-100 wn-bg-muted wn-p-3">
+        <i class="wn-icon wn-icon-user wn-icon-primary wn-icon-size-xl" aria-hidden="true"></i>
+        <i class="wn-icon wn-icon-check-circle wn-icon-success wn-icon-size-xl" aria-hidden="true"></i>
+        <i class="wn-icon wn-icon-triangle-warning wn-icon-warning wn-icon-size-xl" aria-hidden="true"></i>
+        <span>نمونهٔ آیکون با رنگ و اندازهٔ متفاوت</span>
+    </div>
+    <pre><code>&lt;i class="wn-icon wn-icon-user wn-icon-primary wn-icon-size-xl" aria-hidden="true"&gt;&lt;/i&gt;</code></pre>
+    <p>آیکون تزئینی را از فناوری کمکی مخفی کنید؛ برای دکمهٔ صرفاً آیکونی، نام دسترس‌پذیر را روی خود دکمه با <code>aria-label</code> قرار دهید.</p>
+
+    <h2>پیش‌بارگذار تمام‌صفحه</h2>
+    <p><code>.wn-preloader</code> یک لایهٔ ثابت روی viewport می‌سازد؛ <code>.wn-preloader__loader</code> محتوا را وسط‌چین می‌کند و <code>.wn-preloader__spinner</code> جای محتوای spinner را تعیین می‌کند. کلاس <code>.is-hidden</code> یا نام سازگار قدیمی <code>.hide</code> لایه را پنهان می‌کند.</p>
+    <pre><code>&lt;div class="wn-preloader" role="status" aria-label="در حال بارگذاری"&gt;
+  &lt;div class="wn-preloader__loader"&gt;
+    &lt;div class="wn-preloader__spinner"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <p class="wn-notice wn-warning"><span class="wn-notice-message">این overlay تمام‌صفحه است؛ تا پایان بارگذاری آن را با افزودن <code>.is-hidden</code> از نمایش خارج کنید.</span></p>
+</section>

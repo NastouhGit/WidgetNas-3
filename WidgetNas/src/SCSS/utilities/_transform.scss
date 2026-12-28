@@ -1,0 +1,5 @@
+@each $degree in (45, 90, 180, 270) {
+    .wn-rotate-#{$degree} {
+        transform: rotate(#{$degree}deg) !important;
+    }
+}

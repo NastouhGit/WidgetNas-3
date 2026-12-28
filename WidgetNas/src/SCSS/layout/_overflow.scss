@@ -1,0 +1,17 @@
+@use "sass:map";
+
+@mixin wn-overflow-utilities($suffix: "") {
+    @each $name, $value in (visible: visible, hidden: hidden, clip: clip, scroll: scroll, auto: auto) {
+        .wn-overflow-#{$name}#{$suffix} {
+            overflow: $value !important;
+        }
+
+        .wn-overflow-x-#{$name}#{$suffix} {
+            overflow-x: $value !important;
+        }
+
+        .wn-overflow-y-#{$name}#{$suffix} {
+            overflow-y: $value !important;
+        }
+    }
+}

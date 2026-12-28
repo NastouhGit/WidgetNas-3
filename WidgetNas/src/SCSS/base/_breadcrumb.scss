@@ -1,0 +1,137 @@
+.wn-breadcrumb {
+    display: block;
+    font-size: 0.875rem;
+    line-height: var(--wn-line-height);
+    // ========================================
+    // LIST
+    // ========================================
+    ul, ol,
+    .wn-breadcrumb-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    // ========================================
+    // ITEM
+    // ========================================
+    li,
+    .wn-breadcrumb-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        color: var(--wn-surface-muted);
+        // جداکننده بین آیتم‌ها (به جز اولی)
+        &:not(:first-child)::before {
+            content: "/";
+            color: var(--wn-border-strong);
+            font-size: 0.875em;
+            user-select: none;
+        }
+    }
+
+    .wn-breadcrumb-item-disabled {
+        color: var(--wn-body-muted-color);
+        pointer-events: none;
+        cursor: not-allowed;
+        opacity: 0.6;
+
+        .wn-breadcrumb-link {
+            color: inherit;
+            pointer-events: none;
+            cursor: not-allowed;
+
+            &:hover {
+                background-color: transparent;
+                color: inherit;
+            }
+        }
+    }
+    // ========================================
+    // LINK
+    // ========================================
+    .wn-breadcrumb-link {
+        color: var(--wn-link-color);
+        text-decoration: none;
+        border-radius: var(--wn-border-radius);
+        padding: 0.125rem 0.25rem;
+        transition: var(--wn-transition);
+
+        &:hover {
+            color: var(--wn-link-hover-color);
+            background-color: var(--wn-surface-muted);
+        }
+
+        &:focus-visible {
+            outline: var(--wn-outline-width) solid var(--wn-element-focus-border);
+            outline-offset: var(--wn-outline-offset);
+        }
+    }
+    // ========================================
+    // CURRENT (آخرین آیتم)
+    // ========================================
+    .wn-breadcrumb-item-current {
+        color: var(--wn-body-color);
+        font-weight: var(--wn-font-weight-medium);
+
+        .wn-breadcrumb-text {
+            padding: 0.125rem 0.25rem;
+        }
+    }
+    // ========================================
+    // SIZES
+    // ========================================
+    &.wn-breadcrumb-sm {
+        font-size: 0.75rem;
+    }
+
+    &.wn-breadcrumb-lg {
+        font-size: 1rem;
+    }
+    // ========================================
+    // SEPARATOR VARIANTS
+    // ========================================
+    &.wn-breadcrumb-sep-arrow {
+        .wn-breadcrumb-item:not(:first-child)::before {
+            content: "›";
+            font-size: 1.125em;
+        }
+    }
+
+    &.wn-breadcrumb-sep-dot {
+        .wn-breadcrumb-item:not(:first-child)::before {
+            content: "•";
+            font-size: 0.75em;
+        }
+    }
+    // ========================================
+    // PILL (پس‌زمینه برای هر آیتم)
+    // ========================================
+    &.wn-breadcrumb-pill {
+        .wn-breadcrumb-item {
+            padding: 0.25rem 0.5rem;
+            background-color: var(--wn-surface-muted);
+            border-radius: var(--wn-border-radius);
+
+            &:not(:first-child)::before {
+                content: none;
+            }
+        }
+
+        .wn-breadcrumb-item-current {
+            background-color: var(--wn-element-selected-bg);
+            color: var(--wn-element-selected-color);
+        }
+    }
+    // ========================================
+    // REDUCED MOTION
+    // ========================================
+    @media (prefers-reduced-motion: reduce) {
+        .wn-breadcrumb-link {
+            transition: none;
+        }
+    }
+}

@@ -1,0 +1,46 @@
+// Blur
+.wn-blur-sm {
+    filter: blur(2px);
+}
+
+.wn-blur {
+    filter: blur(4px);
+}
+
+.wn-blur-lg {
+    filter: blur(8px);
+}
+
+// Brightness
+.wn-brightness-75 {
+    filter: brightness(.75);
+}
+
+.wn-brightness-125 {
+    filter: brightness(1.25);
+}
+
+// Invert
+.wn-invert {
+    filter: invert(1);
+}
+
+// Black & white
+.wn-grayscale {
+    filter: grayscale(100%);
+}
+
+// Disabled appearance
+.wn-filter-disabled {
+    filter: grayscale(100%) brightness(1.08) contrast(.65);
+    opacity: .55;
+}
+
+// Reset filters
+.wn-filter-none {
+    filter: none;
+}
+
+.wn-drop-shadow {
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .2));
+}

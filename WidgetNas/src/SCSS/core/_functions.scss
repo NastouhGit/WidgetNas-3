@@ -1,0 +1,13 @@
+@use "sass:map";
+@use "sass:math";
+@use "variables";
+
+@function rem($px, $base: 16px) {
+  @return math.div($px, $base) * 1rem;
+}
+
+@function z-index($layer) {
+  @return map.get(variables.$zindexes, $layer);
+}
+
+

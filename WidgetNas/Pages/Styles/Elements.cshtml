@@ -1,0 +1,43 @@
+@page
+@{
+    ViewData["Title"] = "Elements";
+}
+
+<header>
+    <h1>عناصر HTML و متن غنی</h1>
+    <p>WidgetNas با استایل پایهٔ عناصر معنایی HTML و کلاس‌های کمکی تصویر و محتوای متنی، نمایش سازگار و راست‌به‌چپ را فراهم می‌کند.</p>
+</header>
+
+<section class="wn-prose">
+    <h2>محتوای متنی با wn-prose</h2>
+    <p>کلاس <code>.wn-prose</code> را روی wrapper محتوای تولیدشده از CMS یا ویرایشگر قرار دهید. فاصلهٔ پاراگراف‌ها، عنوان‌ها، لینک‌ها، فهرست‌ها، نقل‌قول، جدول، تصویر، کد و شکل را یک‌جا تنظیم می‌کند و عرض متن را برای خوانایی محدود می‌سازد.</p>
+    <article class="wn-prose wn-border wn-p-4">
+        <h3>نمونهٔ متن غنی</h3>
+        <p>یک متن دارای <strong>تأکید</strong>، <em>حالت مورب</em>، <mark>برجسته‌سازی</mark> و <a href="/Styles">پیوند</a>.</p>
+        <blockquote>نقل‌قول با خط کناری منطقی؛ در RTL و LTR در سمت درست قرار می‌گیرد.</blockquote>
+        <ul><li>فهرست ساده</li><li>بدون نیاز به کلاس اختصاصی</li></ul>
+    </article>
+
+    <h2>تصویر</h2>
+    <p>تصویرها و SVGها به‌صورت عمودی هم‌تراز می‌شوند. <code>.wn-img-fluid</code> تصویر را در عرض والد نگه می‌دارد؛ <code>.wn-img-start</code>، <code>.wn-img-end</code> و <code>.wn-img-center</code> موقعیت منطقی را تعیین می‌کنند. از <code>.wn-clearfix</code> روی والد تصویرهای float شده استفاده کنید. کلاس‌های فیزیکی قدیمی <code>.left</code> و <code>.right</code> deprecated هستند؛ <code>.img</code>، <code>.fluid</code>، <code>.start</code>، <code>.end</code> و <code>.center</code> نام‌های سازگاری قدیمی‌اند.</p>
+    <figure class="wn-w-50 wn-mw-100 wn-border wn-rounded wn-p-3">
+        <div class="wn-aspect-video wn-bg-muted wn-d-grid wn-align-items-center wn-justify-content-center">پیش‌نمایش تصویر 16:9</div>
+        <figcaption>نمونهٔ figure و figcaption؛ قاب از کلاس‌های Layout تشکیل شده است.</figcaption>
+    </figure>
+    <pre><code>&lt;img src="photo.jpg" alt="توضیح تصویر" class="wn-img-fluid wn-img-center wn-thumbnail" /&gt;</code></pre>
+    <p><code>.wn-thumbnail</code> قاب تصویر با پس‌زمینه و حاشیه می‌سازد؛ درون لینک یا همراه <code>.wn-thumbnail--interactive</code> حالت hover/focus می‌گیرد. برای حالت غیرفعال از <code>.is-disabled</code> یا <code>.disabled</code> استفاده کنید.</p>
+
+    <h2>کد و صفحه‌کلید</h2>
+    <p>عناصر بومی <code>code</code> و <code>samp</code> برای متن درون‌خطی، <code>pre</code> برای بلوک کد و <code>kbd</code> برای ورودی صفحه‌کلید استایل دارند؛ کلاس اختصاصی لازم نیست. جهت بلوک کد LTR تنظیم می‌شود.</p>
+    <pre><code>const ready = true;
+console.log(ready);</code></pre>
+    <p>میانبر نمونه: <kbd>Ctrl</kbd> + <kbd>S</kbd></p>
+
+    <h2>عناصر معنایی</h2>
+    <p><code>hr</code> جداکننده، <code>blockquote</code> نقل‌قول، <code>details</code>/<code>summary</code> بخش باز و بسته‌شونده و <code>table</code>/<code>th</code>/<code>td</code> جدول را بدون نیاز به کلاس اضافه استایل می‌کنند. فهرست‌ها استایل معنایی داخل <code>.wn-prose</code> می‌گیرند؛ فایل base مربوط به فهرست و رسانه در نسخهٔ فعلی کلاس اختصاصی دیگری تعریف نمی‌کند.</p>
+    <details><summary>نمایش جزئیات</summary><p>محتوای بومی details/summary که با کلیک باز و بسته می‌شود.</p></details>
+    <table>
+        <thead><tr><th>عنصر</th><th>کاربرد</th></tr></thead>
+        <tbody><tr><td>figure</td><td>رسانه و توضیح همراه</td></tr><tr><td>pre / code</td><td>نمایش قطعه‌کد</td></tr></tbody>
+    </table>
+</section>

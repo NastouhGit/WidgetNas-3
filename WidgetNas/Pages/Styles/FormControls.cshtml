@@ -1,0 +1,457 @@
+﻿@page
+@{
+    ViewData["Title"] = "Form Controls";
+}
+
+<header>
+    <h1>نمایش عناصر و کنترل‌های فرم</h1>
+
+    <p>
+        در این صفحه، تمامی عناصر استاندارد HTML که برای دریافت اطلاعات
+        در فرم‌ها استفاده می‌شوند، نمایش داده شده‌اند.
+        هدف این صفحه بررسی ظاهر پیش‌فرض کنترل‌ها در WidgetNas 3،
+        نحوه اعمال تم انتخاب‌شده و مقایسه رفتار آن‌ها در شرایط مختلف است.
+    </p>
+
+    <p>
+        کنترل‌ها در جهت‌های راست‌به‌چپ (RTL) و چپ‌به‌راست (LTR)
+        و در سه وضعیت عادی، غیرفعال و فقط‌خواندنی نمایش داده می‌شوند.
+    </p>
+
+    <aside>
+        <h2>راهنمای وضعیت کنترل‌ها</h2>
+        <ul>
+            <li><strong>Normal:</strong> امکان ورود و تغییر اطلاعات وجود دارد.</li>
+            <li><strong>Disabled:</strong> امکان تعامل با کنترل وجود ندارد.</li>
+            <li><strong>Readonly:</strong> مقدار کنترل قابل مشاهده است، اما قابل ویرایش نیست.</li>
+        </ul>
+    </aside>
+
+    <aside>
+        <h2>کلاس‌های فرم</h2>
+        <ul>
+            <li><code>.wn-form</code> را روی فرم قرار دهید تا کنترل‌های بومی و fieldsetهای داخل آن استایل شوند؛ <code>disabled</code> و <code>readonly</code> روی فرم، وضعیت فرزندان را هم منتقل می‌کنند.</li>
+            <li><code>.wn-input</code>، <code>.wn-select</code>، <code>.wn-checkbox</code> و <code>.wn-radio</code> کلاس‌های اختیاری کنترل‌های متن، انتخاب، checkbox و radio هستند؛ بیشتر کنترل‌های native داخل <code>.wn-form</code> بدون کلاس نیز استایل می‌شوند.</li>
+            <li><code>.wn-switch</code> ظاهر switch برای radio را فعال می‌کند؛ این کنترل باید داخل عنصر دارای <code>.wn-element</code> باشد. <code>.wn-file</code> و <code>.wn-range</code> برای ورودی فایل و محدوده هستند.</li>
+            <li><code>.wn-progress</code> برای نوار پیشرفت است؛ <code>meter</code> داخل فرم نیز استایل دارد و می‌تواند <code>.wn-meter-sm</code> یا <code>.wn-meter-lg</code> بگیرد. وضعیت‌های کنترل‌ها با attributeهای استاندارد <code>disabled</code> و <code>readonly</code> اعمال می‌شوند.</li>
+        </ul>
+    </aside>
+</header>
+
+<!-- ========================================= -->
+<!-- RTL - NORMAL -->
+<!-- ========================================= -->
+
+<div>
+    <label>
+        <input type="radio" id="normal" name="status" oninput="ChangeStatus('N')" checked />
+        عادی
+    </label>
+    <label>
+        <input type="radio" id="disabled" name="status" oninput="ChangeStatus('D')" />
+        غیر فعال
+    </label>
+    <label>
+        <input type="radio" id="readonly" name="status" oninput="ChangeStatus('R')" />
+        فقط خواندنی
+    </label>
+    <script>
+        function ChangeStatus(s){
+            let o = document.getElementById('rtl-sample');
+            if (o!=null){
+                o.removeAttribute("disabled");
+                o.removeAttribute("readonly");
+                if (s=='D')
+                    o.setAttribute("disabled","");
+                else if (s=='R')
+                    o.setAttribute("readonly","");
+            }
+
+            o = document.getElementById('ltr-sample');
+            if (o!=null){
+                o.removeAttribute("disabled");
+                o.removeAttribute("readonly");
+                if (s=='D')
+                    o.setAttribute("disabled",'');
+                else if (s=='R')
+                    o.setAttribute("readonly",'');
+            }
+        }
+    </script>
+</div>
+
+<div class="wn-row">
+    <div class="wn-col-6">
+        <!-- ========================================= -->
+        <!-- RTL -->
+        <!-- ========================================= -->
+        <section class="wn-rtl">
+
+            <header>
+                <h2>۱. فرم راست‌ به‌چپ (RTL)</h2>
+                <p>
+                    در این بخش، کنترل‌های استاندارد فرم با جهت راست‌به‌چپ نمایش داده می‌شوند.
+                </p>
+            </header>
+
+            <form class="wn-form" id="rtl-sample">
+
+                <fieldset>
+                    <legend>ورودی‌های متنی</legend>
+                    <p>کنترل‌های مربوط به ورود اطلاعات متنی، عددی و ارتباطی.</p>
+
+                    <p>
+                        <label for="rtl-text">متن ساده</label>
+                        <input id="rtl-text" type="text" placeholder="نام و نام خانوادگی">
+                    </p>
+
+                    <p>
+                        <label for="rtl-search">جستجو</label>
+                        <input id="rtl-search" type="search" placeholder="عبارت موردنظر">
+                    </p>
+
+                    <p>
+                        <label for="rtl-password">رمز عبور</label>
+                        <input id="rtl-password" type="password" placeholder="رمز عبور">
+                    </p>
+
+                    <p>
+                        <label for="rtl-email">ایمیل</label>
+                        <input id="rtl-email" type="email" placeholder="example@mail.com">
+                    </p>
+
+                    <p>
+                        <label for="rtl-tel">شماره تلفن</label>
+                        <input id="rtl-tel" type="tel" placeholder="09123456789">
+                    </p>
+
+                    <p>
+                        <label for="rtl-url">آدرس اینترنتی</label>
+                        <input id="rtl-url" type="url" placeholder="https://example.com">
+                    </p>
+
+                    <p>
+                        <label for="rtl-number">عدد</label>
+                        <input id="rtl-number" type="number" min="0" max="100" value="25">
+                    </p>
+
+                    <p>
+                        <label for="rtl-textarea">متن چندخطی</label>
+                        <textarea id="rtl-textarea" rows="4" placeholder="توضیحات خود را وارد کنید"></textarea>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>تاریخ و زمان</legend>
+                    <p>ورودی‌های بومی مرورگر برای انتخاب تاریخ و زمان.</p>
+
+                    <p>
+                        <label for="rtl-date">تاریخ</label>
+                        <input id="rtl-date" type="date">
+                    </p>
+
+                    <p>
+                        <label for="rtl-time">زمان</label>
+                        <input id="rtl-time" type="time">
+                    </p>
+
+                    <p>
+                        <label for="rtl-datetime">تاریخ و زمان</label>
+                        <input id="rtl-datetime" type="datetime-local">
+                    </p>
+
+                    <p>
+                        <label for="rtl-month">ماه</label>
+                        <input id="rtl-month" type="month">
+                    </p>
+
+                    <p>
+                        <label for="rtl-week">هفته</label>
+                        <input id="rtl-week" type="week">
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>انتخاب اطلاعات</legend>
+                    <p>کنترل‌های انتخاب یک یا چند گزینه.</p>
+
+                    <p>
+                        <label for="rtl-select">فهرست انتخابی</label>
+                        <select id="rtl-select">
+                            <option value="">انتخاب کنید</option>
+                            <option value="1">گزینه اول</option>
+                            <option value="2">گزینه دوم</option>
+                            <option value="3">گزینه سوم</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="rtl-multiple">انتخاب چندگانه</label>
+                        <select id="rtl-multiple" multiple size="4">
+                            <option>گزینه اول</option>
+                            <option>گزینه دوم</option>
+                            <option>گزینه سوم</option>
+                            <option>گزینه چهارم</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="rtl-datalist">ورودی با پیشنهاد</label>
+                        <input id="rtl-datalist" list="rtl-suggestions" placeholder="انتخاب یا تایپ کنید">
+                        <datalist id="rtl-suggestions">
+                            <option value="تهران" />
+                            <option value="اصفهان" />
+                            <option value="شیراز" />
+                            <option value="مشهد" />
+                        </datalist>
+                    </p>
+
+                    <fieldset>
+                        <legend>Checkbox</legend>
+                        <label><input type="checkbox" checked> گزینه اول</label>
+                        <label><input type="checkbox"> گزینه دوم</label>
+                        <label><input type="checkbox"> گزینه سوم</label>
+                        <label><input type="checkbox" onclick="this.indeterminate =true"> گزینه بدون مقدار. کلیک کن!</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Radio Button</legend>
+                        <label><input type="radio" name="rtl-radio" checked> گزینه اول</label>
+                        <label><input type="radio" name="rtl-radio"> گزینه دوم</label>
+                        <label><input type="radio" name="rtl-radio"> گزینه سوم</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Radio Button Switch</legend>
+                        <label class="wn-element"><input type="radio" name="rtl-radio-switch" class="wn-switch" checked> گزینه اول</label>
+                        <label class="wn-element"><input type="radio" name="rtl-radio-switch" class="wn-switch"> گزینه دوم</label>
+                        <label class="wn-element"><input type="radio" name="rtl-radio-switch" class="wn-switch"> گزینه سوم</label>
+                    </fieldset>
+                </fieldset>
+
+                <fieldset>
+                    <legend>سایر کنترل‌ها</legend>
+
+                    <p>
+                        <label for="rtl-color">انتخاب رنگ</label>
+                        <input id="rtl-color" type="color" value="#2563eb">
+                    </p>
+
+                    <p>
+                        <label for="rtl-range">محدوده عددی</label>
+                        <input id="rtl-range" type="range" min="0" max="100" value="50">
+                    </p>
+
+                    <p>
+                        <label for="rtl-file">انتخاب فایل</label>
+                        <input id="rtl-file" type="file">
+                    </p>
+
+                    <p>
+                        <label for="rtl-progress">نوار پیشرفت</label><br>
+                        <progress id="rtl-progress" value="15" max="100">15%</progress><br>
+                        <progress id="rtl-progress2" value="25" max="100">25%</progress><br>
+                        <progress id="rtl-progress3" value="65" max="100">65%</progress><br>
+                        <progress id="rtl-progress4" max="100" ></progress>
+                    </p>
+
+                    <p>
+                        <label for="rtl-meter-1">نمایش مقدار 1</label><br>
+                        <meter id="rtl-meter-1" min="0" max="100" low="30" high="70" optimum="20" value="20">20%</meter><br>
+
+                        <label for="rtl-meter-2">نمایش مقدار 2</label><br>
+                        <meter id="rtl-meter-2" min="0" max="100" low="30" high="70" optimum="20" value="50">50%</meter><br>
+
+                        <label for="rtl-meter-3">نمایش مقدار 3</label><br>
+                        <meter id="rtl-meter-3" min="0" max="100" low="30" high="70" optimum="20" value="90">90%</meter><br>
+                    </p>
+                    <p>
+                        <output>مقدار خروجی: ۱۲۵</output>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>دکمه‌ها</legend>
+                    <p>نمونه دکمه‌های استاندارد فرم.</p>
+
+                    <button type="button">دکمه معمولی</button>
+                    <button type="submit" formnovalidate>ثبت اطلاعات</button>
+                    <button type="reset">پاک‌سازی فرم</button>
+                    <input type="button" value="Input Button">
+                </fieldset>
+
+            </form>
+        </section>
+
+    </div>
+    <div class="wn-col-6">
+        <!-- ========================================= -->
+        <!-- LTR -->
+        <!-- ========================================= -->
+        <section class="wn-ltr" lang="en">
+
+            <header>
+                <h2>2. Left-to-Right Form (LTR)</h2>
+                <p>
+                    This section demonstrates native HTML form controls
+                </p>
+            </header>
+
+            <form class="wn-form" id="ltr-sample">
+
+                <fieldset>
+                    <legend>Text Inputs</legend>
+                    <p>Fields for entering text, numbers, and contact information.</p>
+
+                    <p>
+                        <label for="ltr-text">Text</label>
+                        <input id="ltr-text" type="text" placeholder="Full name">
+                    </p>
+
+                    <p>
+                        <label for="ltr-search">Search</label>
+                        <input id="ltr-search" type="search" placeholder="Search...">
+                    </p>
+
+                    <p>
+                        <label for="ltr-password">Password</label>
+                        <input id="ltr-password" type="password" placeholder="Password">
+                    </p>
+
+                    <p>
+                        <label for="ltr-email">Email</label>
+                        <input id="ltr-email" type="email" placeholder="example@mail.com">
+                    </p>
+
+                    <p>
+                        <label for="ltr-tel">Telephone</label>
+                        <input id="ltr-tel" type="tel" placeholder="+1 555 123 4567">
+                    </p>
+
+                    <p>
+                        <label for="ltr-url">Website</label>
+                        <input id="ltr-url" type="url" placeholder="https://example.com">
+                    </p>
+
+                    <p>
+                        <label for="ltr-number">Number</label>
+                        <input id="ltr-number" type="number" min="0" max="100" value="25">
+                    </p>
+
+                    <p>
+                        <label for="ltr-textarea">Textarea</label>
+                        <textarea id="ltr-textarea" rows="4" placeholder="Enter a description"></textarea>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Date and Time</legend>
+
+                    <p><label for="ltr-date">Date</label><input id="ltr-date" type="date"></p>
+                    <p><label for="ltr-time">Time</label><input id="ltr-time" type="time"></p>
+                    <p><label for="ltr-datetime">Date and Time</label><input id="ltr-datetime" type="datetime-local"></p>
+                    <p><label for="ltr-month">Month</label><input id="ltr-month" type="month"></p>
+                    <p><label for="ltr-week">Week</label><input id="ltr-week" type="week"></p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Selection Controls</legend>
+
+                    <p>
+                        <label for="ltr-select">Select</label>
+                        <select id="ltr-select">
+                            <option value="">Please select</option>
+                            <option>First option</option>
+                            <option>Second option</option>
+                            <option>Third option</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="ltr-multiple">Multiple Select</label>
+                        <select id="ltr-multiple" multiple size="4">
+                            <option>First</option>
+                            <option>Second</option>
+                            <option>Third</option>
+                            <option>Fourth</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="ltr-datalist">Datalist</label>
+                        <input id="ltr-datalist" list="ltr-suggestions" placeholder="Select or type">
+                        <datalist id="ltr-suggestions">
+                            <option value="London" />
+                            <option value="Berlin" />
+                            <option value="Paris" />
+                            <option value="Rome" />
+                        </datalist>
+                    </p>
+
+                    <fieldset>
+                        <legend>Checkboxes</legend>
+                        <label><input type="checkbox" checked> First option</label>
+                        <label><input type="checkbox"> Second option</label>
+                        <label><input type="checkbox"> Third option</label>
+                        <label><input type="checkbox" onclick="this.indeterminate =true"> Indeterminate option. Click Me!</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Radio Buttons</legend>
+                        <label><input type="radio" name="ltr-radio" checked> First</label>
+                        <label><input type="radio" name="ltr-radio"> Second</label>
+                        <label><input type="radio" name="ltr-radio"> Third</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Radio Buttons Switch</legend>
+                        <label class="wn-element"><input type="radio" name="ltr-radio-switch" class="wn-switch" checked> First</label>
+                        <label class="wn-element"><input type="radio" name="ltr-radio-switch" class="wn-switch"> Second</label>
+                        <label class="wn-element"><input type="radio" name="ltr-radio-switch" class="wn-switch"> Third</label>
+                    </fieldset>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Other Controls</legend>
+
+                    <p><label for="ltr-color">Color</label><input id="ltr-color" type="color" value="#2563eb"></p>
+                    <p><label for="ltr-range">Range</label><input id="ltr-range" type="range" value="50"></p>
+                    <p><label for="ltr-file">File</label><input id="ltr-file" type="file"></p>
+                    <p><label for="ltr-progress">Progress</label><<br>
+                        <progress id="ltr-progress" value="15" max="100">15%</progress><br>
+                        <progress id="ltr-progress2" value="25" max="100">25%</progress><br>
+                        <progress id="ltr-progress3" value="65" max="100">65%</progress><br>
+                        <progress id="ltr-progress4" max="100" ></progress>
+                        
+                    </p>
+                   <p>
+                        <label for="ltr-meter-1">Meter 1</label><br>
+                        <meter id="ltr-meter-1" min="0" max="100" low="30" high="70" optimum="20" value="20">20%</meter><br>
+
+                        <label for="ltr-meter-2">Meter 2</label><br>
+                        <meter id="ltr-meter-2" min="0" max="100" low="30" high="70" optimum="20" value="50">50%</meter><br>
+
+                        <label for="ltr-meter-3">Meter 3</label><br>
+                        <meter id="ltr-meter-3" min="0" max="100" low="30" high="70" optimum="20" value="90">90%</meter><br>
+                    </p>
+                    <p>
+                        <output>Output value: 125</output></p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Buttons</legend>
+
+                    <button type="button">Normal Button</button>
+                    <button type="submit" formnovalidate>Submit</button>
+                    <button type="reset">Reset</button>
+                    <input type="button" value="Input Button">
+                </fieldset>
+
+            </form>
+        </section>
+
+    </div>
+</div>
+
+
+

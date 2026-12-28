@@ -1,0 +1,25 @@
+{
+  "dest": "wwwroot/lib/widgetnas/icons",
+  "shape": {
+    "id": {
+      "generator": "icon-%s"
+    },
+    "dimension": {
+      "maxWidth": 24,
+      "maxHeight": 24
+    },
+    "spacing": {
+      "padding": 1,
+      "box": "icon"
+    }
+  },
+  "mode": {
+    "view": {
+      "dest": ".",
+      "sprite": "sprite.svg",
+      "bust": false,
+      "inline": false,
+      "example": false
+    }
+  }
+}

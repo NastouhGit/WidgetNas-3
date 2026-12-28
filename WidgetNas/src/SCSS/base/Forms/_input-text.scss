@@ -1,0 +1,60 @@
+@use "../../core/mixins";
+
+.wn-input,
+.wn-form textarea,
+.wn-form input:not([type=button]):not([type=submit]):not([type=reset]):not([type=checkbox]):not([type=radio]):not([type=range]) {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: var(--wn-border-width) solid;
+    border-radius: var(--wn-border-radius);
+    line-height: var(--wn-line-height);
+    padding-inline: var(--wn-padding-inline);
+    padding-block: var(--wn-padding-block);
+    margin-inline: var(--wn-margin-inline);
+    margin-block: var(--wn-margin-block);
+    unicode-bidi: plaintext;
+
+    @include mixins.normal-element;
+
+    &:focus {
+        @include mixins.focus-element;
+    }
+
+    &[disabled],
+    &.disabled,
+    :disabled {
+        @include mixins.disabled-element;
+    }
+
+    @container style(--wn-field-state: disabled) {
+        @include mixins.disabled-element;
+    }
+
+    &[readonly],
+    &.readonly {
+        @include mixins.readonly-element;
+    }
+
+    @container style(--wn-field-state: readonly) {
+        @include mixins.readonly-element;
+    }
+
+    &:hover {
+        @include mixins.hover-element;
+    }
+
+    &:active {
+        @include mixins.active-element;
+    }
+
+        &:active:hover {
+            @include mixins.active-hover-element;
+        }
+
+    &[type=email],
+    &[type=tel],
+    &[type=url] {
+        direction: ltr;
+    }
+}

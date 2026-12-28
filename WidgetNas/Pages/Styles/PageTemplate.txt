@@ -1,0 +1,116 @@
+﻿
+@{
+    ViewData["Title"] = "Buttons";
+}
+<header>
+    <h1></h1>
+
+    <p>
+    </p>
+
+    <p>
+        کنترل‌ها در جهت‌های راست‌به‌چپ (RTL) و چپ‌به‌راست (LTR)
+        و در سه وضعیت عادی، غیرفعال و فقط‌خواندنی نمایش داده می‌شوند.
+    </p>
+
+    <aside>
+        <h2>راهنمای وضعیت کنترل‌ها</h2>
+        <ul>
+            <li><strong>Normal:</strong> امکان ورود و تغییر اطلاعات وجود دارد.</li>
+            <li><strong>Disabled:</strong> امکان تعامل با کنترل وجود ندارد.</li>
+            <li><strong>Readonly:</strong> مقدار کنترل قابل مشاهده است، اما قابل ویرایش نیست.</li>
+        </ul>
+    </aside>
+</header>
+
+<div class="wn-form">
+    <label>
+        <input type="radio" id="normal" name="status" oninput="ChangeStatus('N')" checked />
+        عادی
+    </label>
+    <label>
+        <input type="radio" id="disabled" name="status" oninput="ChangeStatus('D')" />
+        غیر فعال
+    </label>
+    <label>
+        <input type="radio" id="readonly" name="status" oninput="ChangeStatus('R')" />
+        فقط خواندنی
+    </label>
+    <script>
+        function ChangeStatus(s){
+            let o = document.getElementById('rtl-sample');
+            if (o!=null){
+                o.removeAttribute("disabled");
+                o.removeAttribute("readonly");
+                if (s=='D')
+                    o.setAttribute("disabled","");
+                else if (s=='R')
+                    o.setAttribute("readonly","");
+            }
+
+            o = document.getElementById('ltr-sample');
+            if (o!=null){
+                o.removeAttribute("disabled");
+                o.removeAttribute("readonly");
+                if (s=='D')
+                    o.setAttribute("disabled",'');
+                else if (s=='R')
+                    o.setAttribute("readonly",'');
+            }
+        }
+    </script>
+</div>
+
+                    <div class="wn-row">
+    <div class="wn-col-6">
+        <!-- ========================================= -->
+        <!-- RTL -->
+        <!-- ========================================= -->
+        <section class="wn-rtl">
+
+            <header>
+                <h2>۱. فرم راست‌ به‌چپ (RTL)</h2>
+                <p>
+                </p>
+            </header>
+
+            <form class="wn-form" id="rtl-sample">
+
+                <fieldset>
+                    <legend></legend>
+                </fieldset>
+
+            </form>
+        </section>
+
+    </div>
+    <div class="wn-col-6">
+        <!-- ========================================= -->
+        <!-- LTR -->
+        <!-- ========================================= -->
+        <section class="wn-ltr" lang="en">
+
+            <header>
+                <h2>2. Left-to-Right Form (LTR)</h2>
+                <p>
+                    This section demonstrates native HTML form controls
+                </p>
+            </header>
+
+            <form class="wn-form" id="ltr-sample">
+
+                <fieldset>
+                    <legend></legend>
+                    <p></p>
+
+                    <p>
+                        
+                    </p>
+                    
+                </fieldset>
+
+            </form>
+        </section>
+
+    </div>
+</div>

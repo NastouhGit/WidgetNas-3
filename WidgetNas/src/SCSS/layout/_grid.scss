@@ -1,0 +1,118 @@
+// WidgetNas 3: Flexbox and CSS Grid layout utilities.
+// Requires variables.$grid-columns and mixins.media().
+// Flex utilities were moved to _flex.scss.
+@use "sass:math";
+@use "../core/variables" as variables;
+
+$wn-gaps: (0: 0rem, 25: .25rem, 50: .5rem, 100: 1rem, 150: 1.5rem, 300: 3rem) !default;
+
+@mixin wn-gap-utilities($suffix: "") {
+    @each $name, $value in $wn-gaps {
+        .wn-gap-#{$name}#{$suffix} {
+            --wn-gap-x: #{$value};
+            --wn-gap-y: #{$value};
+        }
+
+        .wn-gap-x-#{$name}#{$suffix} {
+            --wn-gap-x: #{$value};
+        }
+
+        .wn-gap-y-#{$name}#{$suffix} {
+            --wn-gap-y: #{$value};
+        }
+    }
+}
+
+.wn-row {
+    --wn-gap-x: 0rem;
+    --wn-gap-y: 0rem;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--wn-gap-x);
+    row-gap: var(--wn-gap-y);
+
+    > * {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+.wn-grid {
+    --wn-gap-x: 0rem;
+    --wn-gap-y: 0rem;
+    display: grid;
+    grid-template-columns: repeat(#{variables.$grid-columns}, minmax(0, 1fr));
+    column-gap: var(--wn-gap-x);
+    row-gap: var(--wn-gap-y);
+
+    > * {
+        box-sizing: border-box;
+        min-width: 0;
+    }
+}
+
+@mixin wn-flex-grid-classes($suffix: "") {
+    .wn-col#{$suffix} {
+        flex: 1 1 0%;
+        min-width: 0;
+    }
+
+    .wn-col-auto#{$suffix} {
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    @for $i from 1 through variables.$grid-columns {
+        .wn-col-#{$i}#{$suffix} {
+            flex: 0 0 auto;
+            width: calc( (100% - (#{variables.$grid-columns - 1} * var(--wn-gap-x))) * #{math.div($i, variables.$grid-columns)} + (#{$i - 1} * var(--wn-gap-x)) );
+        }
+
+        .wn-row-cols-#{$i}#{$suffix} > * {
+            flex: 0 0 auto;
+            width: calc((100% - (#{$i - 1} * var(--wn-gap-x))) / #{$i});
+        }
+    }
+
+    .wn-row-cols-auto#{$suffix} > * {
+        flex: 0 0 auto;
+        width: auto;
+    }
+}
+
+@mixin wn-css-grid-classes($suffix: "") {
+    @for $i from 1 through variables.$grid-columns {
+        .wn-grid-col-#{$i}#{$suffix} {
+            grid-column: span $i;
+        }
+
+        .wn-grid-row-#{$i}#{$suffix} {
+            grid-row: span $i;
+        }
+
+        .wn-grid-cols-#{$i}#{$suffix} {
+            grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+        }
+
+        .wn-grid-start-#{$i}#{$suffix} {
+            grid-column-start: $i;
+        }
+    }
+
+    .wn-grid-col-auto#{$suffix} {
+        grid-column: auto;
+    }
+
+    .wn-grid-col-full#{$suffix} {
+        grid-column: 1 / -1;
+    }
+
+    .wn-grid-cols-none#{$suffix} {
+        grid-template-columns: none;
+    }
+
+    .wn-grid-start-auto#{$suffix} {
+        grid-column-start: auto;
+    }
+}

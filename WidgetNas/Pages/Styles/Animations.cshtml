@@ -1,0 +1,1247 @@
+﻿@page
+@{
+    ViewData["Title"] = "Animations";
+}
+
+<style>
+    .wn-animation-page {
+        --ap-bg: var(--wn-surface-bg);
+        --ap-surface: var(--wn-surface-bg);
+        --ap-text: var(--wn-surface-color);
+        --ap-muted: var(--wn-surface-muted);
+        --ap-border: var(--wn-surface-border);
+        --ap-primary: var(--wn-primary-bg);
+        --ap-primary-hover: var(--wn-primary-border);
+        --ap-radius: 14px;
+
+        color: var(--ap-text);
+        font-family: inherit;
+        padding: 20px 0;
+    }
+
+   
+
+    .wn-animation-page *,
+    .wn-animation-page *::before,
+    .wn-animation-page *::after {
+        box-sizing: border-box;
+    }
+
+    .wn-animation-page .ap-panel {
+        background: var(--ap-surface);
+        border: 1px solid var(--ap-border);
+        border-radius: var(--ap-radius);
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+
+    .wn-animation-page .ap-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .wn-animation-page .ap-description {
+        font-size: 14px;
+        color: var(--ap-muted);
+        margin: 0 0 20px;
+    }
+
+    .wn-animation-page .ap-section-title {
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0 0 16px;
+    }
+
+    /* Preview */
+
+    .wn-animation-page .ap-stage {
+        min-height: 300px;
+        padding: 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        border: 1px dashed var(--ap-border);
+        border-radius: 12px;
+        background:
+            radial-gradient(circle at 20% 15%, #e5eaff, transparent 50%),
+            linear-gradient(135deg, #f8faff, #edf3fc);
+    }
+
+    
+
+    .wn-animation-page .ap-demo {
+        width: 100%;
+        max-width: 340px;
+        padding: 25px;
+        border-radius: 18px;
+        background: #ffffff;
+        color: #253044;
+        box-shadow: 0 15px 40px rgba(40, 62, 120, .15);
+        text-align: center;
+        transform-origin: center;
+    }
+
+    .wn-animation-page .ap-demo-icon {
+        width: 85px;
+        height: 85px;
+        margin: 0 auto 18px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #8ba5ff, #5741c5);
+        color: #ffffff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 42px;
+        box-shadow: 0 8px 25px rgba(101, 89, 203, .35);
+    }
+
+    .wn-animation-page .ap-demo-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .wn-animation-page .ap-demo-text {
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    /* Buttons */
+
+    .wn-animation-page .ap-button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 14px;
+        border: 1px solid var(--ap-border);
+        border-radius: 9px;
+        background: var(--ap-surface);
+        color: var(--ap-text);
+        font-family: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background-color .2s, border-color .2s;
+    }
+
+    .wn-animation-page .ap-button:hover {
+        border-color: var(--ap-primary);
+    }
+
+    .wn-animation-page .ap-button-primary,
+    .wn-animation-page .ap-button.active {
+        background: var(--ap-primary);
+        border-color: var(--ap-primary);
+        color: #ffffff;
+    }
+
+    .wn-animation-page .ap-button-primary:hover {
+        background: var(--ap-primary-hover);
+    }
+
+    .wn-animation-page .ap-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .wn-animation-page .ap-status {
+        margin-inline-start: auto;
+        font-size: 13px;
+        color: var(--ap-muted);
+    }
+
+    /* Controls */
+
+    .wn-animation-page .ap-controls {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .wn-animation-page .ap-control {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .wn-animation-page .ap-control label {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .wn-animation-page .ap-control select,
+    .wn-animation-page .ap-control input[type="text"],
+    .wn-animation-page .ap-control input[type="number"] {
+        width: 100%;
+        min-width: 0;
+        padding: 10px;
+        border: 1px solid var(--ap-border);
+        border-radius: 9px;
+        background: var(--ap-surface);
+        color: var(--ap-text);
+        font-family: inherit;
+        font-size: 13px;
+    }
+
+    .wn-animation-page .ap-range {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .wn-animation-page .ap-range input {
+        width: 100%;
+        min-width: 0;
+        accent-color: var(--ap-primary);
+    }
+
+    .wn-animation-page .ap-range output {
+        min-width: 42px;
+        direction: ltr;
+        text-align: right;
+        font-size: 12px;
+        color: var(--ap-primary);
+    }
+
+    /* Animation library */
+
+    .wn-animation-page .ap-group {
+        margin-top: 24px;
+    }
+
+    .wn-animation-page .ap-group-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .wn-animation-page .ap-group-title {
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .wn-animation-page .ap-group-count {
+        font-size: 12px;
+        color: var(--ap-muted);
+    }
+
+    .wn-animation-page .ap-animation-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .wn-animation-page .ap-animation-list button {
+        direction: ltr;
+        font-family: Consolas, monospace;
+        font-size: 12px;
+    }
+
+    .wn-animation-page .ap-search {
+        margin-bottom: 12px;
+    }
+
+    .wn-animation-page .ap-code {
+        direction: ltr;
+        text-align: left;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #182238;
+        color: #dce7ff;
+        padding: 16px;
+        border-radius: 10px;
+        font: 12px/1.8 Consolas, monospace;
+        margin: 0;
+    }
+
+    .wn-animation-page .ap-code-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .wn-animation-page .ap-empty {
+        color: var(--ap-muted);
+        font-size: 13px;
+        padding: 15px 0;
+    }
+
+    .wn-animation-page button:focus-visible,
+    .wn-animation-page input:focus-visible,
+    .wn-animation-page select:focus-visible {
+        outline: 3px solid #a4b3ff;
+        outline-offset: 2px;
+    }
+
+    @@media (max-width: 900px) {
+        .wn-animation-page .ap-controls {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .wn-animation-page .ap-panel {
+            padding: 14px;
+        }
+
+        .wn-animation-page .ap-stage {
+            min-height: 260px;
+            padding: 15px;
+        }
+
+        .wn-animation-page .ap-demo {
+            padding: 18px;
+        }
+
+        .wn-animation-page .ap-title {
+            font-size: 20px;
+        }
+
+        .wn-animation-page .ap-toolbar {
+            justify-content: center;
+        }
+
+        .wn-animation-page .ap-status {
+            width: 100%;
+            text-align: center;
+            margin: 0;
+        }
+    }
+
+    @@media (max-width: 400px) {
+        .wn-animation-page .ap-controls {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .wn-animation-page .ap-button {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="wn-animation-page" id="wnAnimationPage" dir="rtl">
+
+    <!-- Header -->
+    <section class="ap-panel">
+        <h1 class="ap-title">آزمایشگاه انیمیشن WidgetNas 3</h1>
+        <p class="ap-description">
+            انیمیشن موردنظر را انتخاب کنید و نتیجه را با تنظیمات دلخواه مشاهده کنید.
+        </p>
+        <p class="ap-description">
+            کلاس‌های آماده شامل <code>wn-animate-in-fade|zoom|slide-up|pop</code>،
+            <code>wn-animate-out-fade|zoom|slide-up</code>،
+            <code>wn-animate-in-out-fade|zoom</code> و
+            <code>wn-animate-pulse|spin|float</code> هستند.
+            برای زمان‌بندی از مقادیر گام‌دار <code>wn-animate-delay-{10,15,...,100}</code>،
+            <code>wn-animate-duration-{10,15,...,100,125,...,900}</code> و
+            <code>wn-animate-repeat-{1..9|infinite}</code> استفاده کنید؛
+            <code>wn-animate-none</code> انیمیشن را لغو می‌کند.
+        </p>
+
+        <!-- Preview -->
+        <div class="ap-stage">
+            <div class="ap-demo" id="apDemo">
+                <div class="ap-demo-icon">✦</div>
+                <div class="ap-demo-title">WidgetNas 3</div>
+                <div class="ap-demo-text">
+                    زیبایی در حرکت‌های کوچک است
+                </div>
+            </div>
+        </div>
+
+        <div class="ap-toolbar">
+            <button type="button"
+                    class="ap-button ap-button-primary"
+                    id="apPlay">
+                ↻ اجرای مجدد
+            </button>
+
+            <button type="button"
+                    class="ap-button"
+                    id="apPause">
+                ⏸ توقف موقت
+            </button>
+
+            <button type="button"
+                    class="ap-button"
+                    id="apReset">
+                بازنشانی
+            </button>
+
+            <span class="ap-status" id="apStatus" aria-live="polite">
+                آماده اجرا
+            </span>
+        </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="ap-panel">
+        <h2 class="ap-section-title">تنظیمات انیمیشن</h2>
+
+        <div class="ap-controls">
+
+            <div class="ap-control">
+                <label for="apDuration">مدت اجرا</label>
+                <div class="ap-range">
+                    <input type="range"
+                           id="apDuration"
+                           min="0.1"
+                           max="9"
+                           step="0.1"
+                           value="0.8" />
+                    <output id="apDurationValue">0.8s</output>
+                </div>
+            </div>
+
+            <div class="ap-control">
+                <label for="apDelay">تأخیر شروع</label>
+                <div class="ap-range">
+                    <input type="range"
+                           id="apDelay"
+                           min="0"
+                           max="5"
+                           step="0.1"
+                           value="0" />
+                    <output id="apDelayValue">0s</output>
+                </div>
+            </div>
+
+            <div class="ap-control">
+                <label for="apCount">تعداد تکرار</label>
+                <select id="apCount">
+                    <option value="1">۱ بار</option>
+                    <option value="2">۲ بار</option>
+                    <option value="3">۳ بار</option>
+                    <option value="4">۴ بار</option>
+                    <option value="5">۵ بار</option>
+                    <option value="6">۶ بار</option>
+                    <option value="7">۷ بار</option>
+                    <option value="8">۸ بار</option>
+                    <option value="9">۹ بار</option>
+                    <option value="infinite">بی‌نهایت</option>
+                </select>
+            </div>
+
+            <div class="ap-control">
+                <label for="apEasing">منحنی حرکت</label>
+                <select id="apEasing">
+                    <option value="ease">Ease</option>
+                    <option value="linear">Linear</option>
+                    <option value="ease-in">Ease In</option>
+                    <option value="ease-out">Ease Out</option>
+                    <option value="ease-in-out">Ease In Out</option>
+                    <option value="cubic-bezier(.34,1.56,.64,1)">
+                        Spring
+                    </option>
+                </select>
+            </div>
+
+            <div class="ap-control">
+                <label for="apDirection">جهت اجرا</label>
+                <select id="apDirection">
+                    <option value="normal">Normal</option>
+                    <option value="reverse">Reverse</option>
+                    <option value="alternate">Alternate</option>
+                    <option value="alternate-reverse">
+                        Alternate Reverse
+                    </option>
+                </select>
+            </div>
+
+            <div class="ap-control">
+                <label for="apFill">حالت نهایی</label>
+                <select id="apFill">
+                    <option value="both">Both</option>
+                    <option value="forwards">Forwards</option>
+                    <option value="backwards">Backwards</option>
+                    <option value="none">None</option>
+                </select>
+            </div>
+
+            <div class="ap-control">
+                <label for="apSize">اندازه پیش‌نمایش</label>
+                <select id="apSize">
+                    <option value="100%">واکنش‌گرا</option>
+                    <option value="240px">کوچک</option>
+                    <option value="340px">متوسط</option>
+                </select>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Animation List -->
+    <section class="ap-panel">
+        <h2 class="ap-section-title">کتابخانه انیمیشن‌ها</h2>
+
+        <div class="ap-control ap-search">
+            <label for="apSearch">جست‌وجوی انیمیشن</label>
+            <input type="text"
+                   id="apSearch"
+                   placeholder="مثلاً fade، zoom، bounce..." />
+        </div>
+
+        <div id="apGroups"></div>
+    </section>
+
+    <!-- Generated CSS -->
+    <section class="ap-panel">
+        <div class="ap-code-toolbar">
+            <h2 class="ap-section-title" style="margin:0">
+                کد انیمیشن انتخاب‌شده
+            </h2>
+
+            <button type="button"
+                    class="ap-button"
+                    id="apCopy">
+                کپی CSS
+            </button>
+        </div>
+
+        <pre class="ap-code" id="apCode">یک انیمیشن انتخاب کنید.</pre>
+    </section>
+
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    const root = document.getElementById("wnAnimationPage");
+
+    if (!root || root.dataset.initialized === "true")
+        return;
+
+    root.dataset.initialized = "true";
+
+    const $ = id => root.querySelector("#" + id);
+
+    const demo = $("apDemo");
+    const groupsContainer = $("apGroups");
+
+    let currentAnimation = null;
+    let isPaused = false;
+
+    const animationGroups = [
+        {
+            title: "انیمیشن‌های ورود",
+            type: "in",
+            names: [
+                "fade",
+                "fade-up",
+                "fade-down",
+                "fade-left",
+                "fade-right",
+                "fade-up-big",
+                "fade-down-big",
+                "fade-left-big",
+                "fade-right-big",
+                "zoom",
+                "zoom-up",
+                "zoom-down",
+                "zoom-left",
+                "zoom-right",
+                "slide-up",
+                "slide-down",
+                "slide-left",
+                "slide-right",
+                "bounce",
+                "bounce-up",
+                "bounce-down",
+                "bounce-left",
+                "bounce-right",
+                "rotate",
+                "rotate-down-left",
+                "rotate-down-right",
+                "rotate-up-left",
+                "rotate-up-right",
+                "flip-x",
+                "flip-y",
+                "roll",
+                "roll-right",
+                "fall",
+                "hinge",
+                "light-speed",
+                "pop",
+                "grow",
+                "blur",
+                "back-up",
+                "back-down",
+                "jack-in-the-box"
+            ]
+        },
+        {
+            title: "انیمیشن‌های خروج",
+            type: "out",
+            names: [
+                "fade",
+                "fade-up",
+                "fade-down",
+                "fade-left",
+                "fade-right",
+                "fade-up-big",
+                "fade-down-big",
+                "fade-left-big",
+                "fade-right-big",
+                "zoom",
+                "zoom-up",
+                "zoom-down",
+                "zoom-left",
+                "zoom-right",
+                "slide-up",
+                "slide-down",
+                "slide-left",
+                "slide-right",
+                "bounce",
+                "bounce-up",
+                "bounce-down",
+                "bounce-left",
+                "bounce-right",
+                "rotate",
+                "rotate-down-left",
+                "rotate-down-right",
+                "rotate-up-left",
+                "rotate-up-right",
+                "flip-x",
+                "flip-y",
+                "roll",
+                "roll-right",
+                "fall",
+                "hinge",
+                "light-speed",
+                "blur",
+                "back-up",
+                "back-down"
+            ]
+        },
+        {
+            title: "انیمیشن‌های ورود و خروج",
+            type: "in-out",
+            names: [
+                "fade",
+                "zoom",
+                "slide-up",
+                "slide-down",
+                "slide-left",
+                "slide-right",
+                "fade-up",
+                "fade-down",
+                "blur",
+                "pop"
+            ]
+        },
+        {
+            title: "حرکات تأکیدی و تکرارشونده",
+            type: "",
+            names: [
+                "bounce",
+                "pulse",
+                "rubber-band",
+                "shake",
+                "shake-y",
+                "swing",
+                "tada",
+                "wobble",
+                "flip",
+                "rotate-360",
+                "spin",
+                "float",
+                "breathe",
+                "heart-beat",
+                "jello",
+                "flash",
+                "blink",
+                "shimmer",
+                "ping"
+            ]
+        }
+    ];
+
+    const attentionFrames = {
+        "bounce": [
+            [0, "translateY(0)"],
+            [40, "translateY(-28px)"],
+            [65, "translateY(-10px)"],
+            [100, "translateY(0)"]
+        ],
+        "pulse": [
+            [0, "scale(1)"],
+            [50, "scale(1.08)"],
+            [100, "scale(1)"]
+        ],
+        "rubber-band": [
+            [0, "scale(1)"],
+            [30, "scale(1.25,.75)"],
+            [50, "scale(.8,1.2)"],
+            [75, "scale(1.08,.94)"],
+            [100, "scale(1)"]
+        ],
+        "shake": [
+            [0, "translateX(0)"],
+            [20, "translateX(-12px)"],
+            [40, "translateX(12px)"],
+            [60, "translateX(-12px)"],
+            [80, "translateX(12px)"],
+            [100, "translateX(0)"]
+        ],
+        "shake-y": [
+            [0, "translateY(0)"],
+            [20, "translateY(-12px)"],
+            [40, "translateY(12px)"],
+            [60, "translateY(-12px)"],
+            [80, "translateY(12px)"],
+            [100, "translateY(0)"]
+        ],
+        "swing": [
+            [0, "rotate(0)"],
+            [25, "rotate(12deg)"],
+            [50, "rotate(-9deg)"],
+            [75, "rotate(5deg)"],
+            [100, "rotate(0)"]
+        ],
+        "tada": [
+            [0, "scale(1) rotate(0)"],
+            [20, "scale(.9) rotate(-4deg)"],
+            [40, "scale(1.1) rotate(4deg)"],
+            [55, "scale(1.1) rotate(-4deg)"],
+            [70, "scale(1.1) rotate(4deg)"],
+            [100, "scale(1) rotate(0)"]
+        ],
+        "wobble": [
+            [0, "translateX(0) rotate(0)"],
+            [20, "translateX(-20%) rotate(-5deg)"],
+            [40, "translateX(15%) rotate(3deg)"],
+            [60, "translateX(-10%) rotate(-2deg)"],
+            [80, "translateX(5%) rotate(1deg)"],
+            [100, "translateX(0) rotate(0)"]
+        ],
+        "flip": [
+            [0, "perspective(600px) rotateY(0)"],
+            [50, "perspective(600px) rotateY(180deg)"],
+            [100, "perspective(600px) rotateY(360deg)"]
+        ],
+        "rotate-360": [
+            [0, "rotate(0)"],
+            [100, "rotate(360deg)"]
+        ],
+        "spin": [
+            [0, "rotate(0)"],
+            [100, "rotate(360deg)"]
+        ],
+        "float": [
+            [0, "translateY(0)"],
+            [50, "translateY(-14px)"],
+            [100, "translateY(0)"]
+        ],
+        "breathe": [
+            [0, "scale(1)"],
+            [50, "scale(1.035)"],
+            [100, "scale(1)"]
+        ],
+        "heart-beat": [
+            [0, "scale(1)"],
+            [20, "scale(1.15)"],
+            [40, "scale(1)"],
+            [60, "scale(1.15)"],
+            [100, "scale(1)"]
+        ],
+        "jello": [
+            [0, "skew(0)"],
+            [30, "skew(-13deg,-13deg)"],
+            [50, "skew(8deg,8deg)"],
+            [70, "skew(-4deg,-4deg)"],
+            [100, "skew(0)"]
+        ],
+        "flash": [
+            [0, "none", 1],
+            [25, "none", 0],
+            [50, "none", 1],
+            [75, "none", 0],
+            [100, "none", 1]
+        ],
+        "blink": [
+            [0, "none", 1],
+            [50, "none", .25],
+            [100, "none", 1]
+        ],
+        "shimmer": [
+            [0, "none", 1, "brightness(1)"],
+            [50, "none", 1, "brightness(1.35)"],
+            [100, "none", 1, "brightness(1)"]
+        ],
+        "ping": [
+            [0, "scale(1)", 1],
+            [80, "scale(1.35)", .35],
+            [100, "scale(1.35)", .35]
+        ]
+    };
+
+    function getSettings() {
+        return {
+            duration: Number($("apDuration").value),
+            delay: Number($("apDelay").value),
+            iterations: $("apCount").value,
+            easing: $("apEasing").value,
+            direction: $("apDirection").value,
+            fill: $("apFill").value
+        };
+    }
+
+    function getAnimationName(type, name) {
+        return "wn-animate-" +
+            (type ? type + "-" : "") +
+            name;
+    }
+
+    function createKeyframes(type, name) {
+        if (!type && attentionFrames[name]) {
+            return attentionFrames[name].map(item => ({
+                offset: item[0] / 100,
+                transform: item[1],
+                opacity: item[2] === undefined ? 1 : item[2],
+                filter: item[3] || "none"
+            }));
+        }
+
+        const parts = name.split("-");
+        const last = parts[parts.length - 1];
+
+        const directions = {
+            up: [0, 1],
+            down: [0, -1],
+            left: [1, 0],
+            right: [-1, 0]
+        };
+
+        const vector = directions[last] || [0, 1];
+
+        const move = amount =>
+            `translate(${vector[0] * amount}px, ${vector[1] * amount}px)`;
+
+        let start = {
+            opacity: 0,
+            transform: "scale(.8)"
+        };
+
+        let end = {
+            opacity: 1,
+            transform: "none"
+        };
+
+        if (name.startsWith("slide")) {
+            start = {
+                opacity: 1,
+                transform: move(110)
+            };
+        }
+        else if (name.startsWith("fade")) {
+            start = {
+                opacity: 0,
+                transform: directions[last] ? move(45) : "none"
+            };
+        }
+        else if (name.startsWith("zoom")) {
+            start = {
+                opacity: 0,
+                transform: "scale(.3) " +
+                    (directions[last] ? move(80) : "")
+            };
+        }
+        else if (name.startsWith("bounce")) {
+            start = {
+                opacity: 0,
+                transform: "scale(.35) " +
+                    (directions[last] ? move(80) : "")
+            };
+        }
+        else if (
+            name.startsWith("rotate") ||
+            name.startsWith("roll") ||
+            name.startsWith("hinge")
+        ) {
+            start = {
+                opacity: 0,
+                transform: "translateX(-50px) rotate(-90deg)"
+            };
+        }
+        else if (name.startsWith("flip")) {
+            const axis = name.endsWith("x") ? "X" : "Y";
+
+            start = {
+                opacity: 0,
+                transform: `perspective(600px) rotate${axis}(90deg)`
+            };
+        }
+        else if (name === "blur") {
+            start = {
+                opacity: 0,
+                transform: "scale(.96)",
+                filter: "blur(16px)"
+            };
+
+            end = {
+                opacity: 1,
+                transform: "none",
+                filter: "blur(0)"
+            };
+        }
+        else if (
+            name === "pop" ||
+            name === "jack-in-the-box"
+        ) {
+            start = {
+                opacity: 0,
+                transform: "scale(.3) rotate(-10deg)"
+            };
+        }
+        else if (name.startsWith("light-speed")) {
+            start = {
+                opacity: 0,
+                transform: "translateX(110%) skewX(-25deg)"
+            };
+        }
+        else if (name.startsWith("back")) {
+            start = {
+                opacity: 0,
+                transform: move(110) + " scale(.7)"
+            };
+        }
+        else if (name === "fall") {
+            start = {
+                opacity: 0,
+                transform:
+                    "perspective(900px) translateZ(250px) rotateX(25deg)"
+            };
+        }
+
+        if (type === "out") {
+            return [
+                { ...end, offset: 0 },
+                { ...start, offset: 1 }
+            ];
+        }
+
+        if (type === "in-out") {
+            return [
+                { ...start, offset: 0 },
+                { ...end, offset: .5 },
+                { ...start, offset: 1 }
+            ];
+        }
+
+        if (name.startsWith("bounce")) {
+            return [
+                { ...start, offset: 0 },
+                {
+                    opacity: 1,
+                    transform: "scale(1.1)",
+                    offset: .6
+                },
+                {
+                    opacity: 1,
+                    transform: "scale(.95)",
+                    offset: .8
+                },
+                { ...end, offset: 1 }
+            ];
+        }
+
+        return [
+            { ...start, offset: 0 },
+            { ...end, offset: 1 }
+        ];
+    }
+
+    let runningAnimation = null;
+
+    function stopAnimation() {
+        if (runningAnimation) {
+            runningAnimation.cancel();
+            runningAnimation = null;
+        }
+
+        demo.style.animation = "none";
+        demo.style.opacity = "";
+        demo.style.transform = "";
+        demo.style.filter = "";
+    }
+
+    function playAnimation() {
+        if (!currentAnimation)
+            return;
+
+        stopAnimation();
+
+        const settings = getSettings();
+
+        const keyframes = createKeyframes(
+            currentAnimation.type,
+            currentAnimation.name
+        );
+
+        runningAnimation = demo.animate(keyframes, {
+            duration: settings.duration * 1000,
+            delay: settings.delay * 1000,
+            iterations: settings.iterations === "infinite"
+                ? Infinity
+                : Number(settings.iterations),
+            easing: settings.easing,
+            direction: settings.direction,
+            fill: settings.fill
+        });
+
+        const animation = runningAnimation;
+
+        isPaused = false;
+
+        $("apPause").textContent = "⏸ توقف موقت";
+        $("apStatus").textContent = "در حال اجرا";
+
+        updateCode();
+
+        animation.onfinish = function () {
+            if (runningAnimation !== animation)
+                return;
+
+            $("apStatus").textContent = "اجرا تمام شد";
+        };
+
+        animation.oncancel = function () {
+            if (runningAnimation !== animation)
+                return;
+
+            $("apStatus").textContent = "اجرا لغو شد";
+        };
+    }
+
+    function updateCode() {
+        if (!currentAnimation) {
+            $("apCode").textContent = "یک انیمیشن انتخاب کنید.";
+            return;
+        }
+
+        const s = getSettings();
+
+        $("apCode").textContent =
+            `class="${currentAnimation.className}"\n\n` +
+            `animation-duration: ${s.duration}s;\n` +
+            `animation-delay: ${s.delay}s;\n` +
+            `animation-iteration-count: ${s.iterations};\n` +
+            `animation-timing-function: ${s.easing};\n` +
+            `animation-direction: ${s.direction};\n` +
+            `animation-fill-mode: ${s.fill};`;
+    }
+
+    function selectAnimation(type, name, button) {
+        root.querySelectorAll(".ap-animation-list button")
+            .forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+
+        currentAnimation = {
+            type,
+            name,
+            className: getAnimationName(type, name)
+        };
+
+        playAnimation();
+    }
+
+    function renderGroups(search = "") {
+        groupsContainer.replaceChildren();
+
+        const query = search.trim().toLowerCase();
+
+        let totalVisible = 0;
+
+        animationGroups.forEach(group => {
+            const names = group.names.filter(name => {
+                const className = getAnimationName(group.type, name);
+
+                return className.toLowerCase().includes(query);
+            });
+
+            if (!names.length)
+                return;
+
+            totalVisible += names.length;
+
+            const section = document.createElement("section");
+            section.className = "ap-group";
+
+            const header = document.createElement("div");
+            header.className = "ap-group-header";
+
+            const title = document.createElement("h3");
+            title.className = "ap-group-title";
+            title.textContent = group.title;
+
+            const count = document.createElement("span");
+            count.className = "ap-group-count";
+            count.textContent = names.length + " انیمیشن";
+
+            header.append(title, count);
+
+            const list = document.createElement("div");
+            list.className = "ap-animation-list";
+
+            names.forEach(name => {
+                const className = getAnimationName(group.type, name);
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "ap-button";
+                button.textContent = className;
+
+                if (
+                    currentAnimation &&
+                    currentAnimation.className === className
+                ) {
+                    button.classList.add("active");
+                }
+
+                button.addEventListener("click", () => {
+                    selectAnimation(group.type, name, button);
+                });
+
+                list.appendChild(button);
+            });
+
+            section.append(header, list);
+            groupsContainer.appendChild(section);
+        });
+
+        if (!totalVisible) {
+            const empty = document.createElement("div");
+            empty.className = "ap-empty";
+            empty.textContent = "انیمیشنی با این نام پیدا نشد.";
+
+            groupsContainer.appendChild(empty);
+        }
+    }
+
+    // Play
+    $("apPlay").addEventListener("click", playAnimation);
+
+    // Pause / Resume
+    $("apPause").addEventListener("click", function () {
+        if (!runningAnimation)
+            return;
+
+        if (isPaused) {
+            runningAnimation.play();
+            isPaused = false;
+
+            this.textContent = "⏸ توقف موقت";
+            $("apStatus").textContent = "در حال اجرا";
+        }
+        else {
+            runningAnimation.pause();
+            isPaused = true;
+
+            this.textContent = "▶ ادامه";
+            $("apStatus").textContent = "متوقف شده";
+        }
+    });
+
+    // Reset
+    $("apReset").addEventListener("click", function () {
+        stopAnimation();
+
+        currentAnimation = null;
+        isPaused = false;
+
+        root.querySelectorAll(".ap-animation-list button")
+            .forEach(button => button.classList.remove("active"));
+
+        $("apStatus").textContent = "آماده اجرا";
+        $("apPause").textContent = "⏸ توقف موقت";
+
+        updateCode();
+    });
+
+    // Range controls
+    ["Duration", "Delay"].forEach(name => {
+        const input = $("ap" + name);
+        const output = $("ap" + name + "Value");
+
+        input.addEventListener("input", function () {
+            output.textContent = this.value + "s";
+
+            if (currentAnimation)
+                playAnimation();
+        });
+    });
+
+    // Select controls
+    [
+        "Count",
+        "Easing",
+        "Direction",
+        "Fill"
+    ].forEach(name => {
+        $("ap" + name).addEventListener("change", function () {
+            if (currentAnimation)
+                playAnimation();
+        });
+    });
+
+    // Preview size
+    $("apSize").addEventListener("change", function () {
+        demo.style.maxWidth = this.value;
+    });
+
+    // Search
+    $("apSearch").addEventListener("input", function () {
+        renderGroups(this.value);
+    });
+
+    // Copy CSS
+    $("apCopy").addEventListener("click", async function () {
+        if (!currentAnimation)
+            return;
+
+        const text = $("apCode").textContent;
+
+        try {
+            await navigator.clipboard.writeText(text);
+
+            const button = this;
+            const oldText = button.textContent;
+
+            button.textContent = "کپی شد ✓";
+
+            setTimeout(() => {
+                button.textContent = oldText;
+            }, 1500);
+        }
+        catch {
+            $("apStatus").textContent = "کپی خودکار امکان‌پذیر نیست";
+        }
+    });
+
+    // Initial render
+    renderGroups();
+
+    const firstButton = groupsContainer.querySelector(
+        ".ap-animation-list button"
+    );
+
+    if (firstButton)
+        firstButton.click();
+
+})();
+</script>

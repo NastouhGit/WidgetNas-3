@@ -1,0 +1,26 @@
+// WidgetNas 3: Responsive entry point.
+// Base (non-responsive) utilities are emitted once outside the media() loop.
+// Everything inside media() gets the suffix returned by mixins.media().
+@use "../core/mixins" as mixins;
+@use "grid";
+@use "flex";
+@use "display";
+@use "position";
+@use "overflow";
+@use "media";
+
+// Base-only utilities — NOT responsive on purpose.
+@include position.wn-zindex-utilities();
+
+// Base + responsive utilities.
+@include mixins.media() using ($suffix) {
+    @include grid.wn-gap-utilities($suffix);
+    @include grid.wn-flex-grid-classes($suffix);
+    @include grid.wn-css-grid-classes($suffix);
+    @include flex.wn-flex-utilities($suffix);
+    @include display.wn-display-utilities($suffix);
+    @include position.wn-position-utilities($suffix);
+    @include overflow.wn-overflow-utilities($suffix);
+    @include media.wn-aspect-utilities($suffix);
+    @include media.wn-object-utilities($suffix);
+}

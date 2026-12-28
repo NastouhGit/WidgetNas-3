@@ -1,0 +1,164 @@
+@use "../../core/mixins";
+
+
+.wn-progress,
+.wn-form progress {
+    appearance: none;
+    -webkit-appearance: none;
+    border: var(--wn-border-width) solid var(--wn-element-border);
+    height: 0.5rem;
+    border-radius: 3rem;
+    overflow: hidden;
+    background: var(--wn-element-bg); /* رنگ مسیر */
+    container-type: inline-size; /* برای محاسبه translateX بر اساس عرض مسیر */
+
+    &::-webkit-progress-bar {
+        background: transparent;
+    }
+
+    &::-webkit-progress-value {
+        background: var(--wn-element-selected-bg);
+        border-radius: 3rem;
+        transition: inline-size 0.3s;
+    }
+
+    &::-moz-progress-bar {
+        background: var(--wn-element-selected-bg);
+        border-radius: 3rem;
+    }
+    /* حالت نامعین — Chrome/WebKit */
+    &:indeterminate::-webkit-progress-value {
+        background: linear-gradient(90deg, var(--wn-element-bg),var(--wn-element-selected-bg), var(--wn-element-bg));
+        border-radius: 999px;
+        animation: wn-indeterminate 1.8s ease-in-out infinite;
+        will-change: transform, inline-size;
+    }
+    /* حالت نامعین — Firefox */
+    &:indeterminate::-moz-progress-bar {
+        background: linear-gradient(90deg, var(--wn-element-bg),var(--wn-element-selected-bg), var(--wn-element-bg));
+        border-radius: 999px;
+        animation: wn-indeterminate 1.8s ease-in-out infinite;
+    }
+    /* RTL: معکوس کردن جهت انیمیشن */
+
+    @container style(--wn-dir: rtl) {
+        &:indeterminate::-webkit-progress-value {
+            animation-direction: reverse;
+        }
+
+        &:indeterminate::-moz-progress-bar {
+            animation-direction: reverse;
+        }
+    }
+
+
+
+    @keyframes wn-indeterminate {
+        0% {
+            inline-size: 50%;
+            transform: translateX(-100cqi);
+        }
+
+        100% {
+            inline-size: 50%;
+            transform: translateX(100cqi);
+        }
+    }
+}
+
+.wn-element,
+.wn-form meter {
+    /* رنگ‌های محدوده‌ها */
+    --wn-meter-low-bg: var(--wn-danger-border);
+    --wn-meter-high-bg: var(--wn-warning-border);
+    --wn-meter-optimum-bg: var(--wn-success-border);
+    --wn-meter-suboptimum-bg: var(--wn-info-border);
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    height: 0.5em;
+    border: var(--wn-border-width) solid var(--wn-element-border);
+    border-radius: 3em;
+    overflow: hidden;
+    background: var(--wn-element-bg);
+    container-type: inline-size;
+    /* ========================================
+           WebKit/Blink
+        ======================================== */
+    &::-webkit-meter-bar {
+        background: transparent;
+        border: none;
+        border-radius: 3em;
+        height: 1em;
+    }
+
+    &::-webkit-meter-optimum-value {
+        border-radius: 3em;
+        transition: var(--wn-transition);
+    }
+
+    &::-webkit-meter-suboptimum-value {
+        border-radius: 3em;
+        transition: var(--wn-transition);
+    }
+
+    &::-webkit-meter-even-less-good-value {
+        border-radius: 3em;
+        transition: var(--wn-transition);
+    }
+
+    &::-webkit-meter-optimum-value {
+        background: var(--wn-meter-optimum-bg);
+    }
+
+    &::-webkit-meter-suboptimum-value {
+        background: var(--wn-meter-suboptimum-bg);
+    }
+
+    &::-webkit-meter-even-less-good-value {
+        background: var(--wn-meter-low-bg);
+    }
+    /* ========================================
+           Firefox
+        ======================================== */
+    &::-moz-meter-bar {
+        border-radius: 3em;
+        transition: var(--wn-transition);
+    }
+    /* Firefox رنگ‌بندی محدوده‌ها را از طریق low/high/optimum خودکار انجام می‌دهد
+           اما برای کنترل کامل می‌توان از سلکتورهای زیر استفاده کرد */
+    &:not([value])::-moz-meter-bar {
+        background: var(--wn-element-bg);
+    }
+    /* ========================================
+           SIZES
+        ======================================== */
+    &.wn-meter-sm {
+        height: 0.5em;
+    }
+
+    &.wn-meter-lg {
+        height: 1em;
+    }
+    /* ========================================
+           REDUCED MOTION
+        ======================================== */
+    @media (prefers-reduced-motion: reduce) {
+        &::-webkit-meter-optimum-value {
+            transition: none;
+        }
+
+        &::-webkit-meter-suboptimum-value {
+            transition: none;
+        }
+
+        &::-webkit-meter-even-less-good-value {
+            transition: none;
+        }
+
+        &::-moz-meter-bar {
+            transition: none;
+        }
+    }
+}
+

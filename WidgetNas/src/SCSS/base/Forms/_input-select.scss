@@ -1,0 +1,47 @@
+@use "../../core/mixins";
+.wn-select,
+.wn-form select {
+    display: block;
+    border: var(--wn-border-width) solid;
+    border-radius: var(--wn-border-radius);
+    line-height: var(--wn-line-height);
+    padding-block: var(--padding-block);
+    padding-right: var(--padding-inline);
+    padding-left: calc(var(--padding-inline) + 0.8em);
+    cursor: default;
+    transition: var(--wn-transition);
+
+
+    @include mixins.normal-element;
+
+    &:focus {
+        @include mixins.focus-element;
+    }
+
+    option {
+
+        &:checked {
+            @include mixins.selected-element;
+        }
+    }
+
+    &[disabled],
+    &.disabled,
+    :disabled {
+        @include mixins.disabled-element;
+    }
+
+    @container style(--wn-field-state: disabled) {
+        @include mixins.disabled-element;
+    }
+
+    &[readonly],
+    &.readonly {
+        @include mixins.readonly-element;
+    }
+
+    @container style(--wn-field-state: readonly) {
+        @include mixins.readonly-element;
+    }
+}
+

@@ -1,0 +1,540 @@
+// ============================================================
+// WidgetNas — Green theme
+// Light: soft mint-tinted surfaces, deep forest-green accents.
+// Dark:  deep pine surfaces, bright emerald accents.
+// All tokens are defined explicitly — this theme does not
+// inherit from `default`.
+// ============================================================
+
+[data-wn-color-theme="green"] {
+    color-scheme: light;
+    /* ========================================
+       Common
+    ======================================== */
+    --wn-transition: 100ms ease;
+    --wn-gutter-inline: 1rem;
+    /* ========================================
+       BODY  (سبز-نعنایی خیلی کم‌رنگ)
+    ======================================== */
+    --wn-body-bg: #f3faf5;
+    --wn-body-color: #14261c;
+    --wn-body-muted-color: #56705f;
+    /* ========================================
+       SURFACE  (سفید با ته‌رنگ سبز)
+    ======================================== */
+    --wn-surface-bg: transparent;
+    --wn-surface: #ffffff;
+    --wn-surface-text: #0f1f17;
+    --wn-surface-muted: #e6f4ea;
+    --wn-surface-disabled: #d5eadc;
+    --wn-surface-border: #c1dfcb;
+    --wn-surface-shadow: 0 2px 10px rgb(22 101 52 / 8%);
+    --wn-surface-raised: #ffffff;
+    --wn-surface-sunken: #e2f1e8;
+    /* ========================================
+       BORDER
+    ======================================== */
+    --wn-outline-width: 0.0625rem;
+    --wn-outline-offset: 0;
+    --wn-border-width: 0.0625rem;
+    --wn-border-color: #c1dfcb;
+    --wn-border-muted: #d5eadc;
+    --wn-border-strong: #86b89a;
+    --wn-border-radius: 0.375rem;
+    --wn-border-radius-s: 0.25rem;
+    --wn-divider-color: var(--wn-border-muted);
+    /* ========================================
+       ELEMENT NORMAL
+    ======================================== */
+    --wn-element-bg: var(--wn-surface);
+    --wn-element-color: var(--wn-body-color);
+    --wn-element-border: var(--wn-border-color);
+    --wn-element-box-shadow: none;
+    --wn-element-text-shadow: none;
+    --wn-element-placeholder: #7a9284;
+    --wn-element-caret: #14261c;
+    --wn-element-accent: #16a34a;
+    /* ========================================
+       ELEMENT SELECTED
+    ======================================== */
+    --wn-element-selected-bg: #16a34a;
+    --wn-element-selected-color: #ffffff;
+    --wn-element-selected-border: #15803d;
+    --wn-element-selected-box-shadow: 0 0 0 3px rgb(22 163 74 / 18%);
+    --wn-element-selected-text-shadow: none;
+    --wn-element-selection-bg: #bbf7d0;
+    --wn-element-selection-color: #14532d;
+    /* ========================================
+       ELEMENT ACTIVE
+    ======================================== */
+    --wn-element-active-bg: #dcfce7;
+    --wn-element-active-color: #14532d;
+    --wn-element-active-border: #16a34a;
+    --wn-element-active-box-shadow: inset 0 1px 3px rgb(22 163 74 / 14%);
+    --wn-element-active-text-shadow: none;
+    /* ========================================
+       ELEMENT FOCUS
+    ======================================== */
+    --wn-element-focus-bg: var(--wn-element-bg);
+    --wn-element-focus-color: var(--wn-element-color);
+    --wn-element-focus-border: #16a34a;
+    --wn-element-focus-box-shadow: 0 0 0 3px rgb(22 163 74 / 22%);
+    --wn-element-focus-text-shadow: none;
+    /* ========================================
+       ELEMENT HOVER
+    ======================================== */
+    --wn-element-hover-bg: #e9f7ee;
+    --wn-element-hover-color: var(--wn-body-color);
+    --wn-element-hover-border: #86b89a;
+    --wn-element-hover-box-shadow: none;
+    --wn-element-hover-text-shadow: none;
+    /* ========================================
+       ELEMENT ACTIVE + HOVER
+    ======================================== */
+    --wn-element-active-hover-bg: #bbf7d0;
+    --wn-element-active-hover-color: #14532d;
+    --wn-element-active-hover-border: #15803d;
+    --wn-element-active-hover-box-shadow: inset 0 1px 3px rgb(22 163 74 / 16%);
+    --wn-element-active-hover-text-shadow: none;
+    /* ========================================
+       ELEMENT DISABLED
+    ======================================== */
+    --wn-element-disabled-bg: var(--wn-surface-disabled);
+    --wn-element-disabled-color: #8aa595;
+    --wn-element-disabled-border: #c1dfcb;
+    --wn-element-disabled-box-shadow: none;
+    --wn-element-disabled-text-shadow: none;
+    /* ========================================
+       ELEMENT READONLY
+    ======================================== */
+    --wn-element-readonly-bg: var(--wn-surface-muted);
+    --wn-element-readonly-color: #56705f;
+    --wn-element-readonly-border: var(--wn-border-color);
+    --wn-element-readonly-box-shadow: none;
+    --wn-element-readonly-text-shadow: none;
+    /* ========================================
+       ELEMENT VALIDATION
+    ======================================== */
+    --wn-element-invalid-bg: #fef2f2;
+    --wn-element-invalid-color: #991b1b;
+    --wn-element-invalid-border: #ef4444;
+    --wn-element-valid-bg: #f0fdf4;
+    --wn-element-valid-color: #166534;
+    --wn-element-valid-border: #22c55e;
+    /* ========================================
+       PRIMARY  (سبز جنگلی)
+    ======================================== */
+    --wn-primary-bg: #16a34a;
+    --wn-primary-color: #ffffff;
+    --wn-primary-border: #15803d;
+    --wn-primary-box-shadow: 0 1px 2px rgb(22 163 74 / 28%);
+    --wn-primary-text-shadow: none;
+    /* ========================================
+       SECONDARY  (سبز-آبی / teal)
+    ======================================== */
+    --wn-secondary-bg: #0d9488;
+    --wn-secondary-color: #ffffff;
+    --wn-secondary-border: #0f766e;
+    --wn-secondary-box-shadow: 0 1px 2px rgb(13 148 136 / 28%);
+    --wn-secondary-text-shadow: none;
+    /* ========================================
+       THIRD  (لیمویی-زیتونی)
+    ======================================== */
+    --wn-third-bg: #65a30d;
+    --wn-third-color: #ffffff;
+    --wn-third-border: #4d7c0f;
+    --wn-third-box-shadow: 0 1px 2px rgb(101 163 13 / 28%);
+    --wn-third-text-shadow: none;
+    /* ========================================
+       SUCCESS
+    ======================================== */
+    --wn-success-bg: #dcfce7;
+    --wn-success-color: #166534;
+    --wn-success-border: #86efac;
+    --wn-success-box-shadow: none;
+    --wn-success-text-shadow: none;
+    /* ========================================
+       INFO  (آبی متضاد)
+    ======================================== */
+    --wn-info-bg: #e0f2fe;
+    --wn-info-color: #075985;
+    --wn-info-border: #7dd3fc;
+    --wn-info-box-shadow: none;
+    --wn-info-text-shadow: none;
+    /* ========================================
+       WARNING
+    ======================================== */
+    --wn-warning-bg: #fef3c7;
+    --wn-warning-color: #92400e;
+    --wn-warning-border: #fcd34d;
+    --wn-warning-box-shadow: none;
+    --wn-warning-text-shadow: none;
+    /* ========================================
+       DANGER
+    ======================================== */
+    --wn-danger-bg: #fee2e2;
+    --wn-danger-color: #991b1b;
+    --wn-danger-border: #fca5a5;
+    --wn-danger-box-shadow: none;
+    --wn-danger-text-shadow: none;
+    /* ========================================
+       ERROR
+    ======================================== */
+    --wn-error-bg: var(--wn-danger-bg);
+    --wn-error-color: var(--wn-danger-color);
+    --wn-error-border: var(--wn-danger-border);
+    --wn-error-box-shadow: var(--wn-danger-box-shadow);
+    --wn-error-text-shadow: var(--wn-danger-text-shadow);
+    /* ========================================
+       LINKS
+    ======================================== */
+    --wn-link-color: #15803d;
+    --wn-link-hover-color: #166534;
+    --wn-link-visited-color: #6d28d9;
+    /* ========================================
+       TEXT SELECTION
+    ======================================== */
+    --wn-selection-bg: #bbf7d0;
+    --wn-selection-color: #14532d;
+    --wn-highlight-bg: #fef3c7;
+    --wn-highlight-color: #92400e;
+    --wn-mark-bg: #fef08a;
+    --wn-mark-color: #111827;
+    /* ========================================
+       OVERLAY / MODAL
+    ======================================== */
+    --wn-overlay-bg: rgb(20 38 28 / 45%);
+    --wn-backdrop-bg: rgb(20 38 28 / 60%);
+    /* ========================================
+       TYPOGRAPHY COLORS
+    ======================================== */
+    --wn-text-color: var(--wn-body-color);
+    --wn-text-muted: var(--wn-body-muted-color);
+    --wn-text-subtle: #7a9284;
+    --wn-text-heading: var(--wn-body-color);
+    --wn-text-label: #2f4a3b;
+    --wn-text-placeholder: var(--wn-element-placeholder);
+    --wn-text-link: var(--wn-link-color);
+    --wn-text-link-hover: var(--wn-link-hover-color);
+    --wn-text-inverse: #ffffff;
+    --wn-text-disabled: var(--wn-element-disabled-color);
+    --wn-text-readonly: var(--wn-element-readonly-color);
+    /* ========================================
+       TYPOGRAPHY SETTINGS
+    ======================================== */
+    --wn-font-family: "WNFont", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    --wn-font-family-mono: "WNFontMono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --wn-font-size: 16px;
+    --wn-line-height: 1.5;
+    --wn-font-weight: 400;
+    --wn-font-weight-medium: 500;
+    --wn-font-weight-bold: 700;
+    --wn-padding-inline: 0.125rem;
+    --wn-padding-block: 0.125rem;
+    --wn-padding-inline-l: 0.25rem;
+    --wn-padding-block-l: 0.25rem;
+    --wn-padding-inline-xl: 0.5rem;
+    --wn-padding-block-xl: 0.5rem;
+    --wn-margin-inline: 0.125rem;
+    --wn-margin-block: 0.125rem;
+    --wn-margin-inline-l: 0.25rem;
+    --wn-margin-block-l: 0.25rem;
+    --wn-margin-inline-xl: 0.5rem;
+    --wn-margin-block-xl: 0.5rem;
+    /* ========================================
+       ICON COLORS
+    ======================================== */
+    --wn-icon-color: var(--wn-element-color);
+    --wn-icon-muted: var(--wn-text-muted);
+    --wn-icon-subtle: var(--wn-text-subtle);
+    --wn-icon-hover: var(--wn-element-hover-color);
+    --wn-icon-active: var(--wn-element-active-color);
+    --wn-icon-focus: var(--wn-element-focus-color);
+    --wn-icon-selected: var(--wn-element-selected-color);
+    --wn-icon-disabled: var(--wn-element-disabled-color);
+    --wn-icon-readonly: var(--wn-element-readonly-color);
+    --wn-icon-primary: var(--wn-primary-color);
+    --wn-icon-secondary: var(--wn-secondary-color);
+    --wn-icon-success: var(--wn-success-color);
+    --wn-icon-info: var(--wn-info-color);
+    --wn-icon-warning: var(--wn-warning-color);
+    --wn-icon-danger: var(--wn-danger-color);
+    --wn-icon-error: var(--wn-error-color);
+    --wn-icon-size: 1.3em;
+    /* ========================================
+       ELEMENTS COLORS
+    ======================================== */
+    --wn-code-bg: #e6f4ea;
+    --wn-code-color: #b91c6b;
+    --wn-pre-bg: #0f1f17;
+    --wn-pre-color: #d5eadc;
+}
+
+@mixin green-dark-colors {
+    color-scheme: dark;
+    /* ========================================
+       BODY  (کاج عمیق)
+    ======================================== */
+    --wn-body-bg: #0a140f;
+    --wn-body-color: #dcefe2;
+    --wn-body-muted-color: #8fb09d;
+    /* ========================================
+       SURFACE  (کاج)
+    ======================================== */
+    --wn-surface-bg: transparent;
+    --wn-surface: #101f16;
+    --wn-surface-text: #eef7f1;
+    --wn-surface-muted: #172b1e;
+    --wn-surface-disabled: #1f3828;
+    --wn-surface-border: #2a4a35;
+    --wn-surface-shadow: 0 2px 12px rgb(0 0 0 / 55%);
+    --wn-surface-raised: #14271c;
+    --wn-surface-sunken: #0c1a12;
+    /* ========================================
+       BORDER
+    ======================================== */
+    --wn-outline-width: 0.0625rem;
+    --wn-outline-offset: 0;
+    --wn-border-width: 0.0625rem;
+    --wn-border-color: #2f523b;
+    --wn-border-muted: #1f3828;
+    --wn-border-strong: #4a7459;
+    --wn-border-radius: 0.375rem;
+    --wn-border-radius-s: 0.25rem;
+    --wn-divider-color: var(--wn-border-muted);
+    /* ========================================
+       ELEMENT NORMAL
+    ======================================== */
+    --wn-element-bg: var(--wn-surface);
+    --wn-element-color: var(--wn-body-color);
+    --wn-element-border: var(--wn-border-color);
+    --wn-element-box-shadow: none;
+    --wn-element-text-shadow: none;
+    --wn-element-placeholder: #6b8a78;
+    --wn-element-caret: #dcefe2;
+    --wn-element-accent: #4ade80;
+    /* ========================================
+       ELEMENT SELECTED
+    ======================================== */
+    --wn-element-selected-bg: #22c55e;
+    --wn-element-selected-color: #052e16;
+    --wn-element-selected-border: #4ade80;
+    --wn-element-selected-box-shadow: 0 0 0 3px rgb(34 197 94 / 35%);
+    --wn-element-selected-text-shadow: none;
+    --wn-element-selection-bg: #15803d;
+    --wn-element-selection-color: #ffffff;
+    /* ========================================
+       ELEMENT ACTIVE
+    ======================================== */
+    --wn-element-active-bg: #143d24;
+    --wn-element-active-color: #bbf7d0;
+    --wn-element-active-border: #22c55e;
+    --wn-element-active-box-shadow: inset 0 1px 3px rgb(0 0 0 / 40%);
+    --wn-element-active-text-shadow: none;
+    /* ========================================
+       ELEMENT FOCUS
+    ======================================== */
+    --wn-element-focus-bg: var(--wn-element-bg);
+    --wn-element-focus-color: var(--wn-element-color);
+    --wn-element-focus-border: #4ade80;
+    --wn-element-focus-box-shadow: 0 0 0 3px rgb(74 222 128 / 32%);
+    --wn-element-focus-text-shadow: none;
+    /* ========================================
+       ELEMENT HOVER
+    ======================================== */
+    --wn-element-hover-bg: #16291d;
+    --wn-element-hover-color: var(--wn-body-color);
+    --wn-element-hover-border: #4a7459;
+    --wn-element-hover-box-shadow: none;
+    --wn-element-hover-text-shadow: none;
+    /* ========================================
+       ELEMENT ACTIVE + HOVER
+    ======================================== */
+    --wn-element-active-hover-bg: #15803d;
+    --wn-element-active-hover-color: #ffffff;
+    --wn-element-active-hover-border: #4ade80;
+    --wn-element-active-hover-box-shadow: inset 0 1px 3px rgb(0 0 0 / 45%);
+    --wn-element-active-hover-text-shadow: none;
+    /* ========================================
+       ELEMENT DISABLED
+    ======================================== */
+    --wn-element-disabled-bg: var(--wn-surface-disabled);
+    --wn-element-disabled-color: #557062;
+    --wn-element-disabled-border: #1f3828;
+    --wn-element-disabled-box-shadow: none;
+    --wn-element-disabled-text-shadow: none;
+    /* ========================================
+       ELEMENT READONLY
+    ======================================== */
+    --wn-element-readonly-bg: var(--wn-surface-muted);
+    --wn-element-readonly-color: var(--wn-body-muted-color);
+    --wn-element-readonly-border: var(--wn-border-color);
+    --wn-element-readonly-box-shadow: none;
+    --wn-element-readonly-text-shadow: none;
+    /* ========================================
+       ELEMENT VALIDATION
+    ======================================== */
+    --wn-element-invalid-bg: #2a1517;
+    --wn-element-invalid-color: #fca5a5;
+    --wn-element-invalid-border: #ef4444;
+    --wn-element-valid-bg: #10261a;
+    --wn-element-valid-color: #86efac;
+    --wn-element-valid-border: #22c55e;
+    /* ========================================
+       PRIMARY
+    ======================================== */
+    --wn-primary-bg: #16a34a;
+    --wn-primary-color: #ffffff;
+    --wn-primary-border: #4ade80;
+    --wn-primary-box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+    --wn-primary-text-shadow: none;
+    /* ========================================
+       SECONDARY
+    ======================================== */
+    --wn-secondary-bg: #0d9488;
+    --wn-secondary-color: #ffffff;
+    --wn-secondary-border: #2dd4bf;
+    --wn-secondary-box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+    --wn-secondary-text-shadow: none;
+    /* ========================================
+       THIRD
+    ======================================== */
+    --wn-third-bg: #65a30d;
+    --wn-third-color: #ffffff;
+    --wn-third-border: #a3e635;
+    --wn-third-box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+    --wn-third-text-shadow: none;
+    /* ========================================
+       SUCCESS
+    ======================================== */
+    --wn-success-bg: #12301f;
+    --wn-success-color: #86efac;
+    --wn-success-border: #22c55e;
+    --wn-success-box-shadow: none;
+    --wn-success-text-shadow: none;
+    /* ========================================
+       INFO
+    ======================================== */
+    --wn-info-bg: #0c2534;
+    --wn-info-color: #7dd3fc;
+    --wn-info-border: #0ea5e9;
+    --wn-info-box-shadow: none;
+    --wn-info-text-shadow: none;
+    /* ========================================
+       WARNING
+    ======================================== */
+    --wn-warning-bg: #33260d;
+    --wn-warning-color: #fcd34d;
+    --wn-warning-border: #f59e0b;
+    --wn-warning-box-shadow: none;
+    --wn-warning-text-shadow: none;
+    /* ========================================
+       DANGER
+    ======================================== */
+    --wn-danger-bg: #331518;
+    --wn-danger-color: #fca5a5;
+    --wn-danger-border: #ef4444;
+    --wn-danger-box-shadow: none;
+    --wn-danger-text-shadow: none;
+    /* ========================================
+       ERROR
+    ======================================== */
+    --wn-error-bg: var(--wn-danger-bg);
+    --wn-error-color: var(--wn-danger-color);
+    --wn-error-border: var(--wn-danger-border);
+    --wn-error-box-shadow: var(--wn-danger-box-shadow);
+    --wn-error-text-shadow: var(--wn-danger-text-shadow);
+    /* ========================================
+       LINKS
+    ======================================== */
+    --wn-link-color: #4ade80;
+    --wn-link-hover-color: #86efac;
+    --wn-link-visited-color: #c084fc;
+    /* ========================================
+       TEXT SELECTION
+    ======================================== */
+    --wn-selection-bg: #15803d;
+    --wn-selection-color: #ffffff;
+    --wn-highlight-bg: #3b2f0d;
+    --wn-highlight-color: #fcd34d;
+    --wn-mark-bg: #854d0e;
+    --wn-mark-color: #fef9c3;
+    /* ========================================
+       OVERLAY / MODAL
+    ======================================== */
+    --wn-overlay-bg: rgb(0 0 0 / 60%);
+    --wn-backdrop-bg: rgb(0 0 0 / 75%);
+    /* ========================================
+       TYPOGRAPHY COLORS
+    ======================================== */
+    --wn-text-color: var(--wn-body-color);
+    --wn-text-muted: var(--wn-body-muted-color);
+    --wn-text-subtle: #6b8a78;
+    --wn-text-heading: var(--wn-body-color);
+    --wn-text-label: #c5dfd0;
+    --wn-text-placeholder: var(--wn-element-placeholder);
+    --wn-text-link: var(--wn-link-color);
+    --wn-text-link-hover: var(--wn-link-hover-color);
+    --wn-text-inverse: #0a140f;
+    --wn-text-disabled: var(--wn-element-disabled-color);
+    --wn-text-readonly: var(--wn-element-readonly-color);
+    /* ========================================
+       TYPOGRAPHY SETTINGS
+    ======================================== */
+    --wn-font-family: "WNFont", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    --wn-font-family-mono: "WNFontMono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --wn-font-size: 16px;
+    --wn-line-height: 1.5;
+    --wn-font-weight: 400;
+    --wn-font-weight-medium: 500;
+    --wn-font-weight-bold: 700;
+    --wn-padding-inline: 0.125rem;
+    --wn-padding-block: 0.125rem;
+    --wn-padding-inline-l: 0.25rem;
+    --wn-padding-block-l: 0.25rem;
+    --wn-padding-inline-xl: 0.5rem;
+    --wn-padding-block-xl: 0.5rem;
+    --wn-margin-inline: 0.125rem;
+    --wn-margin-block: 0.125rem;
+    --wn-margin-inline-l: 0.25rem;
+    --wn-margin-block-l: 0.25rem;
+    --wn-margin-inline-xl: 0.5rem;
+    --wn-margin-block-xl: 0.5rem;
+    /* ========================================
+       ICON COLORS
+    ======================================== */
+    --wn-icon-color: var(--wn-element-color);
+    --wn-icon-muted: var(--wn-text-muted);
+    --wn-icon-subtle: var(--wn-text-subtle);
+    --wn-icon-hover: var(--wn-element-hover-color);
+    --wn-icon-active: var(--wn-element-active-color);
+    --wn-icon-focus: var(--wn-element-focus-color);
+    --wn-icon-selected: var(--wn-element-selected-color);
+    --wn-icon-disabled: var(--wn-element-disabled-color);
+    --wn-icon-readonly: var(--wn-element-readonly-color);
+    --wn-icon-primary: var(--wn-primary-color);
+    --wn-icon-secondary: var(--wn-secondary-color);
+    --wn-icon-success: var(--wn-success-color);
+    --wn-icon-info: var(--wn-info-color);
+    --wn-icon-warning: var(--wn-warning-color);
+    --wn-icon-danger: var(--wn-danger-color);
+    --wn-icon-error: var(--wn-error-color);
+    --wn-icon-size: 1.3em;
+    /* ========================================
+       ELEMENTS COLORS
+    ======================================== */
+    --wn-code-bg: #172b1e;
+    --wn-code-color: #f472b6;
+    --wn-pre-bg: #070d0a;
+    --wn-pre-color: #c5dfd0;
+}
+
+[data-wn-color-theme="green"][data-wn-theme="dark"] {
+    @include green-dark-colors;
+}
+
+@media (prefers-color-scheme: dark) {
+    [data-wn-color-theme="green"][data-wn-theme="system"] {
+        @include green-dark-colors;
+    }
+}

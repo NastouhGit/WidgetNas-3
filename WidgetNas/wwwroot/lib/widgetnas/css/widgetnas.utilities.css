@@ -1,0 +1,552 @@
+.wn-d-none {
+  display: none !important;
+}
+
+.wn-d-block {
+  display: block !important;
+}
+
+.wn-d-inline {
+  display: inline !important;
+}
+
+.wn-d-inline-block {
+  display: inline-block !important;
+}
+
+.wn-d-flex {
+  display: flex !important;
+}
+
+.wn-d-inline-flex {
+  display: inline-flex !important;
+}
+
+.wn-flex-wrap {
+  flex-wrap: wrap !important;
+}
+
+.wn-flex-column {
+  flex-direction: column !important;
+}
+
+.wn-align-center {
+  align-items: center !important;
+}
+
+.wn-justify-center {
+  justify-content: center !important;
+}
+
+.wn-justify-between {
+  justify-content: space-between !important;
+}
+
+.wn-gap-1 {
+  gap: 0.25rem !important;
+}
+
+.wn-gap-2 {
+  gap: 0.5rem !important;
+}
+
+.wn-gap-3 {
+  gap: 0.75rem !important;
+}
+
+.wn-gap-4 {
+  gap: 1rem !important;
+}
+
+.wn-m-0 {
+  margin: 0 !important;
+}
+
+.wn-mt-0 {
+  margin-top: 0 !important;
+}
+
+.wn-mb-0 {
+  margin-bottom: 0 !important;
+}
+
+.wn-ms-0 {
+  margin-inline-start: 0 !important;
+}
+
+.wn-me-0 {
+  margin-inline-end: 0 !important;
+}
+
+.wn-p-0 {
+  padding: 0 !important;
+}
+
+.wn-pt-0 {
+  padding-top: 0 !important;
+}
+
+.wn-pb-0 {
+  padding-bottom: 0 !important;
+}
+
+.wn-px-0 {
+  padding-inline: 0 !important;
+}
+
+.wn-py-0 {
+  padding-block: 0 !important;
+}
+
+.wn-m-1 {
+  margin: 0.25rem !important;
+}
+
+.wn-mt-1 {
+  margin-top: 0.25rem !important;
+}
+
+.wn-mb-1 {
+  margin-bottom: 0.25rem !important;
+}
+
+.wn-ms-1 {
+  margin-inline-start: 0.25rem !important;
+}
+
+.wn-me-1 {
+  margin-inline-end: 0.25rem !important;
+}
+
+.wn-p-1 {
+  padding: 0.25rem !important;
+}
+
+.wn-pt-1 {
+  padding-top: 0.25rem !important;
+}
+
+.wn-pb-1 {
+  padding-bottom: 0.25rem !important;
+}
+
+.wn-px-1 {
+  padding-inline: 0.25rem !important;
+}
+
+.wn-py-1 {
+  padding-block: 0.25rem !important;
+}
+
+.wn-m-2 {
+  margin: 0.5rem !important;
+}
+
+.wn-mt-2 {
+  margin-top: 0.5rem !important;
+}
+
+.wn-mb-2 {
+  margin-bottom: 0.5rem !important;
+}
+
+.wn-ms-2 {
+  margin-inline-start: 0.5rem !important;
+}
+
+.wn-me-2 {
+  margin-inline-end: 0.5rem !important;
+}
+
+.wn-p-2 {
+  padding: 0.5rem !important;
+}
+
+.wn-pt-2 {
+  padding-top: 0.5rem !important;
+}
+
+.wn-pb-2 {
+  padding-bottom: 0.5rem !important;
+}
+
+.wn-px-2 {
+  padding-inline: 0.5rem !important;
+}
+
+.wn-py-2 {
+  padding-block: 0.5rem !important;
+}
+
+.wn-m-3 {
+  margin: 0.75rem !important;
+}
+
+.wn-mt-3 {
+  margin-top: 0.75rem !important;
+}
+
+.wn-mb-3 {
+  margin-bottom: 0.75rem !important;
+}
+
+.wn-ms-3 {
+  margin-inline-start: 0.75rem !important;
+}
+
+.wn-me-3 {
+  margin-inline-end: 0.75rem !important;
+}
+
+.wn-p-3 {
+  padding: 0.75rem !important;
+}
+
+.wn-pt-3 {
+  padding-top: 0.75rem !important;
+}
+
+.wn-pb-3 {
+  padding-bottom: 0.75rem !important;
+}
+
+.wn-px-3 {
+  padding-inline: 0.75rem !important;
+}
+
+.wn-py-3 {
+  padding-block: 0.75rem !important;
+}
+
+.wn-m-4 {
+  margin: 1rem !important;
+}
+
+.wn-mt-4 {
+  margin-top: 1rem !important;
+}
+
+.wn-mb-4 {
+  margin-bottom: 1rem !important;
+}
+
+.wn-ms-4 {
+  margin-inline-start: 1rem !important;
+}
+
+.wn-me-4 {
+  margin-inline-end: 1rem !important;
+}
+
+.wn-p-4 {
+  padding: 1rem !important;
+}
+
+.wn-pt-4 {
+  padding-top: 1rem !important;
+}
+
+.wn-pb-4 {
+  padding-bottom: 1rem !important;
+}
+
+.wn-px-4 {
+  padding-inline: 1rem !important;
+}
+
+.wn-py-4 {
+  padding-block: 1rem !important;
+}
+
+.wn-m-5 {
+  margin: 1.5rem !important;
+}
+
+.wn-mt-5 {
+  margin-top: 1.5rem !important;
+}
+
+.wn-mb-5 {
+  margin-bottom: 1.5rem !important;
+}
+
+.wn-ms-5 {
+  margin-inline-start: 1.5rem !important;
+}
+
+.wn-me-5 {
+  margin-inline-end: 1.5rem !important;
+}
+
+.wn-p-5 {
+  padding: 1.5rem !important;
+}
+
+.wn-pt-5 {
+  padding-top: 1.5rem !important;
+}
+
+.wn-pb-5 {
+  padding-bottom: 1.5rem !important;
+}
+
+.wn-px-5 {
+  padding-inline: 1.5rem !important;
+}
+
+.wn-py-5 {
+  padding-block: 1.5rem !important;
+}
+
+.wn-m-6 {
+  margin: 2rem !important;
+}
+
+.wn-mt-6 {
+  margin-top: 2rem !important;
+}
+
+.wn-mb-6 {
+  margin-bottom: 2rem !important;
+}
+
+.wn-ms-6 {
+  margin-inline-start: 2rem !important;
+}
+
+.wn-me-6 {
+  margin-inline-end: 2rem !important;
+}
+
+.wn-p-6 {
+  padding: 2rem !important;
+}
+
+.wn-pt-6 {
+  padding-top: 2rem !important;
+}
+
+.wn-pb-6 {
+  padding-bottom: 2rem !important;
+}
+
+.wn-px-6 {
+  padding-inline: 2rem !important;
+}
+
+.wn-py-6 {
+  padding-block: 2rem !important;
+}
+
+.wn-m-7 {
+  margin: 3rem !important;
+}
+
+.wn-mt-7 {
+  margin-top: 3rem !important;
+}
+
+.wn-mb-7 {
+  margin-bottom: 3rem !important;
+}
+
+.wn-ms-7 {
+  margin-inline-start: 3rem !important;
+}
+
+.wn-me-7 {
+  margin-inline-end: 3rem !important;
+}
+
+.wn-p-7 {
+  padding: 3rem !important;
+}
+
+.wn-pt-7 {
+  padding-top: 3rem !important;
+}
+
+.wn-pb-7 {
+  padding-bottom: 3rem !important;
+}
+
+.wn-px-7 {
+  padding-inline: 3rem !important;
+}
+
+.wn-py-7 {
+  padding-block: 3rem !important;
+}
+
+.wn-w-25 {
+  width: 25% !important;
+}
+
+.wn-w-50 {
+  width: 50% !important;
+}
+
+.wn-w-75 {
+  width: 75% !important;
+}
+
+.wn-w-100 {
+  width: 100% !important;
+}
+
+.wn-h-100 {
+  height: 100% !important;
+}
+
+.wn-mw-100 {
+  max-width: 100% !important;
+}
+
+.wn-vw-100 {
+  width: 100vw !important;
+}
+
+.wn-vh-100 {
+  height: 100vh !important;
+}
+
+.wn-text-start {
+  text-align: start !important;
+}
+
+.wn-text-center {
+  text-align: center !important;
+}
+
+.wn-text-end {
+  text-align: end !important;
+}
+
+.wn-text-muted {
+  color: var(--wn-secondary) !important;
+}
+
+.wn-text-nowrap {
+  white-space: nowrap !important;
+}
+
+.wn-fw-normal {
+  font-weight: 400 !important;
+}
+
+.wn-fw-medium {
+  font-weight: 500 !important;
+}
+
+.wn-fw-semibold {
+  font-weight: 600 !important;
+}
+
+.wn-fw-bold {
+  font-weight: 700 !important;
+}
+
+.wn-font-mono {
+  font-family: var(--wn-font-family-mono) !important;
+}
+
+.wn-h1, .wn-h2, .wn-h3, .wn-h4, .wn-h5, .wn-h6 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.wn-h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.wn-h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.wn-h3 {
+  font-size: 1.5rem;
+}
+
+.wn-h4 {
+  font-size: 1.25rem;
+}
+
+.wn-h5 {
+  font-size: 1.1rem;
+}
+
+.wn-h6 {
+  font-size: 1rem;
+}
+
+.wn-bg-surface {
+  background-color: var(--wn-surface) !important;
+}
+
+.wn-bg-muted {
+  background-color: var(--wn-surface-muted) !important;
+}
+
+.wn-bg-primary {
+  background-color: var(--wn-primary) !important;
+}
+
+.wn-text-primary {
+  color: var(--wn-primary) !important;
+}
+
+.wn-text-success {
+  color: var(--wn-success) !important;
+}
+
+.wn-text-warning {
+  color: var(--wn-warning) !important;
+}
+
+.wn-text-danger {
+  color: var(--wn-danger) !important;
+}
+
+.wn-border {
+  border: 1px solid var(--wn-border-color) !important;
+}
+
+.wn-border-0 {
+  border: 0 !important;
+}
+
+.wn-rounded {
+  border-radius: var(--wn-radius) !important;
+}
+
+.wn-rounded-lg {
+  border-radius: var(--wn-radius-lg) !important;
+}
+
+.wn-shadow-sm {
+  box-shadow: var(--wn-shadow-sm) !important;
+}
+
+.wn-shadow {
+  box-shadow: var(--wn-shadow) !important;
+}
+
+.wn-visible {
+  visibility: visible !important;
+}
+
+.wn-invisible {
+  visibility: hidden !important;
+}
+
+.wn-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

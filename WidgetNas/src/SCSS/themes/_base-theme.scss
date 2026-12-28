@@ -1,0 +1,135 @@
+.wn-primary {
+    --wn-element-bg: var(--wn-primary-bg);
+    --wn-element-color: var(--wn-primary-color);
+    --wn-element-border: var(--wn-primary-border);
+    --wn-element-box-shadow: var(--wn-primary-box-shadow);
+    --wn-element-text-shadow: var(--wn-primary-text-shadow);
+    --wn-icon-color: var(--wn-primary-color);
+}
+
+.wn-secondary {
+    --wn-element-bg: var(--wn-secondary-bg);
+    --wn-element-color: var(--wn-secondary-color);
+    --wn-element-border: var(--wn-secondary-border);
+    --wn-element-box-shadow: var(--wn-secondary-box-shadow);
+    --wn-element-text-shadow: var(--wn-secondary-text-shadow);
+    --wn-icon-color: var(--wn-secondary-color);
+}
+
+.wn-third {
+    --wn-element-bg: var(--wn-third-bg);
+    --wn-element-color: var(--wn-third-color);
+    --wn-element-border: var(--wn-third-border);
+    --wn-element-box-shadow: var(--wn-third-box-shadow);
+    --wn-element-text-shadow: var(--wn-third-text-shadow);
+    --wn-icon-color: var(--wn-third-color);
+}
+
+.wn-success {
+    --wn-element-bg: var(--wn-success-bg);
+    --wn-element-color: var(--wn-success-color);
+    --wn-element-border: var(--wn-success-border);
+    --wn-element-box-shadow: var(--wn-success-box-shadow);
+    --wn-element-text-shadow: var(--wn-success-text-shadow);
+    --wn-icon-color: var(--wn-success-color);
+}
+
+.wn-info {
+    --wn-element-bg: var(--wn-info-bg);
+    --wn-element-color: var(--wn-info-color);
+    --wn-element-border: var(--wn-info-border);
+    --wn-element-box-shadow: var(--wn-info-box-shadow);
+    --wn-element-text-shadow: var(--wn-info-text-shadow);
+    --wn-icon-color: var(--wn-info-color);
+}
+
+.wn-warning {
+    --wn-element-bg: var(--wn-warning-bg);
+    --wn-element-color: var(--wn-warning-color);
+    --wn-element-border: var(--wn-warning-border);
+    --wn-element-box-shadow: var(--wn-warning-box-shadow);
+    --wn-element-text-shadow: var(--wn-warning-text-shadow);
+    --wn-icon-color: var(--wn-warning-color);
+}
+
+.wn-danger {
+    --wn-element-bg: var(--wn-danger-bg);
+    --wn-element-color: var(--wn-danger-color);
+    --wn-element-border: var(--wn-danger-border);
+    --wn-element-box-shadow: var(--wn-danger-box-shadow);
+    --wn-element-text-shadow: var(--wn-danger-text-shadow);
+    --wn-icon-color: var(--wn-danger-color);
+}
+
+.wn-error {
+    --wn-element-bg: var(--wn-error-bg);
+    --wn-element-color: var(--wn-error-color);
+    --wn-element-border: var(--wn-error-border);
+    --wn-element-box-shadow: var(--wn-error-box-shadow);
+    --wn-element-text-shadow: var(--wn-error-text-shadow);
+    --wn-icon-color: var(--wn-error-color);
+}
+
+.wn-primary-bg {
+    background-color: var(--wn-primary-bg);
+}
+
+.wn-secondary-bg {
+    background-color: var(--wn-secondary-bg);
+}
+
+.wn-third-bg {
+    background-color: var(--wn-third-bg);
+}
+
+.wn-success-bg {
+    background-color: var(--wn-success-bg);
+}
+
+.wn-info-bg {
+    background-color: var(--wn-info-bg);
+}
+
+.wn-warning-bg {
+    background-color: var(--wn-warning-bg);
+}
+
+.wn-danger-bg {
+    background-color: var(--wn-danger-bg);
+}
+
+.wn-error-bg {
+    background-color: var(--wn-error-bg);
+}
+
+.wn-primary-text {
+    color: var(--wn-primary-bg);
+}
+
+.wn-secondary-text {
+    color: var(--wn-secondary-bg);
+}
+
+.wn-third-text {
+    color: var(--wn-third-bg);
+}
+
+.wn-success-text {
+    color: var(--wn-success-color);
+}
+
+.wn-info-text {
+    color: var(--wn-info-color);
+}
+
+.wn-warning-text {
+    color: var(--wn-warning-color);
+}
+
+.wn-danger-text {
+    color: var(--wn-danger-color);
+}
+
+.wn-error-text {
+    color: var(--wn-error-color);
+}

@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-wn-color-theme="default" data-wn-theme="system">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>@ViewData["Title"] - WidgetNas 3</title>
+    <script>
+        (() => {
+            "use strict";
+
+            const THEMES = ["light", "dark"];
+            const PALETTES = ["default", "blue", "red", "green", "yellow"];
+            const DEFAULT_PALETTE = "default";
+            const STORAGE_THEME = "wn-theme";
+            const STORAGE_PALETTE = "wn-color-palette";
+
+            const root = document.documentElement;
+
+            let savedTheme = null;
+            let savedPalette = null;
+            try {
+                savedTheme = localStorage.getItem(STORAGE_THEME);
+                savedPalette = localStorage.getItem(STORAGE_PALETTE);
+            } catch {
+                // localStorage در دسترس نیست (private mode / sandbox)
+            }
+
+            // تم: اگر ذخیره شده و معتبر است → همان؛ وگرنه از سیستم‌عامل
+            let theme;
+            if (THEMES.includes(savedTheme)) {
+                theme = savedTheme;
+            } else {
+                theme = matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark"
+                    : "light";
+            }
+
+            // پالت: اگر ذخیره شده و معتبر است → همان؛ وگرنه default
+            const palette = PALETTES.includes(savedPalette)
+                ? savedPalette
+                : DEFAULT_PALETTE;
+
+            root.dataset.wnTheme = theme;
+            root.dataset.wnColorTheme = palette;
+        })();
+    </script>
+    <link rel="stylesheet" href="~/lib/widgetnas/css/widgetnas.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/widgetnas/css/widgetnas.utilities.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="wn-rtl wn-body">
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand" asp-area="" asp-page="/Index">WidgetNas</a>
+            <div class="nav-links">
+                <a class="nav-link" asp-area="" asp-page="/Index">Home</a>
+                <a class="nav-link" asp-area="" asp-page="/Privacy">Privacy</a>
+                <a class="nav-link" asp-area="" asp-page="/Styles/Index">Style guide</a>
+            </div>
+            <div class="theme-control">
+                <label for="wn-color-theme-select">پالت رنگ</label>
+                <select id="wn-color-theme-select" class="select" aria-label="انتخاب رنگ پالت">
+                    <option value="default">پیش‌فرض خاکستری</option>
+                    <option value="blue">آبی</option>
+                    <option value="red">قرمز</option>
+                    <option value="green">سبز</option>
+                    <option value="yellow">زرد</option>
+                </select>
+
+                <label for="wn-theme-select">ظاهر</label>
+                <select id="wn-theme-select" class="select" aria-label="انتخاب ظاهر روشن یا تیره">
+                    <option value="light">روشن</option>
+                    <option value="dark">تیره</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main" id="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <span>&copy; 1405 WidgetNas</span>
+        <a class="wn-link" asp-area="" asp-page="/Privacy">Privacy</a>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        (() => {
+            "use strict";
+
+            const THEMES = ["light", "dark"];
+            const PALETTES = ["default", "blue", "red", "green", "yellow"];
+            const STORAGE_THEME = "wn-theme";
+            const STORAGE_PALETTE = "wn-color-palette";
+
+            const root = document.documentElement;
+            const themeSelect = document.getElementById("wn-theme-select");
+            const paletteSelect = document.getElementById("wn-color-theme-select");
+
+            const safeSet = (key, value) => {
+                try { localStorage.setItem(key, value); } catch { /* ignore */ }
+            };
+
+            // --- همگام‌سازی <select> با مقدار فعلی data-* ---
+            if (themeSelect && THEMES.includes(root.dataset.wnTheme)) {
+                themeSelect.value = root.dataset.wnTheme;
+            }
+            if (paletteSelect && PALETTES.includes(root.dataset.wnColorTheme)) {
+                paletteSelect.value = root.dataset.wnColorTheme;
+            }
+
+            // --- تغییر تم ---
+            if (themeSelect) {
+                themeSelect.addEventListener("change", (e) => {
+                    const value = e.target.value;
+                    if (!THEMES.includes(value)) return;
+                    root.dataset.wnTheme = value;
+                    safeSet(STORAGE_THEME, value);
+                });
+            }
+
+            // --- تغییر پالت ---
+            if (paletteSelect) {
+                paletteSelect.addEventListener("change", (e) => {
+                    const value = e.target.value;
+                    if (!PALETTES.includes(value)) return;
+                    root.dataset.wnColorTheme = value;
+                    safeSet(STORAGE_PALETTE, value);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

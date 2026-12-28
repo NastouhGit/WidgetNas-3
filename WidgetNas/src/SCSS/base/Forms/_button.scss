@@ -1,0 +1,409 @@
+@use "../../core/mixins";
+
+
+.wn-button,
+.wn-form button,
+.wn-form input[type=button],
+.wn-form input[type=reset],
+.wn-form input[type=submit] {
+    /* ========================================
+       BASE
+    ======================================== */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--wn-padding-inline) * 2);
+    padding-block: calc(var(--wn-padding-block) * 2);
+    padding-inline: calc(var(--wn-padding-inline) * 2);
+    margin-block: var(--wn-margin-block);
+    margin-inline: var(--wn-margin-inline);
+    font-family: inherit;
+    font-size: var(--wn-font-size);
+    font-weight: var(--wn-font-weight);
+    line-height: var(--wn-line-height);
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    border: var(--wn-border-width) solid;
+    border-radius: var(--wn-border-radius);
+    cursor: pointer;
+    user-select: none;
+    transition: var(--wn-transition);
+    transition-property: color, background-color, border-color, box-shadow;
+
+    @include mixins.normal-element;
+    /* ========================================
+       HOVER
+    ======================================== */
+    &:hover {
+        @include mixins.hover-element;
+    }
+    /* ========================================
+       ACTIVE
+    ======================================== */
+    &:active {
+        color: var(--wn-element-active-color);
+        background-color: var(--wn-element-active-bg);
+        border-color: var(--wn-element-active-border);
+        box-shadow: var(--wn-element-active-box-shadow);
+        @include mixins.active-element;
+
+        &:hover {
+            @include mixins.active-hover-element;
+        }
+    }
+    /* ========================================
+       FOCUS
+    ======================================== */
+    &:focus {
+        @include mixins.focus-element;
+    }
+
+    &:focus-visible {
+        outline: var(--wn-outline-width) solid var(--wn-element-focus-border);
+        outline-offset: var(--wn-outline-offset);
+        @include mixins.focus-element;
+    }
+    /* ========================================
+       DISABLED
+    ======================================== */
+    &[disabled],
+    &.disabled,
+    :disabled,
+    &[aria-disabled="true"] {
+        @include mixins.disabled-element;
+        opacity: 0.75;
+
+        img {
+            filter: grayscale(1) contrast(0.85) brightness(0.95);
+        }
+    }
+
+    @container style(--wn-field-state: disabled) {
+        @include mixins.disabled-element;
+        opacity: 0.75;
+
+        img {
+            filter: grayscale(1) contrast(0.85) brightness(0.95);
+        }
+    }
+
+    &[readonly],
+    &.readonly {
+        @include mixins.readonly-element;
+        pointer-events: none;
+
+        img {
+            filter: none;
+        }
+    }
+
+    @container style(--wn-field-state: readonly) {
+        @include mixins.readonly-element;
+
+        img {
+            filter: none;
+        }
+    }
+    /* ========================================
+       INVALID / VALID
+    ======================================== */
+    /*    &[aria-invalid="true"],
+    &:invalid:not(:placeholder-shown) {
+        @include mixins.invalid-element;
+    }
+
+    &:valid:not(:placeholder-shown) {
+        @include mixins.valid-element;
+    }*/
+    /* ========================================
+       SELECTED / CHECKED
+    ======================================== */
+    &[aria-selected="true"],
+    &[aria-pressed="true"],
+    &:checked,
+    &:has(input:checked) {
+        @include mixins.selected-element;
+    }
+    /* ========================================
+       REDUCED MOTION
+    ======================================== */
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+
+    input {
+        display: none;
+    }
+
+    img,
+    i,
+    svg {
+        width: var(--wn-icon-size);
+        height: var(--wn-icon-size);
+        filter: none;
+    }
+
+    &.wn-button-media-start {
+        img, i, svg {
+            order: 0;
+        }
+    }
+
+    &.wn-button-media-top {
+        flex-direction: column;
+
+        img, i, svg {
+            order: 0;
+        }
+    }
+
+  
+    &.wn-button-media-end {
+        img, i, svg {
+            order: 99999;
+        }
+    }
+
+    &.wn-button-media-bottom {
+        flex-direction: column;
+
+        img, i, svg {
+            order: 99999;
+        }
+    }
+}
+
+.wn-button-group {
+    display: inline-flex;
+    gap: 0;
+    border: var(--wn-border-width) solid var(--wn-element-border);
+    border-radius: var(--wn-border-radius);
+    overflow: hidden; // جلوگیری از بیرون‌زدگی گوشه‌ها
+
+    .wn-button,
+    label,
+    input,
+    button {
+        margin: 0;
+        border-radius: 0;
+        border: none;
+        border-inline-start: var(--wn-border-width) solid var(--wn-element-border);
+        box-shadow: none !important;
+
+        &:checked {
+            box-shadow: none;
+        }
+
+        &:first-of-type {
+            border-inline-start: none;
+            border-start-start-radius: var(--wn-border-radius);
+            border-end-start-radius: var(--wn-border-radius);
+        }
+
+        &:last-of-type {
+            border-start-end-radius: var(--wn-border-radius);
+            border-end-end-radius: var(--wn-border-radius);
+        }
+    }
+
+    &.wn-button-group-vertical {
+        display: flex;
+        flex-direction: column;
+
+        .wn-button,
+        label,
+        input,
+        button {
+            border: none;
+            border-block-start: var(--wn-border-width) solid var(--wn-element-border);
+
+            &:first-of-type {
+                border-block-start: none;
+                border-start-start-radius: var(--wn-border-radius);
+                border-start-end-radius: var(--wn-border-radius);
+            }
+
+            &:last-of-type {
+                border-end-start-radius: var(--wn-border-radius);
+                border-end-end-radius: var(--wn-border-radius);
+            }
+        }
+    }
+}
+
+.wn-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--wn-surface);
+    border: var(--wn-border-width) solid var(--wn-border-muted);
+    border-radius: var(--wn-border-radius);
+    font-size: var(--wn-font-size);
+    line-height: var(--wn-line-height);
+    // ========================================
+    // GROUP (گروه‌بندی دکمه‌های مرتبط)
+    // ========================================
+    .wn-toolbar-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        // دکمه‌های داخل گروه با فاصله کم
+        > .wn-button,
+        > button {
+            border-radius: var(--wn-border-radius);
+        }
+    }
+    // ========================================
+    // SPACER (فاصله‌انداز انعطاف‌پذیر)
+    // ========================================
+    .wn-toolbar-spacer {
+        flex: 1 1 auto;
+    }
+    // ========================================
+    // DIVIDER (خط جداکننده عمودی)
+    // ========================================
+    .wn-toolbar-divider {
+        width: var(--wn-border-width);
+        height: 1.5rem;
+        background-color: var(--wn-border-muted);
+        margin-inline: 0.25rem;
+        flex-shrink: 0;
+    }
+    // ========================================
+    // SIZES
+    // ========================================
+    &.wn-toolbar-s {
+        padding: 0.25rem 0.5rem;
+        gap: 0.25rem;
+        font-size: 0.8125rem;
+    }
+
+    &.wn-toolbar-l {
+        padding: 0.75rem 1rem;
+        gap: 0.75rem;
+        font-size: 1.0625rem;
+    }
+    // ========================================
+    // VARIANTS
+    // ========================================
+    &.wn-toolbar-flat {
+        background-color: transparent;
+        border-color: transparent;
+        padding-inline: 0;
+    }
+
+    &.wn-toolbar-raised {
+        box-shadow: var(--wn-surface-shadow);
+    }
+    // ========================================
+    // VERTICAL (نوار ابزار عمودی)
+    // ========================================
+    &.wn-toolbar-vertical {
+        flex-direction: column;
+        align-items: stretch;
+
+        .wn-toolbar-group {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .wn-toolbar-divider {
+            width: auto;
+            height: var(--wn-border-width);
+            margin-block: 0.25rem;
+            margin-inline: 0;
+        }
+    }
+    // ========================================
+    // STICKY (چسبیده به بالا)
+    // ========================================
+    &.wn-toolbar-sticky {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    // ========================================
+    // REDUCED MOTION
+    // ========================================
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+
+    &.wn-toolbar-x {
+        &.wn-x2 {
+            .wn-toolbar-group {
+                height: 2.5rem;
+
+                button, input {
+                    width: 2rem;
+                    height: 2rem;
+                    min-width: 2rem;
+                    min-height: 2rem;
+                }
+            }
+        }
+
+        .wn-toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 0.125rem;
+            color: var(--wn-body-color);
+            background-color: var(--wn-surface-muted);
+            height: 2.25rem; // حداقل 1.5rem برای جا شدن آیکون 1rem
+            border-inline-end: var(--wn-border-width) solid var(--wn-surface-border);
+            padding-inline: 0.5rem;
+            border-radius: 0.25rem;
+
+            button, input {
+                appearance: none;
+                margin: 0;
+                padding: 0;
+                --wn-icon-size: 1rem;
+                --wn-icon-color: var(--wn-element-color);
+                color: var(--wn-element-color);
+                background-color: var(--wn-element-color);
+                border-radius: 0;
+                width: 1rem;
+                height: 1rem;
+                min-width: 1rem;
+                min-height: 1rem;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+
+                &:hover {
+                    --wn-icon-color: var(--wn-element-hover-color);
+                    background-color: var(--wn-element-hover-color);
+
+                    &::before {
+                        background-color: transparent;
+                    }
+                }
+
+                &:checked {
+                    --wn-icon-color: var(--wn-element-selected-bg);
+                    background-color: var(--wn-element-selected-bg);
+
+                    &::before {
+                        clear: both;
+                        mask-image: none;
+                        content: "";
+                        width: 1rem;
+                        height: 1rem;
+                        display: block;
+                        border: var(--wn-border-width) solid var(--wn-element-selected-border);
+                    }
+                }
+
+                &:focus-visible {
+                    outline: var(--wn-outline-width) solid var(--wn-element-focus-border);
+                    outline-offset: 1px;
+                }
+            }
+        }
+    }
+}

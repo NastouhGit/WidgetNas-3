@@ -1,0 +1,393 @@
+﻿@page
+@{
+    ViewData["Title"] = "Display & Feedback";
+
+    var variants = new[]
+    {
+        new { Name = "Default", ClassName = "" },
+        new { Name = "Primary", ClassName = "wn-primary" },
+        new { Name = "Secondary", ClassName = "wn-secondary" },
+        new { Name = "Third", ClassName = "wn-third" },
+        new { Name = "Success", ClassName = "wn-success" },
+        new { Name = "Info", ClassName = "wn-info" },
+        new { Name = "Warning", ClassName = "wn-warning" },
+        new { Name = "Danger", ClassName = "wn-danger" },
+        new { Name = "Error", ClassName = "wn-error" }
+    };
+
+    var directions = new[]
+    {
+        new
+        {
+            Id = "rtl",
+            ClassName = "wn-rtl",
+            Dir = "rtl",
+            Lang = "fa",
+            Title = "نمایش راست‌به‌چپ (RTL)"
+        },
+        new
+        {
+            Id = "ltr",
+            ClassName = "wn-ltr",
+            Dir = "ltr",
+            Lang = "en",
+            Title = "Left-to-Right Display (LTR)"
+        }
+    };
+}
+
+<header>
+    <h1>Display & Feedback</h1>
+
+    <p>
+        نمایش پیام‌ها، وضعیت‌ها، نشان‌ها و اطلاعات توضیحی
+        در WidgetNas 3.
+    </p>
+    <aside>
+        <h2>راهنمای کلاس‌ها</h2>
+        <ul>
+            <li><code>.wn-alert</code> با کلاس رنگ معنایی؛ حالت‌های <code>.wn-alert-outline</code> و <code>.wn-alert-solid</code>، اندازه‌های <code>.wn-alert-s</code>/<code>.wn-alert-l</code> و زیرعناصر <code>.wn-alert-icon</code>، <code>.wn-alert-content</code>، <code>.wn-alert-title</code>، <code>.wn-alert-message</code> و <code>.wn-alert-close</code>.</li>
+            <li><code>.wn-notice</code> برای پیام کم‌تأکید؛ modifierهای <code>.wn-notice-bordered</code>، <code>.wn-notice-plain</code>، <code>.wn-notice-s</code>/<code>.wn-notice-l</code> و زیرعناصر icon/content/message.</li>
+            <li><code>.wn-callout</code> اطلاعات مهم را با نوار کناری برجسته می‌کند؛ <code>.wn-badge</code> نشان متنی/عددی است و modifierهای <code>.wn-badge-pill</code> و <code>.wn-badge-dot</code> شکل آن را تغییر می‌دهند.</li>
+            <li><code>.wn-status</code> و <code>.wn-status-dot</code> نشانگر وضعیت می‌سازند؛ اندازه‌های <code>.wn-status-s</code>/<code>.wn-status-l</code> و <code>.wn-status-dot-only</code> نیز موجودند.</li>
+            <li><code>.wn-empty-state</code> حالت نبود محتوا را نمایش می‌دهد؛ می‌توان از زیرکلاس‌های <code>.wn-empty-state-icon</code>، <code>.wn-empty-state-title</code>، <code>.wn-empty-state-description</code>، <code>.wn-empty-state-action</code> و modifierهای <code>.wn-empty-state-s</code>/<code>.wn-empty-state-l</code>/<code>.wn-empty-state-plain</code> استفاده کرد. نوار native پیشرفت با <code>.wn-progress</code> استایل می‌شود.</li>
+        </ul>
+    </aside>
+</header>
+
+<div class="wn-row">
+
+    @foreach (var direction in directions)
+    {
+        bool rtl = direction.Id == "rtl";
+
+        <div class="wn-col-6">
+
+            <section class="@direction.ClassName"
+                     dir="@direction.Dir"
+                     lang="@direction.Lang">
+
+                <header>
+                    <h2>@direction.Title</h2>
+                </header>
+
+                <!-- ================================= -->
+                <!-- ALERTS -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>Alerts</legend>
+
+                    @foreach (var variant in variants)
+                    {
+                        <div class="wn-alert @variant.ClassName"
+                             role="status">
+                            <i class="wn-icon wn-icon-octagon-xmark wn-alert-icon"></i>
+                            <div class="wn-alert-content">
+                                <div class="wn-alert-title">@variant.Name</div>
+
+                                <p class="wn-alert-message">
+                                    @(rtl
+                                        ? "این یک پیام نمونه برای نمایش اطلاعات است."
+                                        : "This is a sample informational message.")
+                                </p>
+                            </div>
+                            <button class="wn-alert-close" aria-label="Close">&times;</button>
+
+                        </div>
+                    }
+
+                </fieldset>
+
+                <fieldset>
+                    <legend>Alerts Outline</legend>
+
+                    @foreach (var variant in variants)
+                    {
+                        <div class="wn-alert wn-alert-outline @variant.ClassName"
+                             role="status">
+                            <i class="wn-icon wn-icon-octagon-xmark wn-alert-icon"></i>
+                            <div class="wn-alert-content">
+                                <div class="wn-alert-title">@variant.Name</div>
+
+                                <p class="wn-alert-message">
+                                    @(rtl
+                                        ? "این یک پیام نمونه برای نمایش اطلاعات است."
+                                        : "This is a sample informational message.")
+                                </p>
+                            </div>
+                            <button class="wn-alert-close" aria-label="Close">&times;</button>
+
+                        </div>
+                    }
+
+                </fieldset>
+
+                <fieldset>
+                    <legend>Alerts Solid</legend>
+
+                    @foreach (var variant in variants)
+                    {
+                        <div class="wn-alert wn-alert-solid @variant.ClassName"
+                             role="status">
+                            <i class="wn-icon wn-icon-octagon-xmark wn-alert-icon"></i>
+                            <div class="wn-alert-content">
+                                <div class="wn-alert-title">@variant.Name</div>
+
+                                <p class="wn-alert-message">
+                                    @(rtl
+                                        ? "این یک پیام نمونه برای نمایش اطلاعات است."
+                                        : "This is a sample informational message.")
+                                </p>
+                            </div>
+                            <button class="wn-alert-close" aria-label="Close">&times;</button>
+
+                        </div>
+                    }
+
+                </fieldset>
+
+                <!-- ================================= -->
+                <!-- BADGES -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>Badges</legend>
+
+                    <div class="wn-badge-samples">
+
+                        @foreach (var variant in variants)
+                        {
+                            <span class="wn-badge @variant.ClassName">
+                                @variant.Name
+                            </span>
+                        }
+
+                    </div>
+
+                    <p>
+                        @(rtl ? "نشان‌های عددی:" : "Numeric badges:")
+                    </p>
+
+                    <div class="wn-badge-samples">
+
+                        <span class="wn-badge wn-primary">1</span>
+                        <span class="wn-badge wn-info">12</span>
+                        <span class="wn-badge wn-warning">99+</span>
+                        <span class="wn-badge wn-danger">999+</span>
+
+                    </div>
+
+                    <p>
+                        @(rtl ? "نشان‌های نقطه‌ای:" : "Dot badges:")
+                    </p>
+
+                    <div class="wn-badge-samples">
+
+                        <span class="wn-badge wn-badge-dot wn-success"
+                              aria-label="Online"></span>
+
+                        <span class="wn-badge wn-badge-dot wn-warning"
+                              aria-label="Away"></span>
+
+                        <span class="wn-badge wn-badge-dot wn-danger"
+                              aria-label="Offline"></span>
+
+                    </div>
+
+                    <p>
+                        @(rtl ? "نشان‌های کپسولی:" : "Pill badges:")
+                    </p>
+
+                    <div class="wn-badge-samples">
+
+                        <span class="wn-badge wn-badge-pill wn-success"
+                              aria-label="Online">
+                              @(rtl
+                                ? "موفق"
+                                : "Success")
+                            </span>
+
+                        <span class="wn-badge wn-badge-pill wn-warning"
+                              aria-label="Away">
+                                                            @(rtl
+                                ? "هشدار"
+                                : "Warning")
+
+                              </span>
+
+                        <span class="wn-badge wn-badge-pill wn-danger"
+                              aria-label="Offline">
+                                                            @(rtl
+                                ? "خطر"
+                                : "Danger")
+</span>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- ================================= -->
+                <!-- NOTICES -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>Notices</legend>
+
+                    <div class="wn-notice wn-info">
+                        <i class="wn-icon wn-icon-octagon-xmark wn-notice-icon"></i>
+                        <div class="wn-notice-content">
+                            <p class="wn-notice-message">
+                            @(rtl
+                                ? "این بخش برای نمایش توضیحات و راهنمای کاربر استفاده می‌شود."
+                                : "This section displays helpful information and guidance.")
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="wn-notice wn-warning">
+                        <i class="wn-icon wn-icon-octagon-xmark wn-notice-icon"></i>
+                        <div class="wn-notice-content">
+                            <p class="wn-notice-message">
+                            @(rtl
+                                ? "قبل از ادامه، اطلاعات واردشده را بررسی کنید."
+                                : "Please review the entered information before continuing.")
+                            </p>
+                        </div>
+                    </div>
+
+                </fieldset>
+
+                <!-- ================================= -->
+                <!-- CALLOUTS -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>Callouts</legend>
+
+                    <aside class="wn-callout wn-primary">
+
+                        <h3>
+                            @(rtl ? "نکته مهم" : "Important Note")
+                        </h3>
+
+                        <p>
+                            @(rtl
+                                ? "این قسمت برای برجسته‌کردن اطلاعات مهم در صفحه استفاده می‌شود."
+                                : "This section highlights important information on the page.")
+                        </p>
+
+                    </aside>
+
+                    <aside class="wn-callout wn-success">
+
+                        <h3>
+                            @(rtl ? "پیشنهاد" : "Recommendation")
+                        </h3>
+
+                        <p>
+                            @(rtl
+                                ? "می‌توانید برای راهنمایی بهتر کاربران از این ساختار استفاده کنید."
+                                : "You can use this layout to provide additional guidance.")
+                        </p>
+
+                    </aside>
+
+                </fieldset>
+
+                <!-- ================================= -->
+                <!-- STATUS -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>Status Indicators</legend>
+
+                    <div class="wn-status-list">
+
+                        <div class="wn-status wn-success">
+                            <span class="wn-status-dot"></span>
+                            <span>
+                                @(rtl ? "فعال" : "Active")
+                            </span>
+                        </div>
+
+                        <div class="wn-status wn-warning">
+                            <span class="wn-status-dot"></span>
+                            <span>
+                                @(rtl ? "در انتظار" : "Pending")
+                            </span>
+                        </div>
+
+                        <div class="wn-status wn-danger">
+                            <span class="wn-status-dot"></span>
+                            <span>
+                                @(rtl ? "غیرفعال" : "Inactive")
+                            </span>
+                        </div>
+
+                        <div class="wn-status wn-info">
+                            <span class="wn-status-dot"></span>
+                            <span>
+                                @(rtl ? "در حال پردازش" : "Processing")
+                            </span>
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- ================================= -->
+                <!-- EMPTY STATE -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>Empty State</legend>
+
+                    <div class="wn-empty-state">
+
+                        <h3>
+                            @(rtl
+                                ? "اطلاعاتی برای نمایش وجود ندارد"
+                                : "No Data Available")
+                        </h3>
+
+                        <p>
+                            @(rtl
+                                ? "در حال حاضر هیچ اطلاعاتی در این بخش ثبت نشده است."
+                                : "There is currently no data to display.")
+                        </p>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- ================================= -->
+                <!-- PROGRESS -->
+                <!-- ================================= -->
+
+                <fieldset>
+                    <legend>Progress</legend>
+
+                    <p>
+                        @(rtl ? "پیشرفت عملیات" : "Operation Progress")
+                    </p>
+
+                    <progress class="wn-progress" value="25" max="100"></progress>
+                    <progress class="wn-progress" value="50" max="100"></progress>
+                    <progress class="wn-progress" value="75" max="100"></progress>
+                    <progress class="wn-progress" value="100" max="100"></progress>
+
+                    <p>
+                        @(rtl ? "پیشرفت نامشخص" : "Indeterminate Progress")
+                    </p>
+
+                    <progress class="wn-progress"></progress>
+
+                </fieldset>
+
+            </section>
+
+        </div>
+    }
+
+</div>

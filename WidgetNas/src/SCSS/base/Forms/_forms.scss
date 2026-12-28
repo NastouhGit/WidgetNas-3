@@ -1,0 +1,39 @@
+@use "../../core/mixins";
+@use "input-text";
+@use "input-select";
+@use "input-checkbox";
+@use "input-radio";
+@use "input-file";
+@use "input-range";
+@use "progress";
+@use "button";
+
+.wn-form {
+    --wn-field-state: normal;
+
+    p {
+        margin-block: 0;
+    }
+
+    form & {
+    }
+
+    fieldset {
+        border: var(--wn-border-width) solid var(--wn-border-color);
+        border-radius: var(--wn-border-radius);
+    }
+
+    &[disabled] {
+        --wn-field-state: disabled;
+    }
+
+    &[readonly] {
+        --wn-field-state: readonly;
+    }
+
+    label {
+        @container style(--wn-field-state: disabled) {
+            color: var(--wn-element-disabled-color);
+        }
+    }
+}

@@ -1,0 +1,6 @@
+@use "mixins";
+
+.wn-body::selection {
+    background-color: var(--wn-element-selection-bg);
+    color: var(--wn-element-selection-color);
+}

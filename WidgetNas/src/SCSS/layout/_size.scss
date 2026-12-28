@@ -1,0 +1,162 @@
+// WidgetNas 3: Spacing and dimension utilities.
+// Padding, margin, width, height, line-height, gap.
+// Responsive: yes (suffix from mixins.media()).
+//
+// Naming (all prefixed wn-):
+//   wn-p-{value}      padding (all sides)
+//   wn-px-{value}     padding-inline
+//   wn-py-{value}     padding-block
+//   wn-pt-{value}     padding-top
+//   wn-pr-{value}     padding-right
+//   wn-pb-{value}     padding-bottom
+//   wn-pl-{value}     padding-left
+//   wn-m-{value}      margin
+//   wn-mx-{value}     margin-inline  (auto supported)
+//   wn-my-{value}     margin-block   (auto supported)
+//   wn-mt/mr/mb/ml    single side      (auto supported)
+//   wn-w-{value}      width
+//   wn-w-min-{value}  min-width
+//   wn-w-max-{value}  max-width
+//   wn-h-{value}      height
+//   wn-h-min-{value}  min-height
+//   wn-h-max-{value}  max-height
+//   wn-lh-{value}     line-height
+//   wn-gap-{value}    gap (--wn-gap-x/y)
+//
+// Value suffixes:
+//   (none) = px          e.g. wn-p-20
+//   -p     = percent     e.g. wn-w-50-p
+//   -r     = rem         e.g. wn-p-100-r  → 1rem
+//   -e     = em          e.g. wn-p-100-e  → 1em
+//   -vw    = viewport width
+//   -vh    = viewport height
+//   -n     = negative    e.g. wn-m-20-n
+//   -i     = !important  e.g. wn-m-20-i
+//   -n-i   = both
+//
+// Keyword values:
+//   wn-m-auto, wn-mx-auto, wn-my-auto, wn-w-auto, wn-h-auto, wn-w-full, wn-h-full
+
+@use "../core/variables" as variables;
+
+// ---------------------------------------------------------------------------
+// Internal: scale emitters
+// ---------------------------------------------------------------------------
+
+// Emits size classes for a map of (class-prefix -> css-property) pairs.
+// - $suffix:     responsive suffix appended to every class
+// - $unit-ext:   suffix for the class name (e.g. "-p", "-r", "-e")
+// - $unit-css:   css unit appended to the value (e.g. "%", "rem", "px")
+// - $scale:      multiplier for the raw value (use 0.01 for rem/em)
+// - $values:     list of raw numbers
+// - $important:  also emit -i and -n-i variants
+// - $negative:   also emit -n (and -n-i) variants
+@mixin wn-size-emit( $map, $suffix: "", $unit-ext: "", $unit-css: "", $scale: 1, $values: (), $important: true, $negative: true ) {
+    @each $class, $prop in $map {
+        @each $v in $values {
+            $val: $v * $scale;
+
+            .#{$class}#{$unit-ext}#{$suffix} {
+                #{$prop}: #{$val}#{$unit-css};
+            }
+
+            @if $negative and $v != 0 {
+                .#{$class}#{$unit-ext}-n#{$suffix} {
+                    #{$prop}: -#{$val}#{$unit-css};
+                }
+            }
+
+            @if $important {
+                .#{$class}#{$unit-ext}#{$suffix}-i {
+                    #{$prop}: #{$val}#{$unit-css} !important;
+                }
+
+                @if $negative and $v != 0 {
+                    .#{$class}#{$unit-ext}-n#{$suffix}-i {
+                        #{$prop}: -#{$val}#{$unit-css} !important;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Emits keyword classes (auto, 0, full, max-content, min-content) for a map.
+// $keywords: map of keyword-name -> css-value
+// Only non-numeric keywords — the numeric 0 is handled by the size emitter.
+@mixin wn-size-keywords($map, $suffix: "", $keywords) {
+    @each $class, $prop in $map {
+        @each $kw, $val in $keywords {
+            .#{$class}-#{$kw}#{$suffix} {
+                #{$prop}: #{$val} !important;
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Class maps
+// ---------------------------------------------------------------------------
+
+// Spacing — single source of truth. Logical properties (inline/block) only.
+// Side-specific top/right/bottom/left are kept for legacy compatibility with
+// Figma/design handoff names; inline/block are the canonical form.
+$wn-padding-map: ( "wn-p": padding, "wn-px": padding-inline, "wn-py": padding-block, "wn-pt": padding-top, "wn-pr": padding-right, "wn-pb": padding-bottom, "wn-pl": padding-left, ) !default;
+
+$wn-margin-map: ( "wn-m": margin, "wn-mx": margin-inline, "wn-my": margin-block, "wn-mt": margin-top, "wn-mr": margin-right, "wn-mb": margin-bottom, "wn-ml": margin-left, ) !default;
+
+$wn-width-map: ( "wn-w": width, "wn-w-min": min-width, "wn-w-max": max-width, ) !default;
+
+$wn-height-map: ( "wn-h": height, "wn-h-min": min-height, "wn-h-max": max-height, ) !default;
+
+$wn-line-height-map: ( "wn-lh": line-height, ) !default;
+
+// Keyword values
+$wn-width-keywords: ( "auto": auto, "full": 100%, "max": max-content, "min": min-content, "fit": fit-content, ) !default;
+
+$wn-height-keywords: ( "auto": auto, "full": 100%, "max": max-content, "min": min-content, "fit": fit-content, ) !default;
+
+$wn-margin-keywords: ( "auto": auto, "0": 0, ) !default;
+
+$wn-padding-keywords: ( "0": 0, ) !default;
+
+// ---------------------------------------------------------------------------
+// Public mixins
+// ---------------------------------------------------------------------------
+
+@mixin wn-size-utilities($suffix: "") {
+    // ---- padding ----
+    @include wn-size-emit($wn-padding-map, $suffix, "", "px", 1, variables.$wn-size-values-px, $negative: false);
+    @include wn-size-emit($wn-padding-map, $suffix, "-p", "%", 1, variables.$wn-size-values-percent, $negative: false);
+    @include wn-size-emit($wn-padding-map, $suffix, "-r", "rem", 0.01, variables.$wn-size-values-rem, $negative: false);
+    @include wn-size-emit($wn-padding-map, $suffix, "-e", "em", 0.01, variables.$wn-size-values-em, $negative: false);
+    @include wn-size-emit($wn-padding-map, $suffix, "-vw", "vw", 1, variables.$wn-size-values-viewport, $negative: false);
+    @include wn-size-emit($wn-padding-map, $suffix, "-vh", "vh", 1, variables.$wn-size-values-viewport, $negative: false);
+    @include wn-size-keywords($wn-padding-map, $suffix, $wn-padding-keywords);
+    // ---- margin (supports negative and auto) ----
+    @include wn-size-emit($wn-margin-map, $suffix, "", "px", 1, variables.$wn-size-values-px, $negative: true);
+    @include wn-size-emit($wn-margin-map, $suffix, "-p", "%", 1, variables.$wn-size-values-percent, $negative: true);
+    @include wn-size-emit($wn-margin-map, $suffix, "-r", "rem", 0.01, variables.$wn-size-values-rem, $negative: true);
+    @include wn-size-emit($wn-margin-map, $suffix, "-e", "em", 0.01, variables.$wn-size-values-em, $negative: true);
+    @include wn-size-emit($wn-margin-map, $suffix, "-vw", "vw", 1, variables.$wn-size-values-viewport, $negative: true);
+    @include wn-size-emit($wn-margin-map, $suffix, "-vh", "vh", 1, variables.$wn-size-values-viewport, $negative: true);
+    @include wn-size-keywords($wn-margin-map, $suffix, $wn-margin-keywords);
+    // ---- width ----
+    @include wn-size-emit($wn-width-map, $suffix, "", "px", 1, variables.$wn-size-values-px, $negative: false);
+    @include wn-size-emit($wn-width-map, $suffix, "-p", "%", 1, variables.$wn-size-values-percent, $negative: false);
+    @include wn-size-emit($wn-width-map, $suffix, "-r", "rem", 0.01, variables.$wn-size-values-rem, $negative: false);
+    @include wn-size-emit($wn-width-map, $suffix, "-e", "em", 0.01, variables.$wn-size-values-em, $negative: false);
+    @include wn-size-emit($wn-width-map, $suffix, "-vw", "vw", 1, variables.$wn-size-values-viewport, $negative: false);
+    @include wn-size-keywords($wn-width-map, $suffix, $wn-width-keywords);
+    // ---- height ----
+    @include wn-size-emit($wn-height-map, $suffix, "", "px", 1, variables.$wn-size-values-px, $negative: false);
+    @include wn-size-emit($wn-height-map, $suffix, "-p", "%", 1, variables.$wn-size-values-percent, $negative: false);
+    @include wn-size-emit($wn-height-map, $suffix, "-r", "rem", 0.01, variables.$wn-size-values-rem, $negative: false);
+    @include wn-size-emit($wn-height-map, $suffix, "-e", "em", 0.01, variables.$wn-size-values-em, $negative: false);
+    @include wn-size-emit($wn-height-map, $suffix, "-vh", "vh", 1, variables.$wn-size-values-viewport, $negative: false);
+    @include wn-size-keywords($wn-height-map, $suffix, $wn-height-keywords);
+    // ---- line-height ----
+    @include wn-size-emit($wn-line-height-map, $suffix, "", "", 1, variables.$wn-size-values-rem, $negative: false);
+    @include wn-size-emit($wn-line-height-map, $suffix, "-r", "rem", 0.01, variables.$wn-size-values-rem, $negative: false);
+    @include wn-size-emit($wn-line-height-map, $suffix, "-e", "em", 0.01, variables.$wn-size-values-em, $negative: false);
+}

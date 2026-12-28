@@ -1,0 +1,88 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="NUL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="src\SCSS\base\Forms\_button.scss" />
+    <Content Include="src\SCSS\base\Forms\_progress.scss" />
+    <Content Include="src\SCSS\base\Forms\_input-range.scss" />
+    <Content Include="src\SCSS\base\Forms\_input-radio.scss" />
+    <Content Include="src\SCSS\base\Forms\_input-checkbox.scss" />
+    <Content Include="src\SCSS\base\Forms\_input-file.scss" />
+    <Content Include="src\SCSS\base\Forms\_input-select.scss" />
+    <Content Include="src\SCSS\base\Forms\_input-text.scss" />
+    <Content Include="src\SCSS\base\_all.scss" />
+    <Content Include="src\SCSS\base\_displaymessages.scss" />
+    <Content Include="src\SCSS\base\_breadcrumb.scss" />
+    <Content Include="src\SCSS\base\_animation.scss" />
+    <Content Include="src\SCSS\base\_lists.scss" />
+    <Content Include="src\SCSS\base\_media.scss" />
+    <Content Include="src\SCSS\base\_icons.scss" />
+    <Content Include="src\SCSS\base\_tables.scss" />
+    <Content Include="src\SCSS\base\Forms\_forms.scss" />
+    <Content Include="src\SCSS\base\_body.scss" />
+    <Content Include="src\SCSS\components\_preloader.scss" />
+    <Content Include="src\SCSS\core\_functions.scss" />
+    <Content Include="src\SCSS\core\_base.scss" />
+    <Content Include="src\SCSS\core\_reset.scss" />
+    <Content Include="src\SCSS\core\_tokens.scss" />
+    <Content Include="src\SCSS\core\_mixins.scss" />
+    <Content Include="src\SCSS\core\_variables.scss" />
+    <Content Include="src\SCSS\layout\_flex.scss" />
+    <Content Include="src\SCSS\layout\_media.scss" />
+    <Content Include="src\SCSS\layout\_display.scss" />
+    <Content Include="src\SCSS\layout\_position.scss" />
+    <Content Include="src\SCSS\layout\_overflow.scss" />
+    <Content Include="src\SCSS\layout\_size.scss" />
+    <Content Include="src\SCSS\layout\_responsive.scss" />
+    <Content Include="src\SCSS\layout\_grid.scss" />
+    <Content Include="src\SCSS\layout\_container.scss" />
+    <Content Include="src\SCSS\themes\_base-theme.scss" />
+    <Content Include="src\SCSS\themes\_yellow.scss" />
+    <Content Include="src\SCSS\themes\_green.scss" />
+    <Content Include="src\SCSS\themes\_red.scss" />
+    <Content Include="src\SCSS\themes\_default.scss" />
+    <Content Include="src\SCSS\themes\_blue.scss" />
+    <Content Include="src\SCSS\utilities\_filter.scss" />
+    <Content Include="src\SCSS\utilities\_transform.scss" />
+    <Content Include="src\SCSS\utilities\_border.scss" />
+    <Content Include="src\SCSS\utilities\_visibility.scss" />
+    <Content Include="src\SCSS\utilities\_colors.scss" />
+    <Content Include="src\SCSS\utilities\_typography.scss" />
+    <Content Include="src\SCSS\utilities\_sizing.scss" />
+    <Content Include="src\SCSS\utilities\_spacing.scss" />
+    <Content Include="src\SCSS\widgetnas.utilities.scss" />
+    <Content Include="src\SCSS\widgetnas.scss" />
+    <Content Include="src\TS\widgetnas.ts" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\lib\widgetnas\icons\" />
+    <Folder Include="wwwroot\images\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Pages\Styles\PageTemplate.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>PageTemplate.txt</LastGenOutput>
+    </None>
+    <None Update="Pages\Styles\PageTemplate.txt">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PageTemplate.tt</DependentUpon>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />
+  </ItemGroup>
+
+</Project>

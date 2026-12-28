@@ -1,0 +1,164 @@
+﻿// WidgetNas 3: Rich-text wrapper (.wn-prose).
+// Applies sensible typography to raw markup produced by a CMS/editor.
+
+// WidgetNas 3: Base styles for <figure> and <figcaption>.
+// Spacing inside rich text is handled by components/_prose.scss.
+// This file only normalizes the element itself.
+
+figure {
+    display: block;
+    margin: 0;
+}
+
+    // Media directly inside figure — no line-height (replaced elements ignore it).
+    figure > img,
+    figure > picture > img,
+    figure > svg,
+    figure > picture > svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin-bottom: 0.5em;
+    }
+
+figcaption {
+    font-size: 0.875em;
+    color: var(--wn-surface-muted, #6b7280);
+    text-align: center;
+}
+
+
+.wn-prose {
+    color: var(--wn-surface-text, #111827);
+    line-height: 1.75;
+    max-width: 68ch;
+
+    > * + * {
+        margin-top: 1em;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        margin: 1.5em 0 0.5em;
+        line-height: 1.25;
+        font-weight: 700;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+    }
+
+    p {
+        margin: 0;
+    }
+
+    a {
+        color: var(--wn-link-color, #2563eb);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover {
+            text-decoration-thickness: 2px;
+        }
+    }
+
+    strong {
+        font-weight: 700;
+    }
+
+    em {
+        font-style: italic;
+    }
+
+    mark {
+        padding: 0.1em 0.2em;
+        border-radius: 2px;
+        background: var(--wn-mark-bg,#fef08a);
+        color: var(--wn-mark-color,#111827);
+    }
+
+    ul, ol {
+        margin: 1em 0;
+        padding-inline-start: 1.5em;
+    }
+
+    li + li {
+        margin-top: 0.25em;
+    }
+
+    blockquote {
+        margin: 1.5em 0;
+        padding: 0.5em 1em;
+        border-inline-start: 4px solid var(--wn-border-color, #d1d5db);
+        color: var(--wn-surface-muted, #6b7280);
+        font-style: italic;
+    }
+
+    hr {
+        margin: 2em 0;
+        border: 0;
+        border-top: 1px solid var(--wn-border-color, #d1d5db);
+    }
+
+    img, video {
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--wn-border-radius, 6px);
+    }
+
+    figure {
+        margin: 1.5em 0;
+
+        > img,
+        > picture > img,
+        > svg,
+        > picture > svg {
+            margin-bottom: 0.5em;
+        }
+    }
+
+    figcaption {
+        margin-top: 0.5em;
+        font-size: 0.875em;
+        color: var(--wn-surface-muted, #6b7280);
+        text-align: center;
+    }
+
+    table {
+        width: 100%;
+        margin: 1.5em 0;
+        border-collapse: collapse;
+        font-size: 0.9em;
+    }
+
+    th, td {
+        padding: 0.5em 0.75em;
+        border: 1px solid var(--wn-border-color, #d1d5db);
+        text-align: start;
+    }
+
+    th {
+        background: var(--wn-surface, #f9fafb);
+        font-weight: 600;
+    }
+
+    pre {
+        margin: 1.5em 0;
+    }
+
+    code {
+        font-size: 0.875em;
+    }
+
+    kbd {
+        font-size: 0.85em;
+    }
+}
+

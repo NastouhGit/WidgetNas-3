@@ -1,0 +1,59 @@
+﻿// WidgetNas 3: Base styles for code/pre/kbd/samp.
+// This file styles raw elements. Token colors live in components/_code-highlight.scss.
+
+code,
+kbd,
+samp,
+pre {
+    font-family: var(--wn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-size: 0.875em;
+}
+
+// Inline code
+code {
+    padding: 0.15em 0.35em;
+    border-radius: var(--wn-border-radius-s, 4px);
+    background: var(--wn-code-bg, #f3f4f6);
+    color: var(--wn-code-color, #c7254e);
+    direction: ltr;
+    unicode-bidi: embed;
+}
+
+// Inside <pre>, code should not have its own background/padding.
+pre code {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+}
+
+// Code block
+pre {
+    display: block;
+    margin: 0 0 1rem;
+    padding: 1rem;
+    overflow: auto;
+    border-radius: var(--wn-border-radius, 6px);
+    background: var(--wn-pre-bg, #1e1e1e);
+    color: var(--wn-pre-color, #e6e6e6);
+    direction: ltr;
+    text-align: left;
+    tab-size: 4;
+    -webkit-overflow-scrolling: touch;
+}
+
+kbd {
+    padding: 0.15em 0.4em;
+    border: 1px solid var(--wn-border-color, #d1d5db);
+    border-bottom-width: 2px;
+    border-radius: var(--wn-border-radius-s, 4px);
+    background: var(--wn-surface, #fff);
+    color: var(--wn-surface-text, #111827);
+    font-size: 0.85em;
+    line-height: 1;
+}
+
+samp {
+    color: var(--wn-surface-text, #111827);
+}
